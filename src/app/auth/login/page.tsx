@@ -54,7 +54,7 @@ export default function Login() {
       {/* 상단 안내 */}
       <div className="mb-6 text-sm text-gray-600">
         회원이 아니신가요?{" "}
-        <Link href="/register" className="underline">
+        <Link href="/auth/register" className="underline">
           회원가입
         </Link>
       </div>
