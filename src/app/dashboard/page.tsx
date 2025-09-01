@@ -25,7 +25,7 @@ type Funding = {
 };
 
 const WON = (n: number) => n.toLocaleString("ko-KR") + "원";
-const PCT = (n: number) => `${n > 0 ? "+" : ""}${n.toFixed(2)}%`;
+//const PCT = (n: number) => `${n > 0 ? "+" : ""}${n.toFixed(2)}%`;
 
 // 상태 뱃지(한글)
 function Badge({ status }: { status: Funding["status"] }) {
@@ -87,7 +87,7 @@ function Progress({ pct }: { pct: number }) {
 // 카드
 function FundingCard({ f }: { f: Funding }) {
   const isComing = f.status === "COMING_SOON";
-  const totalAmount = f.investAmount + f.totalProfit;
+  //const totalAmount = f.investAmount + f.totalProfit;
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white text-slate-900 shadow-sm">

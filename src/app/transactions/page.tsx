@@ -8,36 +8,40 @@ type TxStatus = "완료" | "대기" | "실패";
 
 type Tx = {
   id: string;
-  date: string; // ISO: 2025-08-20T12:30:00Z
+  date: string; // ISO
   type: TxType;
   product?: string;
   memo: string;
-  amount: number; // +면 증가, -면 감소
+  amount: number; // +증가, -감소
   balance: number; // 거래 후 잔액
   status: TxStatus;
 };
 
+/* 컨트롤 공통 클래스 */
+const ctrlBase = "h-10 rounded-xl text-sm";
+const inputCls = `${ctrlBase} w-72 sm:w-72 w-full border px-3`;
+const btnCls = `${ctrlBase} px-4 font-semibold text-white bg-gray-900 hover:bg-black`;
+
 const KRW = (n: number) =>
   (n < 0 ? "-" : "") + "₩" + Math.abs(n).toLocaleString("ko-KR");
 
-/* 샘플 데이터 (API 붙기 전까지 사용) */
+/* 샘플 데이터 */
 const SAMPLE: Tx[] = (() => {
   const base = new Date("2025-08-01T09:00:00Z").getTime();
   const rows: Tx[] = [];
   const types: TxType[] = ["입금", "출금", "이자", "구매", "보너스"];
   const products = ["펀딩 I", "펀딩 II", "펀딩 III", "스테이킹A", "스테이킹B"];
-
   let bal = 100_000_000;
+
   for (let i = 0; i < 42; i++) {
     const t = types[i % types.length];
-    const dt = new Date(base + i * 3600 * 1000 * 8); // 8시간 간격
+    const dt = new Date(base + i * 3600 * 1000 * 8);
     let amt = 0;
     if (t === "입금") amt = 2_000_000;
     else if (t === "출금") amt = -1_500_000;
     else if (t === "이자") amt = 120_000;
     else if (t === "구매") amt = -3_000_000;
     else amt = 50_000;
-
     bal += amt;
 
     rows.push({
@@ -63,16 +67,15 @@ const SAMPLE: Tx[] = (() => {
       status: i % 11 === 0 ? "대기" : i % 17 === 0 ? "실패" : "완료",
     });
   }
-  // 최신순 정렬
   rows.sort((a, b) => +new Date(b.date) - +new Date(a.date));
   return rows;
 })();
 
-/* ===== 메인 컴포넌트 ===== */
+/* ===== 메인 ===== */
 export default function HistoryPage() {
-  // 필터 상태
-  const [dateFrom, setDateFrom] = useState<string>("");
-  const [dateTo, setDateTo] = useState<string>("");
+  // 필터
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
   const [type, setType] = useState<"" | TxType>("");
   const [status, setStatus] = useState<"" | TxStatus>("");
   const [keyword, setKeyword] = useState("");
@@ -86,16 +89,12 @@ export default function HistoryPage() {
     return SAMPLE.filter((row) => {
       if (type && row.type !== type) return false;
       if (status && row.status !== status) return false;
-
       if (dateFrom && row.date < new Date(dateFrom + "T00:00:00").toISOString())
         return false;
-
       if (dateTo && row.date > new Date(dateTo + "T23:59:59").toISOString())
         return false;
-
       if (kw) {
-        const hay =
-          (row.product ?? "") + " " + row.memo + " " + row.id + " " + row.type;
+        const hay = `${row.product ?? ""} ${row.memo} ${row.id} ${row.type}`;
         if (!hay.toLowerCase().includes(kw.toLowerCase())) return false;
       }
       return true;
@@ -107,8 +106,6 @@ export default function HistoryPage() {
   const currentPage = Math.min(page, totalPages);
   const start = (currentPage - 1) * pageSize;
   const pageItems = filtered.slice(start, start + pageSize);
-
-  // 번호(최신순): 전체 개수 - (start + idx)
   const rowNo = (idx: number) => total - (start + idx);
 
   const clearFilters = () => {
@@ -143,11 +140,9 @@ export default function HistoryPage() {
       r.status,
       r.id,
     ]);
-
     const csv =
       "\uFEFF" +
-      [header, ...rows].map((row) => row.map(escapeCSV).join(",")).join("\n");
-
+      [header, ...rows].map((r) => r.map(escapeCSV).join(",")).join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -161,12 +156,12 @@ export default function HistoryPage() {
     <main className="mx-auto max-w-7xl px-4 md:px-6 py-10">
       {/* 상단 도구바 */}
       <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-        {/* 왼쪽: 필터(기간/분류/상태) */}
+        {/* 왼쪽: 기간/분류/상태/초기화 */}
         <div className="flex flex-wrap items-end gap-2">
           {/* 기간 */}
           <div className="flex items-center gap-2">
             <div>
-              <div className="text-xs text-gray-500 mb-1">시작일</div>
+              <div className="mb-1 text-xs text-gray-500">시작일</div>
               <input
                 type="date"
                 value={dateFrom}
@@ -179,7 +174,7 @@ export default function HistoryPage() {
             </div>
             <span className="mb-2 text-gray-400">~</span>
             <div>
-              <div className="text-xs text-gray-500 mb-1">종료일</div>
+              <div className="mb-1 text-xs text-gray-500">종료일</div>
               <input
                 type="date"
                 value={dateTo}
@@ -194,11 +189,11 @@ export default function HistoryPage() {
 
           {/* 분류 */}
           <div>
-            <div className="text-xs text-gray-500 mb-1">분류</div>
+            <div className="mb-1 text-xs text-gray-500">분류</div>
             <select
               value={type}
-              onChange={(e) => {
-                setType(e.target.value as any);
+              onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
+                setStatus(e.target.value as "" | TxStatus);
                 setPage(1);
               }}
               className="h-10 rounded-lg border px-3 text-sm"
@@ -214,11 +209,11 @@ export default function HistoryPage() {
 
           {/* 상태 */}
           <div>
-            <div className="text-xs text-gray-500 mb-1">상태</div>
+            <div className="mb-1 text-xs text-gray-500">상태</div>
             <select
-              value={status}
-              onChange={(e) => {
-                setStatus(e.target.value as any);
+              value={type}
+              onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
+                setType(e.target.value as "" | TxType); // ← any 대신 정확한 유니온
                 setPage(1);
               }}
               className="h-10 rounded-lg border px-3 text-sm"
@@ -239,30 +234,21 @@ export default function HistoryPage() {
         </div>
 
         {/* 오른쪽: 검색/CSV */}
-        <div className="flex items-end gap-2">
-          <div>
-            <div className="text-xs text-gray-500 mb-1">검색</div>
-            <div className="flex h-10 items-center gap-2">
-              <input
-                value={keyword}
-                onChange={(e) => setKeyword(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && setPage(1)}
-                placeholder="검색어를 입력하세요 (상품/내용/ID)"
-                className="w-64 rounded-lg border px-3 text-sm"
-              />
-              <button
-                onClick={() => setPage(1)}
-                className="h-10 rounded-lg bg-gray-900 px-4 text-sm font-semibold text-white hover:bg-black"
-              >
-                검색
-              </button>
-            </div>
+        <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-end">
+          <div className="flex items-center gap-2">
+            <input
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && setPage(1)}
+              placeholder="검색어를 입력하세요 (상품/내용/ID)"
+              aria-label="검색어 입력"
+              className={inputCls}
+            />
+            <button onClick={() => setPage(1)} className={btnCls}>
+              검색
+            </button>
           </div>
-
-          <button
-            onClick={exportCSV}
-            className="h-10 rounded-lg bg-gray-900 px-4 text-sm font-semibold text-white hover:bg-black"
-          >
+          <button onClick={exportCSV} className={btnCls}>
             CSV 내보내기
           </button>
         </div>
@@ -297,9 +283,12 @@ export default function HistoryPage() {
                   <Td>{new Date(r.date).toLocaleString("ko-KR")}</Td>
                   <Td>{r.type}</Td>
                   <Td>{r.product ?? "-"}</Td>
-                  <Td className="max-w-[320px] truncate" title={r.memo}>
-                    {r.memo}
+                  <Td className="max-w-[320px]">
+                    <span className="block truncate" title={r.memo}>
+                      {r.memo}
+                    </span>
                   </Td>
+
                   <Td className="text-right font-semibold">
                     <span
                       className={
@@ -324,9 +313,8 @@ export default function HistoryPage() {
         </table>
       </div>
 
-      {/* 하단 바: 페이지네이션 + 페이지 크기 */}
+      {/* 하단: 페이지네이션/페이지크기 */}
       <div className="mt-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
-        {/* 페이지 크기 */}
         <div className="flex items-center gap-2 text-sm text-gray-600">
           <span>표시 행:</span>
           <select
@@ -348,7 +336,6 @@ export default function HistoryPage() {
           </span>
         </div>
 
-        {/* 페이지네이션 ( << < 1 2 > >> ) */}
         <div className="flex items-center gap-1">
           <PageBtn onClick={() => setPage(1)} disabled={currentPage === 1}>
             {"<<"}
@@ -359,8 +346,6 @@ export default function HistoryPage() {
           >
             {"<"}
           </PageBtn>
-
-          {/* 중앙 번호 5개 정도만 노출 */}
           {rangeAround(currentPage, totalPages, 5).map((p) => (
             <PageBtn
               key={p}
@@ -370,7 +355,6 @@ export default function HistoryPage() {
               {p}
             </PageBtn>
           ))}
-
           <PageBtn
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             disabled={currentPage === totalPages}
@@ -461,7 +445,8 @@ function escapeCSV(v: string) {
 function rangeAround(cur: number, last: number, maxCount = 5) {
   const half = Math.floor(maxCount / 2);
   let start = Math.max(1, cur - half);
-  let end = Math.min(last, start + maxCount - 1);
+  const end = Math.min(last, start + maxCount - 1); // ← let → const
+
   start = Math.max(1, Math.min(start, end - maxCount + 1));
   return Array.from({ length: end - start + 1 }, (_, i) => start + i);
 }

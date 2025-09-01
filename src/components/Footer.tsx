@@ -1,8 +1,5 @@
 "use client";
 
-import Image from "next/image";
-import logoNoBg from "@/images/logo_no_bg.png";
-
 export default function Footer() {
   return (
     <footer className="bg-[#f9f9f9] tracking-widest">
@@ -10,8 +7,6 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-end">
           {/* 왼쪽 */}
           <div className="flex flex-col">
-            <Image src={logoNoBg} alt="로고" width={100} height={56} priority />
-
             <div className="mt-2 space-y-2 text-gray-700 text-lg leading-relaxed">
               <p>© 주식회사 워딩홀딩스</p>
               <p className="flex flex-wrap items-center gap-x-6">

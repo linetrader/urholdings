@@ -3,143 +3,229 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
-const CATEGORIES = ["투자상품", "출금", "회원", "기타"] as const;
-type Category = (typeof CATEGORIES)[number];
-
-const primaryBtn =
-  "h-11 inline-flex items-center justify-center rounded-lg bg-gray-900 px-5 text-sm font-semibold text-white hover:bg-black disabled:opacity-60 disabled:cursor-not-allowed";
-const subtleBtn =
-  "h-11 inline-flex items-center justify-center rounded-lg border px-5 text-sm font-medium text-gray-700 hover:bg-gray-50";
+const INQ_TYPES = ["투자상품", "출금", "회원", "기타"] as const;
+type InqType = (typeof INQ_TYPES)[number];
 
 export default function SupportNewPage() {
   const router = useRouter();
 
-  // 로그인 붙기 전 임시 값(비편집)
-  const [writer] = useState("임시작성자");
-  const [category, setCategory] = useState<Category>("투자상품");
+  // 상태
+  const [inqType, setInqType] = useState<InqType>("투자상품");
+  const [phoneMid, setPhoneMid] = useState(""); // 4자리
+  const [phoneEnd, setPhoneEnd] = useState(""); // 4자리
+  const [email, setEmail] = useState("");
+  const [writer] = useState("임시작성자"); // 고정
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(false);
+  const [fileCount, setFileCount] = useState(0);
   const fileRef = useRef<HTMLInputElement | null>(null);
 
-  const disabled = loading || !title.trim() || !content.trim();
+  // 유효성
+  const only4 = (v: string) => v.replace(/\D/g, "").slice(0, 4);
+  const validPhone =
+    phoneMid.replace(/\D/g, "").length === 4 &&
+    phoneEnd.replace(/\D/g, "").length === 4;
+
+  const disabled =
+    loading || !validPhone || !email.trim() || !title.trim() || !content.trim();
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (disabled) return;
     setLoading(true);
-
     try {
       const fd = new FormData();
-      fd.append("category", category);
+      fd.append("type", inqType);
+      fd.append("phone", `010-${phoneMid}-${phoneEnd}`);
+      fd.append("email", email.trim());
+      fd.append("writer", writer);
       fd.append("title", title.trim());
-      fd.append("writer", writer); // 로그인 연동 시 서버에서 교체 가능
       fd.append("content", content.trim());
-
-      const files = fileRef.current?.files;
-      if (files && files.length > 0) {
-        // 여러 파일 첨부 가능
-        Array.from(files).forEach((f) => fd.append("files", f));
+      if (fileRef.current?.files?.length) {
+        Array.from(fileRef.current.files).forEach((f) => fd.append("files", f));
       }
 
-      const res = await fetch("/api/support", {
-        method: "POST",
-        body: fd,
-      });
+      const res = await fetch("/api/support", { method: "POST", body: fd });
+      if (!res.ok) throw new Error((await res.text()) || "전송 실패");
 
-      if (!res.ok) {
-        const msg = await res.text();
-        throw new Error(msg || "전송 실패");
-      }
-
-      alert("문의가 전송되었습니다. 빠르게 답변드릴게요!");
+      alert("문의가 전송되었습니다.");
       router.push("/support");
-    } catch (err: any) {
-      alert(err?.message ?? "전송 중 오류가 발생했습니다.");
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : typeof err === "string"
+          ? err
+          : "전송 중 오류가 발생했습니다.";
+      alert(msg);
     } finally {
       setLoading(false);
     }
   };
 
-  return (
-    <main className="mx-auto max-w-3xl px-6 pt-16 pb-20">
-      {/* 헤더/목록 버튼/안내문 없음 - 요청 반영 */}
+  /* ==== 스타일 토큰 ==== */
+  const page = "bg-white";
+  const container = "mx-auto w-full max-w-5xl px-6 py-10";
+  // 행: 좌우 보더 없음, 위쪽 선만. 첫 줄만 진하게.
+  const rowFirst =
+    "grid grid-cols-[150px_1fr] items-center border-t-2 border-black";
+  const row =
+    "grid grid-cols-[150px_1fr] items-center border-t border-gray-200";
+  const th = "px-4 py-4 text-sm font-medium text-gray-800";
+  const td = "px-4 py-4";
+  const input =
+    "h-10 w-full rounded border border-gray-300 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900/10";
+  const inputSeg =
+    "h-10 w-24 rounded border border-gray-300 px-3 text-center text-sm focus:outline-none focus:ring-2 focus:ring-gray-900/10";
+  const readonly =
+    "h-10 w-full rounded border border-gray-200 bg-gray-50 px-3 text-sm text-gray-600";
 
-      <form
-        onSubmit={onSubmit}
-        className="rounded-2xl border bg-white p-6 shadow-sm"
-      >
-        {/* 분류 */}
-        <label className="mb-2 block text-sm font-medium text-gray-700">
-          분류
-        </label>
-        <select
-          value={category}
-          onChange={(e) => setCategory(e.target.value as Category)}
-          className="mb-5 w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900/20"
-        >
-          {CATEGORIES.map((c) => (
-            <option key={c} value={c}>
-              {c}
-            </option>
-          ))}
-        </select>
-        {/* 작성자 (고정/비편집) */}
-        <label className="mb-2 block text-sm font-medium text-gray-700">
-          작성자
-        </label>
-        <input
-          value={writer}
-          readOnly
-          className="mb-5 w-full rounded-lg border bg-gray-50 px-3 py-2 text-sm text-gray-600"
-        />
+  // 버튼: 더 선명한 블루 + 정중앙 정렬
+  const btnPrimary =
+    "inline-flex items-center justify-center h-11 rounded-[10px] bg-[#2B5FFF] px-5 text-sm font-semibold text-white shadow-sm hover:bg-[#1F4FFF] focus:outline-none focus:ring-2 focus:ring-[#2B5FFF]/300";
+  const btnOutlineBlue =
+    "inline-flex items-center justify-center h-11 rounded-[10px] border border-[#2B5FFF] px-5 text-sm font-semibold text-[#2B5FFF] hover:bg-[#2B5FFF]/5";
+
+  return (
+    <main className={page}>
+      <form onSubmit={onSubmit} className={container}>
+        {/* 문의 유형 (맨 위만 진한 검정선) */}
+        <div className={rowFirst}>
+          <div className={th}>
+            문의 유형 <span className="text-rose-500">*</span>
+          </div>
+          <div className={td}>
+            <select
+              value={inqType}
+              onChange={(e) => setInqType(e.target.value as InqType)}
+              className={`${input} max-w-[260px]`}
+            >
+              {INQ_TYPES.map((t) => (
+                <option key={t}>{t}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        {/* 작성자 */}
+        <div className={row}>
+          <div className={th}>작성자</div>
+          <div className={td}>
+            <input value={writer} readOnly className={readonly} />
+          </div>
+        </div>
+
+        {/* 휴대폰 번호 */}
+        <div className={row}>
+          <div className={th}>
+            휴대폰 번호 <span className="text-rose-500">*</span>
+          </div>
+          <div className={`${td} flex items-center gap-2`}>
+            <span className="inline-flex h-10 select-none items-center rounded border border-gray-300 bg-gray-50 px-3 text-sm text-gray-700">
+              010
+            </span>
+            <span className="text-gray-400">-</span>
+            <input
+              value={phoneMid}
+              onChange={(e) => setPhoneMid(only4(e.target.value))}
+              placeholder="1234"
+              inputMode="numeric"
+              className={inputSeg}
+            />
+            <span className="text-gray-400">-</span>
+            <input
+              value={phoneEnd}
+              onChange={(e) => setPhoneEnd(only4(e.target.value))}
+              placeholder="5678"
+              inputMode="numeric"
+              className={inputSeg}
+            />
+            {!validPhone && (
+              <span className="ml-2 text-xs text-rose-600">
+                4자리 + 4자리 입력
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* 이메일 주소 */}
+        <div className={row}>
+          <div className={th}>
+            이메일 주소 <span className="text-rose-500">*</span>
+          </div>
+          <div className={td}>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="이메일주소를 입력해주세요"
+              className={input}
+            />
+          </div>
+        </div>
 
         {/* 제목 */}
-        <label className="mb-2 block text-sm font-medium text-gray-700">
-          제목
-        </label>
-        <input
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder="제목을 입력하세요"
-          className="mb-5 w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900/20"
-          required
-        />
+        <div className={row}>
+          <div className={th}>
+            제목 <span className="text-rose-500">*</span>
+          </div>
+          <div className={td}>
+            <input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="제목을 입력해주세요"
+              className={input}
+            />
+          </div>
+        </div>
 
-        {/* 파일 첨부 (여러 파일) */}
-        <label className="mb-2 block text-sm font-medium text-gray-700">
-          파일 첨부
-        </label>
-        <input
-          ref={fileRef}
-          type="file"
-          multiple
-          className="mb-6 block w-full text-sm file:mr-3 file:rounded-md file:border file:bg-white file:px-3 file:py-2 file:text-sm file:hover:bg-gray-50"
-        />
+        {/* 파일 첨부 (파란 Primary 버튼) */}
+        <div className={row}>
+          <div className={th}>파일 첨부</div>
+          <div className={`${td} flex items-center gap-3`}>
+            <label className={`${btnPrimary} cursor-pointer`}>
+              파일 선택
+              <input
+                ref={fileRef}
+                type="file"
+                multiple
+                className="hidden"
+                onChange={(e) => setFileCount(e.target.files?.length ?? 0)}
+              />
+            </label>
+            <span className="text-sm text-gray-500">
+              {fileCount > 0 ? `${fileCount}개 선택됨` : "선택된 파일 없음"}
+            </span>
+          </div>
+        </div>
 
-        {/* 내용 */}
-        <label className="mb-2 block text-sm font-medium text-gray-700">
-          내용
-        </label>
-        <textarea
-          value={content}
-          onChange={(e) => setContent(e.target.value)}
-          placeholder="문의 내용을 입력하세요"
-          rows={10}
-          className="mb-5 w-full rounded-lg border px-3 py-2 text-sm leading-6 focus:outline-none focus:ring-2 focus:ring-gray-900/20"
-          required
-        />
+        {/* 내용 (넓게) */}
+        <div className={row}>
+          <div className={th}>
+            내용 <span className="text-rose-500">*</span>
+          </div>
+          <div className={td}>
+            <textarea
+              value={content}
+              onChange={(e) => setContent(e.target.value)}
+              placeholder="내용을 입력해주세요"
+              className={`${input} min-h-40`}
+            />
+          </div>
+        </div>
 
-        <div className="flex items-center justify-end gap-2">
+        {/* 하단 버튼: 보더/배경 없음 */}
+        <div className="mt-6 flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={() => history.back()}
-            className={subtleBtn}
+            className={btnOutlineBlue}
             disabled={loading}
           >
             취소
           </button>
-          <button type="submit" className={primaryBtn} disabled={disabled}>
+          <button type="submit" className={btnPrimary} disabled={disabled}>
             {loading ? "전송 중..." : "등록"}
           </button>
         </div>
