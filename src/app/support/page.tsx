@@ -3,14 +3,14 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
-const INQ_TYPES = ["투자상품", "출금", "회원", "기타"] as const;
+const INQ_TYPES = ["상품 문의", "회원 문의", "출금 문의", "기타 문의"] as const;
 type InqType = (typeof INQ_TYPES)[number];
 
 export default function SupportNewPage() {
   const router = useRouter();
 
   // 상태
-  const [inqType, setInqType] = useState<InqType>("투자상품");
+  const [inqType, setInqType] = useState<InqType>("상품 문의");
   const [phoneMid, setPhoneMid] = useState(""); // 4자리
   const [phoneEnd, setPhoneEnd] = useState(""); // 4자리
   const [email, setEmail] = useState("");

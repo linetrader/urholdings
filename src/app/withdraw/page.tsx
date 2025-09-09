@@ -142,7 +142,7 @@ export default function WithdrawPage() {
   /* ===== 스타일 프리셋 (스크린샷 톤) ===== */
   const sectionTitle = "text-[22px] font-extrabold leading-none text-gray-900";
   const fieldLabel = "text-sm text-gray-500";
-  // const valueStrong = "text-base font-semibold text-rose-600"; // (필요 시 사용)
+
   const inputBase =
     "h-11 w-full rounded-[10px] border border-gray-300 bg-white px-3 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-200";
   const chip =
@@ -155,88 +155,6 @@ export default function WithdrawPage() {
       {/* ── 출금 안내 */}
       <section>
         <h2 className={sectionTitle}>출금 안내</h2>
-
-        {/* (1) Row 리스트 버전 */}
-        <div className="mt-6 space-y-5">
-          <Row label="최소 출금 금액">
-            <span className="text-rose-600 font-semibold">
-              {fmtKRW(RULE.minKrw)}
-            </span>
-          </Row>
-
-          <Row label="출금 수수료">
-            <span className="text-gray-900 font-semibold">
-              {(RULE.feeRate * 100).toFixed(0)}%
-            </span>
-          </Row>
-
-          <Row label="일일 출금 제한">
-            <span className="text-gray-900 font-semibold">
-              {RULE.dailyLimit}회
-            </span>
-          </Row>
-
-          <Row label="오늘 신청 가능">
-            <span
-              className={`font-semibold ${
-                remainingToday > 0 ? "text-emerald-700" : "text-gray-900"
-              }`}
-            >
-              {remainingToday}회
-            </span>
-          </Row>
-        </div>
-
-        {freeFeeRemain > 0 && (
-          <div className="mt-4 rounded-[10px] bg-emerald-50 px-3 py-2 text-sm text-emerald-700 ring-1 ring-emerald-100">
-            첫 출금은 수수료가 무료입니다.
-          </div>
-        )}
-
-        <hr className="my-8 border-gray-200" />
-
-        {/* (1) 한 줄(가로 정렬) 버전 */}
-        <div className="mt-6 flex flex-wrap items-baseline gap-x-8 gap-y-2 text-sm">
-          <div className="flex items-baseline gap-2">
-            <span className="text-gray-500">최소 출금 금액</span>
-            <span className="font-semibold text-rose-600">
-              {fmtKRW(RULE.minKrw)}
-            </span>
-          </div>
-
-          <div className="flex items-baseline gap-2">
-            <span className="text-gray-500">출금 수수료</span>
-            <span className="font-semibold text-gray-900">
-              {(RULE.feeRate * 100).toFixed(0)}%
-            </span>
-          </div>
-
-          <div className="flex items-baseline gap-2">
-            <span className="text-gray-500">일일 출금 제한</span>
-            <span className="font-semibold text-gray-900">
-              {RULE.dailyLimit}회
-            </span>
-          </div>
-
-          <div className="flex items-baseline gap-2">
-            <span className="text-gray-500">오늘 신청 가능</span>
-            <span
-              className={`font-semibold ${
-                remainingToday > 0 ? "text-emerald-700" : "text-gray-900"
-              }`}
-            >
-              {remainingToday}회
-            </span>
-          </div>
-        </div>
-
-        {freeFeeRemain > 0 && (
-          <div className="mt-4 rounded-[10px] bg-emerald-50 px-3 py-2 text-sm text-emerald-700 ring-1 ring-emerald-100">
-            첫 출금은 수수료가 무료입니다.
-          </div>
-        )}
-
-        <hr className="my-8 border-gray-200" />
 
         {/* (2) 화이트 카드(칩형) 버전 */}
         <div className="rounded-2xl border border-gray-200 bg-white mt-4 p-5">
@@ -262,49 +180,6 @@ export default function WithdrawPage() {
         </div>
 
         <hr className="my-8 border-gray-200" />
-
-        {/* (3) 회색 박스 톤 버전 */}
-        <div className="mt-6 rounded-[12px] bg-gray-50 p-5">
-          <div className="grid gap-4 sm:grid-cols-4">
-            <div>
-              <div className="text-sm text-gray-500">최소 출금 금액</div>
-              <div className="mt-1 font-semibold text-rose-600">
-                {fmtKRW(RULE.minKrw)}
-              </div>
-            </div>
-
-            <div>
-              <div className="text-sm text-gray-500">출금 수수료</div>
-              <div className="mt-1 font-semibold text-gray-900">
-                {(RULE.feeRate * 100).toFixed(0)}%
-              </div>
-            </div>
-
-            <div>
-              <div className="text-sm text-gray-500">일일 출금 제한</div>
-              <div className="mt-1 font-semibold text-gray-900">
-                {RULE.dailyLimit}회
-              </div>
-            </div>
-
-            <div>
-              <div className="text-sm text-gray-500">오늘 신청 가능</div>
-              <div
-                className={`mt-1 font-semibold ${
-                  remainingToday > 0 ? "text-emerald-700" : "text-gray-900"
-                }`}
-              >
-                {remainingToday}회
-              </div>
-            </div>
-          </div>
-
-          {freeFeeRemain > 0 && (
-            <div className="mt-4 rounded-[10px] bg-emerald-50 px-3 py-2 text-sm text-emerald-700 ring-1 ring-emerald-100">
-              첫 출금은 수수료가 무료입니다.
-            </div>
-          )}
-        </div>
       </section>
 
       {/* ── 수익 현황 */}
@@ -487,21 +362,21 @@ export default function WithdrawPage() {
   );
 }
 
-/* ===== 소품 ===== */
-function Row({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="grid grid-cols-[120px_1fr] items-center gap-4">
-      <div className="text-sm text-gray-500">{label}</div>
-      <div>{children}</div>
-    </div>
-  );
-}
+// /* ===== 소품 ===== */
+// function Row({
+//   label,
+//   children,
+// }: {
+//   label: string;
+//   children: React.ReactNode;
+// }) {
+//   return (
+//     <div className="grid grid-cols-[120px_1fr] items-center gap-4">
+//       <div className="text-sm text-gray-500">{label}</div>
+//       <div>{children}</div>
+//     </div>
+//   );
+// }
 
 function GuideItem({
   label,

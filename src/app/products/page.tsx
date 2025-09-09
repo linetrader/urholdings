@@ -1,7 +1,7 @@
-// src/app/products/page.tsx
 import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
 
-// ✅ 커버 파일명 그대로 사용
+// ✅ 커버 이미지
 import coverDoge from "@/images/cover-doge.jpg";
 import coverDatacenter from "@/images/cover-datacenter.png";
 import coverAI from "@/images/cover-ai.jpg";
@@ -12,7 +12,6 @@ type Funding = {
   status: "ACTIVE" | "COMPLETED" | "COMING_SOON";
   cover: StaticImageData;
   desc: string;
-  // 금액 표기용
   investAmount: number; // 투자금
   totalProfit: number; // 총 수익금
   dailyAvgProfit: number; // 일 평균 수익금
@@ -23,7 +22,7 @@ type Funding = {
 
 const WON = (n: number) => n.toLocaleString("ko-KR") + "원";
 
-// === 뱃지(한글) ===
+// === 뱃지 ===
 function Badge({ status }: { status: Funding["status"] }) {
   const map = {
     ACTIVE: { text: "모집중", cls: "bg-emerald-500" },
@@ -39,6 +38,7 @@ function Badge({ status }: { status: Funding["status"] }) {
   );
 }
 
+// === 진행률 바 ===
 function Progress({ pct }: { pct: number }) {
   const safe = Math.min(100, Math.max(0, pct));
   return (
@@ -54,6 +54,7 @@ function Progress({ pct }: { pct: number }) {
   );
 }
 
+// === 카드 ===
 function FundingCard({ f }: { f: Funding }) {
   const isComing = f.status === "COMING_SOON";
 
@@ -76,7 +77,7 @@ function FundingCard({ f }: { f: Funding }) {
         <h3 className="text-2xl font-bold tracking-tight">{f.title}</h3>
         <p className="mt-2 text-sm text-slate-600">{f.desc}</p>
 
-        {/* 금액 정보(전부 한글) */}
+        {/* 금액 정보 */}
         <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
           <dt className="text-slate-500">투자금</dt>
           <dd className="text-slate-800">{WON(f.investAmount)}</dd>
@@ -97,23 +98,27 @@ function FundingCard({ f }: { f: Funding }) {
           </div>
         </div>
 
-        {/* 버튼 (고정 높이 h-12, 하단 고정) */}
-        <button
-          disabled={isComing ? true : false}
-          className={`mt-auto h-12 w-full rounded-xl px-4 text-sm font-semibold transition-colors ${
-            isComing
-              ? "cursor-not-allowed bg-gray-200 text-gray-500"
-              : "bg-indigo-600 text-white hover:bg-indigo-500"
-          }`}
-        >
-          {isComing ? "COMING SOON" : "가입하기"}
-        </button>
+        {/* 버튼 (링크로 이동) */}
+        {isComing ? (
+          <button
+            disabled
+            className="mt-auto h-12 w-full rounded-xl px-4 text-sm font-semibold cursor-not-allowed bg-gray-200 text-gray-500"
+          >
+            COMING SOON
+          </button>
+        ) : (
+          <Link href={`/products/${f.id}`} className="mt-auto">
+            <button className="h-12 w-full rounded-xl px-4 text-sm font-semibold bg-indigo-600 text-white transition-colors hover:bg-indigo-500">
+              가입하기
+            </button>
+          </Link>
+        )}
       </div>
     </article>
   );
 }
 
-// === 데이터 (요청 반영: 펀딩1=99%, 펀딩1·2 모집중, 펀딩3만 커밍순) ===
+// === 더미 데이터 ===
 const data: Funding[] = [
   {
     id: "f1",
@@ -124,7 +129,7 @@ const data: Funding[] = [
     investAmount: 1_000_000_000,
     totalProfit: 5_000_000,
     dailyAvgProfit: 1_000_000,
-    progressPct: 99, // ✅ 99%
+    progressPct: 99,
     raised: 2_970_000_000,
     target: 3_000_000_000,
   },

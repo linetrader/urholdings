@@ -25,48 +25,45 @@ const btnCls = `${ctrlBase} px-4 font-semibold text-white bg-gray-900 hover:bg-b
 const KRW = (n: number) =>
   (n < 0 ? "-" : "") + "₩" + Math.abs(n).toLocaleString("ko-KR");
 
-/* 샘플 데이터 */
+/* 날짜 포맷: 초까지 표시 */
+function formatDateISOToKo(dateIso: string) {
+  const d = new Date(dateIso);
+  return d.toLocaleString("ko-KR", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  });
+}
+
+/* 샘플 데이터 (전부 출금 + 이자 출금요청 + 펀딩II/펀딩I 번갈아) */
 const SAMPLE: Tx[] = (() => {
   const base = new Date("2025-08-01T09:00:00Z").getTime();
   const rows: Tx[] = [];
-  const types: TxType[] = ["입금", "출금", "이자", "구매", "보너스"];
-  const products = ["펀딩 I", "펀딩 II", "펀딩 III", "스테이킹A", "스테이킹B"];
   let bal = 100_000_000;
 
   for (let i = 0; i < 42; i++) {
-    const t = types[i % types.length];
-    const dt = new Date(base + i * 3600 * 1000 * 8);
-    let amt = 0;
-    if (t === "입금") amt = 2_000_000;
-    else if (t === "출금") amt = -1_500_000;
-    else if (t === "이자") amt = 120_000;
-    else if (t === "구매") amt = -3_000_000;
-    else amt = 50_000;
+    const minutesStep = 5 + (i % 11); // 5~15분
+    const secondsStep = (i * 17) % 60; // 0~59초
+    const dt = new Date(base + i * minutesStep * 60_000 + secondsStep * 1000);
+
+    const amt = -1_500_000 - (i % 5) * 10_000; // 전부 출금(음수)
     bal += amt;
 
     rows.push({
       id: "tx_" + (i + 1).toString().padStart(3, "0"),
       date: dt.toISOString(),
-      type: t,
-      product:
-        t === "구매" || t === "이자"
-          ? products[i % products.length]
-          : undefined,
-      memo:
-        t === "입금"
-          ? "계좌이체 입금"
-          : t === "출금"
-          ? "출금 요청 처리"
-          : t === "이자"
-          ? "일일 이자 적립"
-          : t === "구매"
-          ? "상품 매수"
-          : "추천 보너스",
+      type: "출금",
+      product: i % 2 === 0 ? "펀딩II" : "펀딩I",
+      memo: "이자 출금요청",
       amount: amt,
       balance: bal,
       status: i % 11 === 0 ? "대기" : i % 17 === 0 ? "실패" : "완료",
     });
   }
+
   rows.sort((a, b) => +new Date(b.date) - +new Date(a.date));
   return rows;
 })();
@@ -82,7 +79,7 @@ export default function HistoryPage() {
 
   // 페이지네이션
   const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
+  const [pageSize] = useState(10);
 
   const filtered = useMemo(() => {
     const kw = keyword.trim();
@@ -106,7 +103,6 @@ export default function HistoryPage() {
   const currentPage = Math.min(page, totalPages);
   const start = (currentPage - 1) * pageSize;
   const pageItems = filtered.slice(start, start + pageSize);
-  const rowNo = (idx: number) => total - (start + idx);
 
   const clearFilters = () => {
     setDateFrom("");
@@ -115,41 +111,6 @@ export default function HistoryPage() {
     setStatus("");
     setKeyword("");
     setPage(1);
-  };
-
-  const exportCSV = () => {
-    const header = [
-      "No",
-      "거래일시",
-      "분류",
-      "상품",
-      "내용",
-      "금액",
-      "거래후 잔액",
-      "상태",
-      "TX_ID",
-    ];
-    const rows = filtered.map((r, i) => [
-      (total - i).toString(),
-      new Date(r.date).toLocaleString("ko-KR"),
-      r.type,
-      r.product ?? "",
-      r.memo,
-      r.amount.toString(),
-      r.balance.toString(),
-      r.status,
-      r.id,
-    ]);
-    const csv =
-      "\uFEFF" +
-      [header, ...rows].map((r) => r.map(escapeCSV).join(",")).join("\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "거래내역.csv";
-    a.click();
-    URL.revokeObjectURL(url);
   };
 
   return (
@@ -193,7 +154,7 @@ export default function HistoryPage() {
             <select
               value={type}
               onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
-                setStatus(e.target.value as "" | TxStatus);
+                setType(e.target.value as "" | TxType);
                 setPage(1);
               }}
               className="h-10 rounded-lg border px-3 text-sm"
@@ -211,9 +172,9 @@ export default function HistoryPage() {
           <div>
             <div className="mb-1 text-xs text-gray-500">상태</div>
             <select
-              value={type}
+              value={status}
               onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
-                setType(e.target.value as "" | TxType); // ← any 대신 정확한 유니온
+                setStatus(e.target.value as "" | TxStatus);
                 setPage(1);
               }}
               className="h-10 rounded-lg border px-3 text-sm"
@@ -233,7 +194,7 @@ export default function HistoryPage() {
           </button>
         </div>
 
-        {/* 오른쪽: 검색/CSV */}
+        {/* 오른쪽: 검색 */}
         <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-end">
           <div className="flex items-center gap-2">
             <input
@@ -248,62 +209,76 @@ export default function HistoryPage() {
               검색
             </button>
           </div>
-          <button onClick={exportCSV} className={btnCls}>
-            CSV 내보내기
-          </button>
         </div>
       </div>
 
       {/* 테이블 */}
-      <div className="overflow-x-auto rounded-2xl border bg-white">
+      <div className="overflow-x-auto border border-blue-600/20 bg-white shadow-sm">
         <table className="min-w-[900px] w-full text-sm">
-          <thead className="bg-gray-50">
-            <tr className="text-gray-600">
-              <Th>No</Th>
-              <Th>거래일시</Th>
+          {/* 헤더: #4f86ff + 가운데 정렬 */}
+          <thead style={{ backgroundColor: "#4f86ff" }} className="text-white">
+            <tr className="text-center">
+              <Th dense>거래일시</Th>
               <Th>분류</Th>
               <Th>상품</Th>
               <Th>내용</Th>
-              <Th className="text-right">금액</Th>
-              <Th className="text-right">거래 후 잔액</Th>
-              <Th>상태</Th>
+              <Th>금액</Th>
+              <Th>거래 후 잔액</Th>
+              <Th dense>상태</Th>
             </tr>
           </thead>
-          <tbody>
+
+          <tbody className="[&>tr]:border-b [&>tr]:border-gray-100">
             {pageItems.length === 0 ? (
               <tr>
-                <td colSpan={8} className="py-12 text-center text-gray-500">
+                <td colSpan={7} className="py-12 text-center text-gray-500">
                   표시할 거래내역이 없습니다.
                 </td>
               </tr>
             ) : (
-              pageItems.map((r, idx) => (
-                <tr key={r.id} className="border-t last:border-b">
-                  <Td>{rowNo(idx)}</Td>
-                  <Td>{new Date(r.date).toLocaleString("ko-KR")}</Td>
-                  <Td>{r.type}</Td>
+              pageItems.map((r) => (
+                <tr
+                  key={r.id}
+                  className="hover:bg-blue-50/40 transition-colors"
+                >
+                  {/* 거래일시: 상태와 동일 패딩 */}
+                  <Td dense className="whitespace-nowrap">
+                    {formatDateISOToKo(r.date)}
+                  </Td>
+
+                  {/* 분류(고정: 출금) */}
+                  <Td>
+                    <span className="inline-flex items-center bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700 ring-1 ring-blue-200">
+                      출금
+                    </span>
+                  </Td>
+
                   <Td>{r.product ?? "-"}</Td>
-                  <Td className="max-w-[320px]">
+
+                  <Td className="max-w-[360px]">
                     <span className="block truncate" title={r.memo}>
                       {r.memo}
                     </span>
                   </Td>
 
-                  <Td className="text-right font-semibold">
+                  <Td className="font-semibold">
                     <span
                       className={
-                        r.amount > 0
-                          ? "text-emerald-600"
-                          : r.amount < 0
+                        r.amount < 0
                           ? "text-rose-600"
+                          : r.amount > 0
+                          ? "text-emerald-600"
                           : ""
                       }
                     >
                       {KRW(r.amount)}
                     </span>
                   </Td>
-                  <Td className="text-right">{KRW(r.balance)}</Td>
-                  <Td>
+
+                  <Td>{KRW(r.balance)}</Td>
+
+                  {/* 상태: 거래일시와 동일 패딩 */}
+                  <Td dense>
                     <StatusBadge status={r.status} />
                   </Td>
                 </tr>
@@ -311,62 +286,10 @@ export default function HistoryPage() {
             )}
           </tbody>
         </table>
-      </div>
 
-      {/* 하단: 페이지네이션/페이지크기 */}
-      <div className="mt-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
-        <div className="flex items-center gap-2 text-sm text-gray-600">
-          <span>표시 행:</span>
-          <select
-            value={pageSize}
-            onChange={(e) => {
-              setPageSize(Number(e.target.value));
-              setPage(1);
-            }}
-            className="h-9 rounded-lg border px-2"
-          >
-            {[10, 20, 50].map((n) => (
-              <option key={n} value={n}>
-                {n}
-              </option>
-            ))}
-          </select>
-          <span className="ml-2 text-gray-400">
-            총 {total.toLocaleString()}건
-          </span>
-        </div>
-
-        <div className="flex items-center gap-1">
-          <PageBtn onClick={() => setPage(1)} disabled={currentPage === 1}>
-            {"<<"}
-          </PageBtn>
-          <PageBtn
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            disabled={currentPage === 1}
-          >
-            {"<"}
-          </PageBtn>
-          {rangeAround(currentPage, totalPages, 5).map((p) => (
-            <PageBtn
-              key={p}
-              onClick={() => setPage(p)}
-              active={p === currentPage}
-            >
-              {p}
-            </PageBtn>
-          ))}
-          <PageBtn
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            disabled={currentPage === totalPages}
-          >
-            {">"}
-          </PageBtn>
-          <PageBtn
-            onClick={() => setPage(totalPages)}
-            disabled={currentPage === totalPages}
-          >
-            {">>"}
-          </PageBtn>
+        {/* 하단 요약/페이지 안내줄 */}
+        <div className="flex items-center justify-between bg-blue-50/40 px-4 py-3 text-xs text-gray-600">
+          <div>총 {total.toLocaleString()}건</div>
         </div>
       </div>
     </main>
@@ -377,25 +300,44 @@ export default function HistoryPage() {
 function Th({
   children,
   className = "",
+  dense,
 }: {
   children: React.ReactNode;
   className?: string;
+  dense?: boolean;
 }) {
+  // dense면 px-3 py-2, 아니면 기존 px-5 py-3.5
   return (
-    <th className={`px-4 py-3 text-left text-xs font-semibold ${className}`}>
+    <th
+      className={`${
+        dense ? "px-3 py-2" : "px-5 py-3.5"
+      } text-center text-xs font-semibold ${className}`}
+    >
       {children}
     </th>
   );
 }
+
 function Td({
   children,
   className = "",
+  dense,
 }: {
   children: React.ReactNode;
   className?: string;
+  dense?: boolean;
 }) {
-  return <td className={`px-4 py-3 align-middle ${className}`}>{children}</td>;
+  return (
+    <td
+      className={`${
+        dense ? "px-3 py-2" : "px-5 py-3.5"
+      } align-middle text-center ${className}`}
+    >
+      {children}
+    </td>
+  );
 }
+
 function StatusBadge({ status }: { status: TxStatus }) {
   const map =
     status === "완료"
@@ -410,43 +352,4 @@ function StatusBadge({ status }: { status: TxStatus }) {
       {status}
     </span>
   );
-}
-function PageBtn({
-  onClick,
-  children,
-  disabled,
-  active,
-}: {
-  onClick: () => void;
-  children: React.ReactNode;
-  disabled?: boolean;
-  active?: boolean;
-}) {
-  return (
-    <button
-      onClick={onClick}
-      disabled={disabled}
-      className={`h-9 min-w-9 rounded-lg px-3 text-sm ${
-        active
-          ? "bg-gray-900 text-white"
-          : "border bg-white text-gray-700 hover:bg-gray-50"
-      } disabled:opacity-40 disabled:cursor-not-allowed`}
-    >
-      {children}
-    </button>
-  );
-}
-
-/* ===== helpers ===== */
-function escapeCSV(v: string) {
-  if (/[",\n]/.test(v)) return `"${v.replace(/"/g, '""')}"`;
-  return v;
-}
-function rangeAround(cur: number, last: number, maxCount = 5) {
-  const half = Math.floor(maxCount / 2);
-  let start = Math.max(1, cur - half);
-  const end = Math.min(last, start + maxCount - 1); // ← let → const
-
-  start = Math.max(1, Math.min(start, end - maxCount + 1));
-  return Array.from({ length: end - start + 1 }, (_, i) => start + i);
 }

@@ -111,7 +111,7 @@ function FundingCard({ f }: { f: Funding }) {
         {/* 금액: 한 줄씩 */}
         <div className="mt-4 grid gap-2">
           <LineStat label="구매 금액" value={WON(f.investAmount)} />
-          <LineStat label="총 수익" value={WON(f.totalProfit)} highlight />
+          <LineStat label="일일 수익" value={WON(f.totalProfit)} highlight />
         </div>
 
         {/* 원 수익 표시(누적) */}
@@ -132,18 +132,6 @@ function FundingCard({ f }: { f: Funding }) {
             <span className="tabular-nums">{WON(f.target)}</span>
           </div>
         </div>
-
-        {/* 버튼(고정 높이) */}
-        <button
-          disabled={isComing}
-          className={`mt-auto h-12 w-full rounded-xl px-4 text-sm font-semibold transition-colors ${
-            isComing
-              ? "cursor-not-allowed bg-gray-200 text-gray-500"
-              : "bg-indigo-600 text-white hover:bg-indigo-500"
-          }`}
-        >
-          {isComing ? "COMING SOON" : "가입하기"}
-        </button>
       </div>
     </article>
   );

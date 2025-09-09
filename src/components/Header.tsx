@@ -5,58 +5,94 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import logo from "@/images/logo.png";
+import logo from "@/images/logo.png"; // 검정 로고
+import wLogo from "@/images/w_logo.png"; // 흰색 로고
 
 export default function Header() {
   const pathname = usePathname();
+  const isHome = pathname === "/";
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
+  // 스크롤에 따라 헤더 스타일 전환
   useEffect(() => {
-    // 라우트 변경 시 모바일 메뉴 닫기
-    setOpen(false);
-  }, [pathname]);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // 라우트 변경 시 모바일 메뉴 닫기
+  useEffect(() => setOpen(false), [pathname]);
 
   const LEFT = [
     { name: "회사소개", href: "/company" },
     { name: "대시보드", href: "/dashboard" },
   ];
-
   const CENTER = [
     { name: "투자 상품", href: "/products" },
     { name: "거래 내역", href: "/transactions" },
     { name: "출금", href: "/withdraw" },
+    { name: "이벤트", href: "/events" },
     { name: "고객센터", href: "/support" },
   ];
-
   const RIGHT = [
     { name: "로그인", href: "/auth/login" },
     { name: "회원가입", href: "/auth/register" },
   ];
-
   const MENUS_WITHOUT_AUTH = [...LEFT, ...CENTER];
+
+  // 투명모드인지? (홈 + 아직 스크롤 전)
+  const isTransparent = isHome && !scrolled;
 
   const linkClass = (active: boolean) =>
     [
       "px-2 py-1 transition-colors",
-      "text-gray-700",
-      "hover:text-black hover:font-semibold",
-      active && "text-black font-semibold",
+      isTransparent
+        ? "text-white/90 hover:text-white"
+        : "text-gray-700 hover:text-black",
+      active &&
+        (isTransparent
+          ? "text-white font-semibold"
+          : "text-black font-semibold"),
     ]
       .filter(Boolean)
       .join(" ");
 
+  const logoSrc = isTransparent ? wLogo : logo;
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 border-b bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+    <header
+      className={[
+        "fixed inset-x-0 top-0 z-50 transition-all",
+        "border-b",
+        isTransparent
+          ? "bg-transparent border-transparent"
+          : "bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80 border-gray-200 shadow-sm",
+      ].join(" ")}
+    >
       <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* 로고 */}
         <Link href="/" className="flex items-center gap-2">
-          <Image src={logo} alt="로고" className="h-8 w-auto" priority />
-          <span className="hidden sm:inline font-semibold">워딩홀딩스</span>
+          <Image src={logoSrc} alt="로고" className="h-18 w-auto" priority />
+          <span
+            className={[
+              "hidden sm:inline font-semibold",
+              isTransparent ? "text-white" : "text-gray-900",
+            ].join(" ")}
+          >
+            MH그룹
+          </span>
         </Link>
 
         {/* 데스크톱 내비게이션 (가운데 고정) */}
         <nav className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block">
-          <div className="flex items-center text-sm">
+          <div
+            className={[
+              "flex items-center text-sm",
+              isTransparent ? "text-white" : "text-gray-900",
+            ].join(" ")}
+          >
             {/* 왼쪽 묶음 */}
             <div className="flex items-center gap-6">
               {LEFT.map((n) => (
@@ -71,7 +107,14 @@ export default function Header() {
             </div>
 
             {/* 구분자 */}
-            <span className="mx-6 select-none text-gray-300">|</span>
+            <span
+              className={[
+                "mx-6 select-none",
+                isTransparent ? "text-white/40" : "text-gray-300",
+              ].join(" ")}
+            >
+              |
+            </span>
 
             {/* 중앙 묶음 */}
             <div className="flex items-center gap-6">
@@ -88,7 +131,7 @@ export default function Header() {
           </div>
         </nav>
 
-        {/* 오른쪽: 로그인/회원가입 (모바일/데스크톱 공통 노출) */}
+        {/* 오른쪽: 로그인/회원가입 */}
         <div className="flex items-center gap-4 sm:gap-6">
           {RIGHT.map((n) => (
             <Link
@@ -100,15 +143,19 @@ export default function Header() {
             </Link>
           ))}
 
-          {/* 모바일 햄버거 버튼 (md 이상에서는 감춤) */}
+          {/* 모바일 햄버거 버튼 */}
           <button
             type="button"
             aria-label="메뉴 열기"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-md border bg-white/70 text-gray-700 shadow-sm hover:bg-white"
+            className={[
+              "md:hidden inline-flex h-9 w-9 items-center justify-center rounded-md border transition-colors",
+              isTransparent
+                ? "border-white/30 bg-white/10 text-white hover:bg-white/20"
+                : "border-gray-200 bg-white/80 text-gray-700 hover:bg-white",
+            ].join(" ")}
           >
-            {/* 3선 아이콘 */}
             <svg
               viewBox="0 0 24 24"
               className="h-5 w-5"
@@ -123,7 +170,7 @@ export default function Header() {
         </div>
       </div>
 
-      {/* 모바일 드롭다운 메뉴 (로그인/회원가입 제외) */}
+      {/* 모바일 드롭다운 (항상 흰 배경) */}
       <div
         className={[
           "md:hidden transition-[max-height] overflow-hidden border-t bg-white",
