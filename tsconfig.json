@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "ES2017",
+    "target": "ES2024",
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
@@ -13,15 +13,21 @@
     "isolatedModules": true,
     "jsx": "preserve",
     "incremental": true,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
+    "plugins": [{ "name": "next" }],
+
+    /* ⬇️ 중요: baseUrl과 paths */
+    "baseUrl": ".", // 프로젝트 루트
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["src/*"] // src 기준으로 @ 별칭 매핑
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+
+  /* ⬇️ include를 src/* 로 한정 */
+  "include": [
+    "next-env.d.ts",
+    "src/**/*", // src 폴더 전체를 명시
+    ".next/types/**/*.ts"
+  ],
+
   "exclude": ["node_modules"]
 }

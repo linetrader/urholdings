@@ -1,0 +1,29 @@
+
+model History {
+  id           String        @id @default(uuid()) @db.Uuid
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  userId       String        @db.Uuid
+  productId    String?       @db.Uuid
+  kind         HistoryKind
+  status       HistoryStatus @default(PENDING)
+
+  // 금액/수량
+  amount       Decimal       @db.Decimal(20, 2)
+  quantity     Decimal?      @db.Decimal(38, 18)
+
+  // 외부 결제/이체/트랜잭션 식별자
+  externalRef  String?
+  memo         String?
+
+  requestedAt  DateTime      @default(now())
+  processedAt  DateTime?
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product      Product?      @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([productId, createdAt])
+  @@index([status, createdAt])
+}

@@ -1,0 +1,17 @@
+model BankAccount {
+  id            String   @id @default(uuid()) @db.Uuid
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  userId        String   @db.Uuid
+  bankName      String
+  accountNumber String
+  holderName    String
+  isDefault     Boolean  @default(true)
+  verifiedAt    DateTime?
+
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, accountNumber])
+  @@index([userId, isDefault])
+}
