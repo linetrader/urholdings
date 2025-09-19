@@ -1,3 +1,4 @@
+// src/app/(site)/products/[id]/payment/PaymentClient.tsx
 "use client";
 
 import { useState, useRef, useEffect } from "react";
@@ -12,19 +13,21 @@ declare global {
           bname: string;
           buildingName: string;
         }) => void;
-      }) => { open: () => void }; // ✅ 반환 객체에 open() 있음
+      }) => { open: () => void };
     };
   }
 }
 
-export {};
-
 export default function PaymentClient({
   amount,
   product,
+  postUrl,
+  aid,
 }: {
   amount: number;
   product: string;
+  postUrl: string; // ✅ API 제출 주소
+  aid?: string | null; // ✅ draft 사용 시 전달
 }) {
   const [name, setName] = useState("");
   const [dob, setDob] = useState("");
@@ -34,7 +37,6 @@ export default function PaymentClient({
   const [agree, setAgree] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  // ✅ 카카오 주소 검색 스크립트 로드
   useEffect(() => {
     const script = document.createElement("script");
     script.src =
@@ -43,22 +45,17 @@ export default function PaymentClient({
     document.body.appendChild(script);
   }, []);
 
-  // 한국 시간
   const today = new Date();
   const koreaOffset = 9 * 60;
   const utc = today.getTime() + today.getTimezoneOffset() * 60000;
   const koreaTime = new Date(utc + koreaOffset * 60000);
-  const formattedDate = `${koreaTime.getFullYear()}년 ${(
+  const formattedDate = `${koreaTime.getFullYear()}년 ${String(
     koreaTime.getMonth() + 1
-  )
-    .toString()
-    .padStart(2, "0")}월 ${koreaTime.getDate().toString().padStart(2, "0")}일`;
+  ).padStart(2, "0")}월 ${String(koreaTime.getDate()).padStart(2, "0")}일`;
 
-  // 서명 캔버스 로직
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     let drawing = false;
@@ -82,7 +79,6 @@ export default function PaymentClient({
       ctx.beginPath();
       ctx.moveTo(pos.x, pos.y);
     };
-
     const draw = (e: MouseEvent | TouchEvent) => {
       if (!drawing) return;
       const pos = getPos(e);
@@ -91,7 +87,6 @@ export default function PaymentClient({
       ctx.lineWidth = 2;
       ctx.stroke();
     };
-
     const end = () => {
       drawing = false;
     };
@@ -123,29 +118,19 @@ export default function PaymentClient({
     }
   };
 
-  const formatName = (value: string) => {
-    // 한글(가-힣) + 영문(a-zA-Z)만 허용
-    return value.replace(/[^a-zA-Z가-힣]/g, "");
+  const formatName = (v: string) => v.replace(/[^a-zA-Z가-힣]/g, "");
+  const formatDob = (v: string) => {
+    const numbers = v.replace(/\D/g, "");
+    if (numbers.length <= 4) return numbers;
+    if (numbers.length <= 6) return numbers.replace(/(\d{4})(\d{2})/, "$1-$2");
+    return numbers.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3");
   };
-
-  // 생년월일 포맷 (YYYY-MM-DD)
-  const formatDob = (value: string) => {
-    const numbers = value.replace(/\D/g, ""); // 숫자만 추출
-    if (numbers.length <= 4) return numbers; // YYYY
-    if (numbers.length <= 6) return numbers.replace(/(\d{4})(\d{2})/, "$1-$2"); // YYYY-MM
-    return numbers.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3"); // YYYY-MM-DD
-  };
-
-  // 이메일 검증
-  const isValidEmail = (email: string) =>
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-  // 전화번호 포맷
-  const formatPhone = (value: string) => {
-    const numbers = value.replace(/\D/g, "");
-    if (numbers.length < 4) return numbers;
-    if (numbers.length < 7) return numbers.replace(/(\d{3})(\d+)/, "$1-$2");
-    return numbers.replace(/(\d{3})(\d{4})(\d{4})/, "$1-$2-$3");
+  const isValidEmail = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+  const formatPhone = (v: string) => {
+    const n = v.replace(/\D/g, "");
+    if (n.length < 4) return n;
+    if (n.length < 7) return n.replace(/(\d{3})(\d+)/, "$1-$2");
+    return n.replace(/(\d{3})(\d{4})(\d{4})/, "$1-$2-$3");
   };
 
   const searchAddress = () => {
@@ -166,7 +151,6 @@ export default function PaymentClient({
   };
 
   const handleSubmit = () => {
-    // 필수 입력값 체크
     if (!name.trim()) return alert("성명을 입력해주세요.");
     if (!dob.trim()) return alert("생년월일을 선택해주세요.");
     if (!email.trim() || !isValidEmail(email))
@@ -176,34 +160,43 @@ export default function PaymentClient({
     if (!address.trim()) return alert("주소를 입력해주세요.");
     if (!agree) return alert("약관에 동의해야 합니다.");
 
-    // 서명 체크
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-
     const empty = ctx
       .getImageData(0, 0, canvas.width, canvas.height)
       .data.every((v) => v === 0);
     if (empty) return alert("서명을 해주세요.");
 
-    // POST form 생성
+    // ✅ 서버 API로 POST (aid가 있으면 함께 보냄)
     const form = document.createElement("form");
     form.method = "POST";
-    form.action = "/products/f1/complete/submit";
+    form.action = postUrl;
 
-    const fields = { amount, product, name, dob, email, phone, address };
-    Object.entries(fields).forEach(([key, val]) => {
+    const fields: Record<string, string | number | undefined> = {
+      amount, // draft 없을 때 폴백
+      product,
+      name,
+      birth: dob,
+      email,
+      phone,
+      address,
+      ...(aid ? { aid } : {}),
+    };
+    Object.entries(fields).forEach(([k, v]) => {
+      if (v === undefined || v === null || v === "") return;
       const input = document.createElement("input");
       input.type = "hidden";
-      input.name = key;
-      input.value = val.toString();
+      input.name = k;
+      input.value = String(v);
       form.appendChild(input);
     });
 
     document.body.appendChild(form);
     form.submit();
   };
+
   return (
     <div className="min-h-screen p-6 flex justify-center">
       <div className="w-full max-w-4xl bg-white rounded-2xl shadow-2xl p-6 flex flex-col space-y-6">
@@ -294,7 +287,6 @@ export default function PaymentClient({
             onChange={(e) => setName(formatName(e.target.value))}
             className="w-full border border-gray-300 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
           />
-
           <input
             type="text"
             placeholder="생년월일 (YYYY-MM-DD)"
@@ -303,7 +295,6 @@ export default function PaymentClient({
             maxLength={10}
             className="w-full border border-gray-300 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
           />
-
           <input
             type="email"
             placeholder="이메일을 입력하세요"
@@ -369,7 +360,7 @@ export default function PaymentClient({
           />
         </div>
 
-        {/* 제출 버튼 */}
+        {/* 제출 */}
         <button
           onClick={handleSubmit}
           className="w-full py-3 bg-blue-600 text-white font-bold rounded-2xl hover:bg-blue-700 transition"

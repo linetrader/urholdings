@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import Image from "next/image";
-import logo from "@/images/logo.png"; // 검정 로고
-import wLogo from "@/images/w_logo.png"; // 흰색 로고
+import logo from "@/images/logo.png";
+import wLogo from "@/images/w_logo.png";
 
 export default function Header() {
   const pathname = usePathname();
@@ -15,7 +15,6 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // 스크롤에 따라 헤더 스타일 전환
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
@@ -23,18 +22,14 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // 라우트 변경 시 모바일 메뉴 닫기
   useEffect(() => setOpen(false), [pathname]);
 
-  // 약관/개인정보/마케팅 페이지 or 모달 embed=1 이면 헤더 숨김
   const isLegal =
     pathname === "/terms" ||
     pathname === "/privacy" ||
     pathname === "/marketing";
   const isEmbed = searchParams.get("embed") === "1";
-  if (isLegal || isEmbed) {
-    return null;
-  }
+  if (isLegal || isEmbed) return null;
 
   const LEFT = [
     { name: "회사소개", href: "/company" },
@@ -71,9 +66,16 @@ export default function Header() {
 
   const logoSrc = isTransparent ? wLogo : logo;
 
+  // lang 쿼리를 추가해 주는 함수
+  const withLang = (lang: "ko" | "en") => {
+    const sp = new URLSearchParams(searchParams?.toString());
+    sp.set("lang", lang);
+    const qs = sp.toString();
+    return qs ? `${pathname}?${qs}` : `${pathname}?lang=${lang}`;
+  };
+
   return (
     <>
-      {/* 고정 헤더 */}
       <header
         className={[
           "fixed inset-x-0 top-0 z-50 transition-all",
@@ -97,7 +99,7 @@ export default function Header() {
             </span>
           </Link>
 
-          {/* 데스크톱 내비게이션 (가운데) */}
+          {/* 가운데 메뉴 */}
           <nav className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block">
             <div
               className={[
@@ -105,7 +107,6 @@ export default function Header() {
                 isTransparent ? "text-white" : "text-gray-900",
               ].join(" ")}
             >
-              {/* 왼쪽 */}
               <div className="flex items-center gap-6">
                 {LEFT.map((n) => (
                   <Link
@@ -118,7 +119,6 @@ export default function Header() {
                 ))}
               </div>
 
-              {/* 구분자 */}
               <span
                 className={[
                   "mx-6 select-none",
@@ -128,7 +128,6 @@ export default function Header() {
                 |
               </span>
 
-              {/* 중앙 */}
               <div className="flex items-center gap-6">
                 {CENTER.map((n) => (
                   <Link
@@ -143,7 +142,7 @@ export default function Header() {
             </div>
           </nav>
 
-          {/* 오른쪽 */}
+          {/* 오른쪽 메뉴 + 언어 전환 */}
           <div className="flex items-center gap-4 sm:gap-6">
             {RIGHT.map((n) => (
               <Link
@@ -155,7 +154,15 @@ export default function Header() {
               </Link>
             ))}
 
-            {/* 모바일 햄버거 버튼 */}
+            {/* 언어 스위처: ?lang=ko / ?lang=en */}
+            <Link href={withLang("ko")} className={linkClass(false)}>
+              한국어
+            </Link>
+            <Link href={withLang("en")} className={linkClass(false)}>
+              English
+            </Link>
+
+            {/* 모바일 메뉴 버튼 */}
             <button
               type="button"
               aria-label="메뉴 열기"
@@ -206,12 +213,19 @@ export default function Header() {
                   </Link>
                 </li>
               ))}
+              {/* 모바일에서도 언어 선택 */}
+              <li className="flex gap-3 pt-2">
+                <Link href={withLang("ko")} className="text-gray-700">
+                  한국어
+                </Link>
+                <Link href={withLang("en")} className="text-gray-700">
+                  English
+                </Link>
+              </li>
             </ul>
           </nav>
         </div>
       </header>
-
-      {/* 스페이서 (헤더 높이 확보) */}
       <div aria-hidden className="h-16" />
     </>
   );

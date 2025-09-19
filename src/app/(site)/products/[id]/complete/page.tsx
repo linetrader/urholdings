@@ -1,28 +1,37 @@
-// src/app/products/f1/complete/page.tsx
+// src/app/(site)/products/[id]/complete/page.tsx
 import { cookies } from "next/headers";
-import ButtonRow from "./ButtonRow";
-import CopyButton from "./CopyButton";
+import { getProductById } from "@/lib/db";
+import ButtonRow from "../components/ButtonRow";
+import CopyButton from "../components/CopyButton";
 
 export const dynamic = "force-dynamic";
 
-// ⬇️ async로 선언하고 cookies()를 await
-export default async function InvestmentContractCompletePage() {
-  const cookieStore = await cookies(); // ✅ Next.js 15: Promise 반환
-  const cookieVal = cookieStore.get("completePayload")?.value;
+export default async function CompletePage({
+  params,
+}: {
+  params: { id: string };
+}) {
+  const store = await cookies();
+  const raw = store.get("completePayload")?.value;
 
-  let amount = 0,
-    product = "",
-    contractNumber = "",
-    completedAt = "";
-  if (cookieVal) {
+  let amount = 0;
+  let productKey = params.id; // 쿠키에 id가 오든 name이 오든 대응
+  let contractNumber = "";
+  let completedAt = "";
+
+  if (raw) {
     try {
-      const data = JSON.parse(decodeURIComponent(cookieVal));
+      const data = JSON.parse(decodeURIComponent(raw));
       amount = Number(data.amount) || 0;
-      product = String(data.product || "");
+      productKey = String(data.product || productKey);
       contractNumber = String(data.contractNumber || "");
       completedAt = String(data.completedAt || "");
     } catch {}
   }
+
+  // ✅ id → 실제 상품명으로 매핑 (id가 아니면 그대로 사용)
+  const dbProd = await getProductById(productKey);
+  const productName = dbProd?.name ?? productKey;
 
   const bankName = "국민은행";
   const accountHolder = "김명한";
@@ -31,10 +40,7 @@ export default async function InvestmentContractCompletePage() {
   return (
     <div className="min-h-screen p-6 flex justify-center">
       <div className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl p-10 space-y-10">
-        {/* 상단 안내 */}
-
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 ring-1 ring-emerald-100">
-          {/* 체크 아이콘 */}
           <svg
             viewBox="0 0 24 24"
             aria-hidden
@@ -46,6 +52,7 @@ export default async function InvestmentContractCompletePage() {
             />
           </svg>
         </div>
+
         <div className="text-center space-y-3">
           <h1 className="text-3xl font-bold text-green-600 leading-snug">
             투자조합 계약이 완료되었습니다!
@@ -55,7 +62,6 @@ export default async function InvestmentContractCompletePage() {
           </p>
         </div>
 
-        {/* 계약 정보 */}
         <div className="space-y-6">
           <h2 className="text-2xl font-semibold border-b pb-3 leading-snug">
             계약 정보
@@ -66,7 +72,8 @@ export default async function InvestmentContractCompletePage() {
               {contractNumber || "-"}
             </p>
             <p>
-              <span className="font-medium">투자 상품:</span> {product || "-"}
+              <span className="font-medium">투자 상품:</span>{" "}
+              {productName || "-"}
             </p>
             <p>
               <span className="font-medium">투자 금액:</span> ₩
@@ -79,7 +86,6 @@ export default async function InvestmentContractCompletePage() {
           </div>
         </div>
 
-        {/* 계좌 정보 */}
         <div className="space-y-6">
           <h2 className="text-2xl font-semibold border-b pb-3 leading-snug">
             투자금 입금 계좌 정보
@@ -91,7 +97,6 @@ export default async function InvestmentContractCompletePage() {
             <p>
               <span className="font-medium">예금주:</span> {accountHolder}
             </p>
-
             <div className="flex items-center justify-between">
               <p>
                 <span className="font-medium">계좌번호:</span> {accountNumber}
@@ -104,7 +109,6 @@ export default async function InvestmentContractCompletePage() {
           </div>
         </div>
 
-        {/* 버튼(클라이언트 컴포넌트) */}
         <ButtonRow accountNumber={accountNumber} />
       </div>
     </div>

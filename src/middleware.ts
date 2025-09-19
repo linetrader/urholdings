@@ -1,10 +1,11 @@
 // src/middleware.ts
-import type { NextRequest } from "next/server";
-import { NextResponse } from "next/server";
+import createMiddleware from "next-intl/middleware";
 
-export function middleware(_req: NextRequest) {
-  return NextResponse.next(); // 무조건 통과
-}
+export default createMiddleware({
+  locales: ["ko", "en"],
+  defaultLocale: "ko",
+});
 
-// 매처도 비워서 사실상 미동작
-export const config = { matcher: [] };
+export const config = {
+  matcher: ["/((?!api|_next|.*\\..*).*)"],
+};
