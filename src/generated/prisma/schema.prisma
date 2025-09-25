@@ -1,0 +1,266 @@
+model BankAccount {
+  id        String   @id @default(uuid()) @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId        String    @db.Uuid
+  bankName      String
+  accountNumber String
+  holderName    String
+  isDefault     Boolean   @default(true)
+  verifiedAt    DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, accountNumber])
+  @@index([userId, isDefault])
+}
+
+enum HistoryKind {
+  DEPOSIT // 입금
+  WITHDRAW // 출금
+  PURCHASE // 구매(상품 매수/신규 가입)
+}
+
+enum HistoryStatus {
+  PENDING // 대기
+  COMPLETED // 완료
+  REJECTED // 거절
+}
+
+enum InquiryType {
+  GENERAL
+  BILLING
+  TECH
+  WITHDRAW
+  DEPOSIT
+  PRODUCT
+  OTHER
+}
+
+enum InquiryStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  REJECTED
+}
+
+model History {
+  id        String   @id @default(uuid()) @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId    String        @db.Uuid
+  productId String?       @db.Uuid
+  kind      HistoryKind
+  status    HistoryStatus @default(PENDING)
+
+  // 금액/수량
+  amount   Decimal  @db.Decimal(20, 2)
+  quantity Decimal? @db.Decimal(38, 18)
+
+  // 외부 결제/이체/트랜잭션 식별자
+  externalRef String?
+  memo        String?
+
+  requestedAt DateTime  @default(now())
+  processedAt DateTime?
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([productId, createdAt])
+  @@index([status, createdAt])
+}
+
+model Inquiry {
+  id        String   @id @default(uuid()) @db.Uuid // PK. UUID 자동 생성. 문의 고유 식별자
+  createdAt DateTime @default(now()) // 생성 시각. 문의 작성 시 자동 입력
+  updatedAt DateTime @updatedAt // 수정 시각. 문의 내용·상태 변경 시 자동 갱신
+
+  userId String?       @db.Uuid // 문의 작성자(User) FK. 로그인 사용자면 User.id 저장, 비회원 문의는 NULL
+  type   InquiryType // 문의 유형(enum). 예: ACCOUNT, PAYMENT, ETC
+  status InquiryStatus @default(OPEN) // 처리 상태(enum). 기본값 OPEN. 예: OPEN, IN_PROGRESS, CLOSED
+
+  authorName String // 작성자 이름. 로그인 유저면 User.name 복사, 비회원이면 직접 입력
+  phone      String // 작성자 휴대폰 번호. 필수
+  title      String // 문의 제목. 필수
+  body       String // 문의 본문 내용. 필수
+
+  assigneeId  String?             @db.Uuid // 담당 관리자(User) ID. 배정되지 않았으면 NULL
+  attachments InquiryAttachment[] // 첨부 파일 다건 관계. InquiryAttachment 테이블 참조
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  // 작성자와의 관계. User 삭제 시 NULL로 유지
+
+  @@index([userId, createdAt]) // 사용자별 문의 목록 조회 최적화
+  @@index([status, createdAt]) // 상태별/생성일별 필터링 최적화
+}
+
+model InquiryAttachment {
+  id        String  @id @default(uuid()) @db.Uuid
+  inquiryId String  @db.Uuid
+  fileName  String
+  fileUrl   String // S3/GCS 등
+  fileSize  Int?
+  mimeType  String?
+
+  inquiry Inquiry @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+
+  @@index([inquiryId])
+}
+
+model MarketingConsent {
+  id            String   @id @default(uuid()) @db.Uuid
+  createdAt     DateTime @default(now())
+  userId        String   @db.Uuid
+  policyVersion String // 약관/고지 버전
+  consented     Boolean
+  consentedAt   DateTime @default(now())
+  ipAddress     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, policyVersion])
+}
+
+model Product {
+  id        String   @id @default(uuid()) @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  name         String  @unique
+  description  String
+  // 운영 표시 값(옵션)
+  isActive     Boolean @default(true)
+  displayOrder Int     @default(0)
+
+  // 대시보드 표시에 쓰는 스냅샷 테이블(일별)
+  metrics   ProductMetricDaily[]
+  positions UserPosition[]
+  histories History[]
+
+  // 필요하면 즉시 표시용 캐시 필드(배치 업데이트)
+  totalBalance Decimal? @db.Decimal(20, 2)
+  roi          Decimal? @db.Decimal(9, 6)
+}
+
+model ProductMetricDaily {
+  id           String   @id @default(uuid()) @db.Uuid
+  productId    String   @db.Uuid
+  date         DateTime // 자정 기준(UTC/로컬 정책 합의 필요)
+  totalBalance Decimal  @db.Decimal(20, 2)
+  roi          Decimal  @db.Decimal(9, 6)
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, date])
+  @@index([date])
+}
+
+model SupportInquiry {
+  id        String   @id @default(uuid()) @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // 작성자 (User.id가 String @db.Uuid 라는 전제)
+  userId String @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  type    InquiryType
+  phone   String
+  email   String
+  writer  String
+  title   String
+  content String      @db.Text
+
+  files SupportFile[]
+}
+
+model SupportFile {
+  id        String   @id @default(uuid()) @db.Uuid
+  createdAt DateTime @default(now())
+
+  inquiryId String         @db.Uuid
+  inquiry   SupportInquiry @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+
+  path String // /uploads/support/{inquiryId}/{file}
+  name String
+  mime String
+  size Int
+}
+
+// /home/linetrader/project/urholding/front/prisma/schema/User.prisma
+
+model User {
+  id        String   @id @default(uuid()) @db.Uuid // PK. UUID 자동 생성. 사용자 고유 식별자
+  createdAt DateTime @default(now()) // 생성 시각. 레코드 생성 시 현재시간 자동 입력
+  updatedAt DateTime @updatedAt // 수정 시각. 레코드가 변경될 때마다 자동 갱신
+
+  email           String    @unique // 로그인용 이메일. 중복 불가
+  role            String    @default("user") // 권한. "user"(기본) 또는 "admin"
+  passwordHash    String // 비밀번호 해시. bcrypt 등으로 암호화된 문자열
+  name            String // 사용자 이름
+  phone           String    @unique // 휴대폰 번호. 숫자만 저장, 중복 불가
+  marketingOptIn  Boolean   @default(false) // 마케팅 수신 동의 여부 (true/false)
+  emailVerifiedAt DateTime? // 이메일 인증 완료 시각. 인증 전이면 NULL
+  phoneVerifiedAt DateTime? // 휴대폰 인증 완료 시각. 인증 전이면 NULL
+
+  // 추천인 관련
+  referralCode String  @unique // 본인 추천 코드. 중복 불가
+  referrerId   String? @db.Uuid // 추천해 준 사용자 ID. 없을 수 있음
+  referrer     User?   @relation("UserReferrals", fields: [referrerId], references: [id])
+  // referrerId가 가리키는 상위 User (추천인)
+  referees     User[]  @relation("UserReferrals") // 자신을 추천인으로 둔 하위 User 목록 (피추천인)
+
+  // 다른 테이블과의 관계
+  bankAccounts      BankAccount[] // 연결된 은행계좌 레코드 목록
+  positions         UserPosition[] // 사용자 직책/역할 등 추가 정보
+  histories         History[] // 거래·활동 내역
+  inquiries         Inquiry[] // 고객 문의 내역
+  marketingConsents MarketingConsent[] // 마케팅 동의 이력(버전 관리 등)
+
+  // 운영 편의
+  deletedAt      DateTime? // 소프트 삭제 시각. NULL이면 활성 상태
+  SupportInquiry SupportInquiry[]
+
+  @@index([createdAt]) // createdAt 컬럼 인덱스 (최근 가입자 조회용)
+  @@index([phone]) // phone 컬럼 인덱스 (전화번호 검색 최적화)
+}
+
+model UserPosition {
+  id        String   @id @default(uuid()) @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId    String @db.Uuid
+  productId String @db.Uuid
+
+  // 현재 잔고(한 행 집계)
+  quantity Decimal @db.Decimal(38, 18)
+  amount   Decimal @db.Decimal(20, 2)
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId]) // 유저-상품 당 1행
+  @@index([userId])
+  @@index([productId])
+}
+
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}

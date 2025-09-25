@@ -1,5 +1,54 @@
 {
-  "Home": {
-    "welcome": "환영합니다"
+  "common": {
+    "join": "회원가입",
+    "login": "로그인",
+    "seeAllEvents": "현재 진행중인 다른 이벤트 모두 보러가기"
+  },
+  "promo": {
+    "imageAlt": "프로모션 이미지"
+  },
+  "auth": {
+    "prompt": "상품 가입을 위해 로그인을 해주세요"
+  },
+  "pitch": {
+    "title": "1억을 투자하면",
+    "desc": "1년간 {monthlyInterest}을 받을 수 있어요.",
+    "monthlyInterestLabel": "매월 이자율"
+  },
+  "events": {
+    "title1": "이번 달 상품1 이벤트",
+    "title2": "올 해 추천 이벤트",
+    "title3": "이번 달 상품 2 이벤트",
+    "cardImageAlt": "{title}"
+  },
+  "metrics": {
+    "registeredTotal": "누적 가입자 수",
+    "registeredUnit": "명",
+    "investAmountTotal": "누적 투자금액",
+    "investAmountUnit": "억원",
+    "customerSatisfaction": "고객 만족도",
+    "payoutRate": "이자 지급률",
+    "percentUnit": "%"
+  },
+  "tiles": {
+    "companyTitle": "회사 소개",
+    "companyDesc": "워딩 홀딩스의 비전과 경영이념이 궁금하다면?",
+    "dashboardTitle": "대시보드",
+    "dashboardDesc": "내가 투자한 상품이 얼마의 수익을 얻었는지\n궁금하다면?",
+    "companyImageAlt": "회사 소개",
+    "dashboardImageAlt": "대시보드"
+  },
+  "video": {
+    "companyPosterAlt": "회사 소개 영상"
+  },
+  "reviews": {
+    "sectionTitle": "가입 후기",
+    "ratingStars": "★★★★★",
+    "amountLabel": "가입금액",
+    "fixedLabel": "고정 출자금",
+    "profitLabel": "지금까지 수익",
+    "review1Body": "처음 투자도 어렵지 않게 시작할 수 있었어요. 수익/위험 정보가 명확합니다.",
+    "review2Body": "데이터 기반 알림과 분석이 좋아요. 포트폴리오 리밸런싱도 간단합니다.",
+    "review3Body": "입출금이 빠르고, UI가 깔끔해서 매일 확인하게 됩니다."
   }
 }

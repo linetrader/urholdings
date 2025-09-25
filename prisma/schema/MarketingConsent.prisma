@@ -1,12 +1,13 @@
 model MarketingConsent {
-  id           String   @id @default(uuid()) @db.Uuid
-  createdAt    DateTime @default(now())
-  userId       String   @db.Uuid
-  policyVersion String  // 약관/고지 버전
-  consented    Boolean
-  consentedAt  DateTime @default(now())
-  ipAddress    String?
+  id            String   @id @default(uuid()) @db.Uuid
+  createdAt     DateTime @default(now())
+  userId        String   @db.Uuid
+  policyVersion String // 약관/고지 버전
+  consented     Boolean
+  consentedAt   DateTime @default(now())
+  ipAddress     String?
 
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@index([userId, policyVersion])
 }

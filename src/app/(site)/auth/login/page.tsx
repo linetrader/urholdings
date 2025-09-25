@@ -7,7 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 export default function Login() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const next = searchParams.get("next") || "/admin";
+  const next = searchParams.get("next") || "/";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -45,6 +45,7 @@ export default function Login() {
       if (res.ok) {
         // JWT 쿠키가 설정되었으므로 라우팅만 하면 됨
         router.replace(next);
+        router.refresh();
         return;
       } else {
         const j = await res.json().catch(() => ({}));

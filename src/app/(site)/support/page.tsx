@@ -1,39 +1,78 @@
+// file: src/app/(site)/support/page.tsx
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
+/** 문의 유형 (상수 + 리터럴 타입) */
 const INQ_TYPES = ["상품 문의", "회원 문의", "출금 문의", "기타 문의"] as const;
 type InqType = (typeof INQ_TYPES)[number];
 
-export default function SupportNewPage() {
+/** 프로필 API 응답 타입 (any 금지) */
+type ProfileRes =
+  | {
+      ok: true;
+      user: { name: string; email: string; phone: string };
+    }
+  | { ok: false; error: string };
+
+export default function SupportPage() {
   const router = useRouter();
 
-  // 상태
+  // ─ 상태 ─
   const [inqType, setInqType] = useState<InqType>("상품 문의");
   const [phoneMid, setPhoneMid] = useState(""); // 4자리
   const [phoneEnd, setPhoneEnd] = useState(""); // 4자리
   const [email, setEmail] = useState("");
-  const [writer] = useState("임시작성자"); // 고정
+  const [writer, setWriter] = useState("작성자"); // DB에서 채우고, 읽기 전용
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(false);
   const [fileCount, setFileCount] = useState(0);
   const fileRef = useRef<HTMLInputElement | null>(null);
 
-  // 상태/변수들 아래에 추가
+  // ─ 제한/유틸 ─
   const MAX_CONTENT = 200;
   const remain = MAX_CONTENT - content.length;
-
-  // 유효성
   const only4 = (v: string) => v.replace(/\D/g, "").slice(0, 4);
   const validPhone =
     phoneMid.replace(/\D/g, "").length === 4 &&
     phoneEnd.replace(/\D/g, "").length === 4;
 
+  /** 제출 버튼 비활성 조건: UX는 유지(전화/이메일/제목/내용 필요) */
   const disabled =
     loading || !validPhone || !email.trim() || !title.trim() || !content.trim();
 
+  // ─ 최초 로드: 프로필 자동 채움 (실패해도 조용히 무시) ─
+  useEffect(() => {
+    (async () => {
+      try {
+        const r = await fetch("/api/profile", {
+          cache: "no-store",
+          credentials: "include",
+        });
+        if (!r.ok) return; // 조용히 무시
+        const d: ProfileRes = await r.json();
+        if (!d.ok) return;
+
+        // 작성자: 이름 → 고정
+        setWriter(d.user.name || "작성자");
+        // 이메일: 자동 채움(수정 가능)
+        setEmail(d.user.email || "");
+
+        // 휴대폰: 자동 채움(수정 가능)
+        const digits = (d.user.phone || "").replace(/\D/g, "");
+        const mid = digits.slice(3, 7);
+        const end = digits.slice(7, 11);
+        if (mid.length === 4) setPhoneMid(mid);
+        if (end.length === 4) setPhoneEnd(end);
+      } catch {
+        // 조용히 무시
+      }
+    })();
+  }, []);
+
+  // ─ 제출 ─
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (disabled || content.length > MAX_CONTENT) return;
@@ -42,7 +81,7 @@ export default function SupportNewPage() {
     try {
       const fd = new FormData();
       fd.append("type", inqType);
-      fd.append("phone", `010-${phoneMid}-${phoneEnd}`);
+      fd.append("phone", `010-${phoneMid}-${phoneEnd}`); // 서버에서 DB값 사용 가능(기존 동작 유지)
       fd.append("email", email.trim());
       fd.append("writer", writer);
       fd.append("title", title.trim());
@@ -55,7 +94,7 @@ export default function SupportNewPage() {
       if (!res.ok) throw new Error((await res.text()) || "전송 실패");
 
       alert("문의가 전송되었습니다.");
-      router.push("/support");
+      router.push("/support"); // 목록/완료 화면으로 이동(필요시 라우트 조정)
     } catch (err: unknown) {
       const msg =
         err instanceof Error
@@ -69,10 +108,9 @@ export default function SupportNewPage() {
     }
   };
 
-  /* ==== 스타일 토큰 ==== */
+  /* ==== 스타일 토큰(기존 디자인 유지) ==== */
   const page = "bg-white";
   const container = "mx-auto w-full max-w-5xl px-6 py-10";
-  // 행: 좌우 보더 없음, 위쪽 선만. 첫 줄만 진하게.
   const rowFirst =
     "grid grid-cols-[150px_1fr] items-center border-t-2 border-black";
   const row =
@@ -85,8 +123,6 @@ export default function SupportNewPage() {
     "h-10 w-24 rounded border border-gray-300 px-3 text-center text-sm focus:outline-none focus:ring-2 focus:ring-gray-900/10";
   const readonly =
     "h-10 w-full rounded border border-gray-200 bg-gray-50 px-3 text-sm text-gray-600";
-
-  // 버튼: 더 선명한 블루 + 정중앙 정렬
   const btnPrimary =
     "inline-flex items-center justify-center h-11 rounded-[10px] bg-[#2B5FFF] px-5 text-sm font-semibold text-white shadow-sm hover:bg-[#1F4FFF] focus:outline-none focus:ring-2 focus:ring-[#2B5FFF]/300";
   const btnOutlineBlue =
@@ -95,7 +131,7 @@ export default function SupportNewPage() {
   return (
     <main className={page}>
       <form onSubmit={onSubmit} className={container}>
-        {/* 문의 유형 (맨 위만 진한 검정선) */}
+        {/* 문의 유형 */}
         <div className={rowFirst}>
           <div className={th}>
             문의 유형 <span className="text-rose-500">*</span>
@@ -113,7 +149,7 @@ export default function SupportNewPage() {
           </div>
         </div>
 
-        {/* 작성자 */}
+        {/* 작성자 (읽기 전용) */}
         <div className={row}>
           <div className={th}>작성자</div>
           <div className={td}>
@@ -121,7 +157,7 @@ export default function SupportNewPage() {
           </div>
         </div>
 
-        {/* 휴대폰 번호 */}
+        {/* 휴대폰 번호 (수정 가능) */}
         <div className={row}>
           <div className={th}>
             휴대폰 번호 <span className="text-rose-500">*</span>
@@ -154,22 +190,6 @@ export default function SupportNewPage() {
           </div>
         </div>
 
-        {/* 이메일 주소 */}
-        <div className={row}>
-          <div className={th}>
-            이메일 주소 <span className="text-rose-500">*</span>
-          </div>
-          <div className={td}>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="이메일주소를 입력해주세요"
-              className={input}
-            />
-          </div>
-        </div>
-
         {/* 제목 */}
         <div className={row}>
           <div className={th}>
@@ -185,7 +205,7 @@ export default function SupportNewPage() {
           </div>
         </div>
 
-        {/* 파일 첨부 (파란 Primary 버튼) */}
+        {/* 파일 첨부 */}
         <div className={row}>
           <div className={th}>파일 첨부</div>
           <div className={`${td} flex items-center gap-3`}>
@@ -205,12 +225,13 @@ export default function SupportNewPage() {
           </div>
         </div>
 
+        {/* 내용 */}
         <div className={row}>
           <div className={th}>
             내용 <span className="text-rose-500">*</span>
           </div>
           <div className={td}>
-            <div className="flex items-center justify-between mb-2">
+            <div className="mb-2 flex items-center justify-between">
               <span className="sr-only">내용 입력</span>
               <span
                 className={`text-xs ${
@@ -234,7 +255,7 @@ export default function SupportNewPage() {
           </div>
         </div>
 
-        {/* 하단 버튼: 보더/배경 없음 */}
+        {/* 하단 버튼 */}
         <div className="mt-6 flex items-center justify-end gap-2">
           <button
             type="button"

@@ -1,5 +1,54 @@
 {
-  "Home": {
-    "welcome": "Welcome"
+  "common": {
+    "join": "Sign Up",
+    "login": "Log In",
+    "seeAllEvents": "View All Ongoing Events"
+  },
+  "promo": {
+    "imageAlt": "Promotion Image"
+  },
+  "auth": {
+    "prompt": "Please log in to apply for the product."
+  },
+  "pitch": {
+    "title": "If you invest 100 million KRW",
+    "desc": "You can receive {monthlyInterest} every month for one year.",
+    "monthlyInterestLabel": "Monthly Interest"
+  },
+  "events": {
+    "title1": "This Month Product 1 Event",
+    "title2": "Recommended Event of the Year",
+    "title3": "This Month Product 2 Event",
+    "cardImageAlt": "{title}"
+  },
+  "metrics": {
+    "registeredTotal": "Total Sign-ups",
+    "registeredUnit": "people",
+    "investAmountTotal": "Total Investment",
+    "investAmountUnit": "billion KRW",
+    "customerSatisfaction": "Customer Satisfaction",
+    "payoutRate": "Interest Payout Rate",
+    "percentUnit": "%"
+  },
+  "tiles": {
+    "companyTitle": "Company Introduction",
+    "companyDesc": "Curious about Wording Holdings’ vision and management philosophy?",
+    "dashboardTitle": "Dashboard",
+    "dashboardDesc": "Want to see how much profit your investment has made?",
+    "companyImageAlt": "Company Introduction",
+    "dashboardImageAlt": "Dashboard"
+  },
+  "video": {
+    "companyPosterAlt": "Company Introduction Video"
+  },
+  "reviews": {
+    "sectionTitle": "Member Reviews",
+    "ratingStars": "★★★★★",
+    "amountLabel": "Investment Amount",
+    "fixedLabel": "Fixed Contribution",
+    "profitLabel": "Profit to Date",
+    "review1Body": "It was easy to start investing for the first time. Profit and risk information is clear.",
+    "review2Body": "I like the data-driven alerts and analysis. Portfolio rebalancing is simple.",
+    "review3Body": "Deposits and withdrawals are fast, and the clean UI makes me check every day."
   }
 }

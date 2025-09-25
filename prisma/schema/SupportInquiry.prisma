@@ -1,0 +1,31 @@
+model SupportInquiry {
+  id        String   @id @default(uuid()) @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // 작성자 (User.id가 String @db.Uuid 라는 전제)
+  userId String @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  type    InquiryType
+  phone   String
+  email   String
+  writer  String
+  title   String
+  content String      @db.Text
+
+  files SupportFile[]
+}
+
+model SupportFile {
+  id        String   @id @default(uuid()) @db.Uuid
+  createdAt DateTime @default(now())
+
+  inquiryId String         @db.Uuid
+  inquiry   SupportInquiry @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+
+  path String // /uploads/support/{inquiryId}/{file}
+  name String
+  mime String
+  size Int
+}

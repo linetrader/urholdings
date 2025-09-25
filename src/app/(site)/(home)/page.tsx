@@ -4,6 +4,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import useStickyPlaybackRate from "@/hooks/useStickyPlaybackRate";
+import { useCountUp } from "@/hooks/useCountUp";
+import { useAccountPanel } from "@/hooks/useAccountPanel";
 
 // 로컬 이미지
 import companyImg from "@/images/company.jpg";
@@ -15,9 +18,134 @@ import mainCompany from "@/images/main_company.png";
 import mainDashboard from "@/images/main_dashboard.png";
 import profile from "@/images/profile.png";
 
-/* =========================
-   숫자 카운트업 (스크롤로 보일 때 시작)
-   ========================= */
+function RightPanel() {
+  const { loading, me, subs, isLoggedIn, hasSubs, logout } = useAccountPanel();
+
+  if (loading) {
+    return (
+      <aside className="md:col-span-1">
+        <div className="h-full min-h-[360px] rounded-2xl border bg-white shadow-sm animate-pulse" />
+      </aside>
+    );
+  }
+
+  //  미로그인
+  if (!isLoggedIn) {
+    return (
+      <aside className="md:col-span-1">
+        <div className="flex h-full min-h-[360px] flex-col justify-between rounded-2xl border bg-white shadow-sm">
+          <div className="px-6 pt-6 text-center">
+            <p className="text-sm text-gray-500">
+              상품 가입을 위해 로그인을 해주세요
+            </p>
+            <div className="mt-3 h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent" />
+          </div>
+
+          <div className="px-6 text-center">
+            <h3 className="text-2xl font-extrabold text-gray-900">
+              1억 투자하면
+            </h3>
+            <p className="mt-2 text-base text-gray-700">
+              1년간{" "}
+              <span className="font-semibold text-blue-600 underline underline-offset-2">
+                매월 이자 500만원
+              </span>
+              을 받을 수 있어요.
+            </p>
+          </div>
+
+          <div className="grid gap-3 px-6 pb-6">
+            <Link
+              href="/auth/register"
+              className="h-12 rounded-xl border bg-white text-gray-800 font-medium inline-flex items-center justify-center"
+            >
+              회원가입
+            </Link>
+            <Link
+              href="/auth/login"
+              className="h-12 rounded-xl bg-[#4f86ff] text-white font-semibold inline-flex items-center justify-center"
+            >
+              로그인
+            </Link>
+          </div>
+        </div>
+      </aside>
+    );
+  }
+
+  // 로그인
+  return (
+    <aside className="md:col-span-1">
+      <div className="flex h-full min-h-[360px] flex-col rounded-2xl border bg-white shadow-sm">
+        <div className="flex items-center justify-between px-6 py-4">
+          <div className="text-base font-semibold text-gray-900">
+            {me?.name ?? "사용자"}님
+          </div>
+          <button
+            onClick={logout}
+            className="text-sm text-gray-600 hover:underline"
+          >
+            로그아웃
+          </button>
+        </div>
+        <div className="h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent" />
+
+        <div className="px-6 py-6 flex-1 flex items-center justify-center">
+          {!hasSubs ? (
+            <div className="text-center">
+              <p className="text-sm text-gray-500">가입 중인 상품이 없어요</p>
+              <h3 className="mt-3 text-2xl font-extrabold text-gray-900">
+                1억 투자하면
+              </h3>
+              <p className="mt-2 text-base text-gray-700">
+                1년간{" "}
+                <span className="font-semibold text-blue-600 underline underline-offset-2">
+                  매월 이자 500만원
+                </span>
+                을 받을 수 있어요.
+              </p>
+            </div>
+          ) : (
+            <>
+              <h4 className="mb-3 text-sm font-medium text-gray-700">
+                내 가입 상품
+              </h4>
+              <ul className="space-y-2">
+                {subs.slice(0, 3).map((s) => (
+                  <li
+                    key={s.id}
+                    className="rounded-lg border px-3 py-2 text-sm flex items-center justify-between"
+                  >
+                    <span className="font-medium text-gray-900">{s.name}</span>
+                    <span className="text-gray-600">
+                      {(s.principal ?? 0).toLocaleString()}원
+                      {typeof s.profit === "number" && (
+                        <span className="ml-2 text-blue-600">
+                          +{s.profit.toLocaleString()}원
+                        </span>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+
+        <div className="px-6 pb-6">
+          <Link
+            href="/products"
+            className="h-12 w-full rounded-xl bg-[#4f86ff] text-white font-semibold inline-flex items-center justify-center"
+          >
+            {hasSubs ? "내 투자상품 보러가기" : "투자상품 보러가기"}
+          </Link>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+/* ===== CountUp ===== */
 function CountUp({
   to,
   duration = 2000,
@@ -30,58 +158,65 @@ function CountUp({
   delay?: number;
 }) {
   const [count, setCount] = useState(0);
-  const [started, setStarted] = useState(false);
   const ref = useRef<HTMLSpanElement | null>(null);
 
-  // 가시영역에 들어오면 시작
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
+    let raf = 0;
+    let startTime = 0;
+
+    const format = (n: number) =>
+      n.toLocaleString("ko-KR", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      });
+
+    const animate = (t: number) => {
+      if (!startTime) startTime = t;
+      const elapsed = Math.max(0, t - startTime - delay);
+      const p = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setCount(to * eased);
+      if (p < 1) raf = requestAnimationFrame(animate);
+    };
+
+    const start = () => {
+      cancelAnimationFrame(raf);
+      startTime = 0;
+      raf = requestAnimationFrame(animate);
+    };
+
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting && !started) {
-            setStarted(true);
-          }
+          // ★ 다시 화면에 들어올 때마다 재시작
+          if (e.isIntersecting) start();
         });
       },
       { threshold: 0.35 }
     );
 
     io.observe(el);
-    return () => io.disconnect();
-  }, [started]);
-
-  // 애니메이션
-  useEffect(() => {
-    if (!started) return;
-    let startTime = 0;
-    let raf = 0;
-
-    const step = (t: number) => {
-      if (!startTime) startTime = t;
-      const elapsed = Math.max(0, t - startTime - delay);
-      const p = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setCount(to * eased);
-
-      if (p < 1) {
-        raf = requestAnimationFrame(step);
-      }
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
     };
+  }, [to, duration, decimals, delay]);
 
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [started, to, duration, delay]);
-
-  const formatted = count.toLocaleString("ko-KR", {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-  });
-
-  return <span ref={ref}>{formatted}</span>;
+  return (
+    <span ref={ref}>
+      {count.toLocaleString("ko-KR", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      })}
+    </span>
+  );
 }
+
+/* ===== Page ===== */
+const HERO_RATE = 2;
 
 export default function Home() {
   const events = [
@@ -102,42 +237,12 @@ export default function Home() {
     },
   ];
 
-  // ▶ 상단 히어로 비디오 배속
-  const HERO_RATE = 2;
   const heroVideoRef = useRef<HTMLVideoElement | null>(null);
-
-  useEffect(() => {
-    const v = heroVideoRef.current;
-    if (!v) return;
-
-    const applyRate = () => {
-      v.defaultPlaybackRate = HERO_RATE;
-      v.playbackRate = HERO_RATE;
-    };
-
-    const onLoaded = () => applyRate();
-    const onPlay = () => applyRate();
-
-    v.addEventListener("loadedmetadata", onLoaded);
-    v.addEventListener("play", onPlay);
-
-    applyRate();
-    v.play().catch(() => {});
-
-    const t = setInterval(applyRate, 200);
-    const timeout = setTimeout(() => clearInterval(t), 1200);
-
-    return () => {
-      v.removeEventListener("loadedmetadata", onLoaded);
-      v.removeEventListener("play", onPlay);
-      clearInterval(t);
-      clearTimeout(timeout);
-    };
-  }, [HERO_RATE]);
+  useStickyPlaybackRate(heroVideoRef, HERO_RATE);
 
   return (
     <main className="mx-auto max-w-7xl px-6 pb-20">
-      {/* 1) 상단 전체폭 비디오 (헤더와 겹치게 -mt-16 유지) */}
+      {/* 1) 상단 전체폭 비디오 */}
       <section className="relative -mt-16 mb-12">
         <div className="relative left-1/2 right-1/2 w-screen -ml-[50vw] -mr-[50vw] overflow-hidden">
           <video
@@ -147,6 +252,9 @@ export default function Home() {
             loop
             muted
             playsInline
+            preload="auto"
+            poster="/images/company-poster.jpg"
+            src="/videos/main.mp4"
           >
             <source src="/videos/main.mp4" type="video/mp4" />
           </video>
@@ -154,10 +262,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2) 이미지(2) + 로그인(1) : 섹션 간 간격 통일 (mt-10) */}
+      {/* 2) 이미지 + 로그인 */}
       <section className="mt-10">
         <div className="grid items-stretch gap-6 md:grid-cols-3">
-          {/* LEFT: 프로모션 이미지 */}
           <figure className="md:col-span-2 rounded-2xl shadow-sm overflow-hidden">
             <div className="relative h-[320px] md:h-[360px] lg:h-[400px]">
               <Image
@@ -170,52 +277,11 @@ export default function Home() {
               />
             </div>
           </figure>
-
-          {/* RIGHT: 로그인 패널 */}
-          <aside className="md:col-span-1">
-            <div className="flex h-full min-h-[320px] md:min-h-[360px] lg:min-h-[400px] flex-col justify-between rounded-2xl border bg-white shadow-sm">
-              <div className="relative px-6 pt-6 pb-4">
-                <p className="text-center text-sm text-gray-500">
-                  상품 가입을 위해 로그인을 해주세요
-                </p>
-                <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent" />
-              </div>
-
-              <div className="px-6 text-center">
-                <h3 className="text-xl sm:text-[20px] font-bold text-gray-900">
-                  1억을 투자하면
-                </h3>
-                <p className="mt-2 text-[15px] text-gray-700 leading-relaxed">
-                  1년간{" "}
-                  <span className="font-semibold text-blue-600 underline underline-offset-2">
-                    매월 이자율 5,000,000원
-                  </span>{" "}
-                  을
-                  <br />
-                  받을 수 있어요.
-                </p>
-              </div>
-
-              <div className="grid gap-3 px-6 pb-6">
-                <Link
-                  href="/auth/register"
-                  className="h-11 rounded-xl border text-gray-700 font-medium inline-flex items-center justify-center hover:bg-gray-50"
-                >
-                  회원가입
-                </Link>
-                <Link
-                  href="/auth/login"
-                  className="h-11 rounded-xl bg-[#4f86ff] text-white font-semibold inline-flex items-center justify-center hover:bg-[#4379ff]"
-                >
-                  로그인
-                </Link>
-              </div>
-            </div>
-          </aside>
+          <RightPanel />
         </div>
       </section>
 
-      {/* 3) 이벤트 3카드 (풀블리드) */}
+      {/* 3) 이벤트 3카드 */}
       <section className="mt-10 w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
         <div className="mx-auto max-w-7xl px-6 py-10">
           <div className="grid gap-6 sm:grid-cols-3">
@@ -262,8 +328,8 @@ export default function Home() {
           </div>
         </div>
       </section>
-      {/* 4) 지표 4카드 (Chip Compact) */}
-      {/* 4) 지표 4카드 (파란 칩 통일) */}
+
+      {/* 4) 지표 4카드 */}
       <section className="mt-12 w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-5 sm:grid-cols-4">
@@ -307,7 +373,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5) 회사 소개 / 대시보드 타일 */}
+      {/* 5) 회사 소개 / 대시보드 */}
       <section className="mt-8 grid gap-6 sm:grid-cols-2">
         <Link
           href="/company"
@@ -364,7 +430,7 @@ export default function Home() {
         </Link>
       </section>
 
-      {/* 6) 하단 큰 비디오 섹션 */}
+      {/* 6) 하단 비디오 */}
       <section className="mt-8 overflow-hidden rounded-2xl">
         <video
           className="aspect-[16/9] w-full object-cover"

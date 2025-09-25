@@ -53,31 +53,22 @@ const MOCKS: Record<string, FundingProduct> = {
 export default async function ProductPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  const id = params.id;
-
-  // DB 붙을 때:
-  // const dbItem = await getProductById(id);
-  // const product = dbItem ? mapDbToFundingProduct(dbItem) : null;
+  const { id } = await params; // ✅ 비동기 해제
 
   const product = MOCKS[id] ?? null;
-
   if (!product) return notFound();
 
-  // ✅ 서버액션: 금액을 HttpOnly 쿠키에 저장하고, 깔끔한 URL로 이동
   async function onStart(formData: FormData) {
     "use server";
     const amount = Number(formData.get("amount") || 0);
     if (!Number.isFinite(amount) || amount <= 0) {
       throw new Error("유효한 금액을 입력해 주세요");
     }
-
-    const draft = await createDraft({ productId: params.id, amount });
-
-    redirect(`/products/${params.id}/payment?aid=${draft.id}`);
+    const draft = await createDraft({ productId: id, amount });
+    redirect(`/products/${id}/payment?aid=${draft.id}`);
   }
 
-  // FundingView 내부 폼에서 action={onStart}로 사용하게 넘겨줌
   return <FundingView product={product} onStart={onStart} />;
 }

@@ -1,13 +1,13 @@
 enum HistoryKind {
-  DEPOSIT   // 입금
-  WITHDRAW  // 출금
-  PURCHASE  // 구매(상품 매수/신규 가입)
+  DEPOSIT // 입금
+  WITHDRAW // 출금
+  PURCHASE // 구매(상품 매수/신규 가입)
 }
 
 enum HistoryStatus {
-  PENDING   // 대기
+  PENDING // 대기
   COMPLETED // 완료
-  REJECTED  // 거절
+  REJECTED // 거절
 }
 
 enum InquiryType {

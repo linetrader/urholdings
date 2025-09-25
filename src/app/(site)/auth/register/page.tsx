@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 type FormState = {
@@ -14,7 +14,6 @@ type FormState = {
   marketing: boolean;
 };
 
-/** ─ 모달: 헤더X 본문만 iframe 렌더 ─ */
 function Modal({
   open,
   title,
@@ -78,6 +77,7 @@ function Modal({
 }
 
 export default function Register() {
+  // ---- state
   const [form, setForm] = useState<FormState>({
     email: "",
     password: "",
@@ -96,13 +96,65 @@ export default function Register() {
     null | "terms" | "privacy" | "marketing"
   >(null);
 
+  // 이메일 중복 검사 상태 + 디바운서
+  const [emailStatus, setEmailStatus] = useState<
+    "idle" | "checking" | "ok" | "taken"
+  >("idle");
+  const emailTimer = useRef<number | null>(null);
+
+  // ---- helpers
+  const formatPhoneKR = (v: string) => {
+    const d = v.replace(/\D/g, "").slice(0, 11);
+    if (d.length <= 3) return d;
+    if (d.length <= 7) return `${d.slice(0, 3)}-${d.slice(3)}`;
+    return `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}`;
+  };
+
+  // ---- handlers
   const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.target;
-    setForm((prev) => ({
-      ...prev,
-      [name]: type === "checkbox" ? checked : value,
-    }));
+
+    if (name === "phone") {
+      setForm((p) => ({ ...p, phone: formatPhoneKR(value) }));
+      setErrors((p) => ({ ...p, phone: "" }));
+      return;
+    }
+
+    setForm((p) => ({ ...p, [name]: type === "checkbox" ? checked : value }));
+
+    if (name === "email") {
+      setErrors((p) => ({ ...p, email: "" }));
+      setEmailStatus("idle");
+      if (emailTimer.current) window.clearTimeout(emailTimer.current);
+
+      emailTimer.current = window.setTimeout(async () => {
+        const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+        if (!ok) return;
+        try {
+          setEmailStatus("checking");
+          const res = await fetch(
+            `/api/auth/check-email?email=${encodeURIComponent(value)}`
+          );
+          const data = await res.json();
+          if (!res.ok) throw new Error();
+          if (data.exists) {
+            setEmailStatus("taken");
+            setErrors((p) => ({ ...p, email: "이미 사용 중인 이메일입니다." }));
+          } else {
+            setEmailStatus("ok");
+          }
+        } catch {
+          setEmailStatus("idle");
+        }
+      }, 400) as unknown as number;
+    }
   };
+
+  useEffect(() => {
+    return () => {
+      if (emailTimer.current) window.clearTimeout(emailTimer.current);
+    };
+  }, []);
 
   const validate = () => {
     const e: Partial<Record<keyof FormState, string>> = {};
@@ -113,7 +165,7 @@ export default function Register() {
     if (form.password !== form.passwordConfirm)
       e.passwordConfirm = "비밀번호가 일치하지 않습니다.";
     if (!form.name.trim()) e.name = "이름을 입력하세요.";
-    if (!/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(form.phone))
+    if (!/^0\d{1,2}-\d{3,4}-\d{4}$/.test(form.phone))
       e.phone = "전화번호 형식이 올바르지 않습니다. 예) 010-1234-5678";
     if (!form.terms) e.terms = "이용약관에 동의해야 합니다.";
     if (!form.privacy) e.privacy = "개인정보처리방침에 동의해야 합니다.";
@@ -127,17 +179,37 @@ export default function Register() {
 
     setSubmitting(true);
     try {
-      // 실제 가입 API (POST 선호)
-      // await fetch("/api/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) })
-      console.log("submit payload:", form);
-      alert("회원가입 요청이 전송되었습니다.");
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+
+      if (!res.ok || !data.ok) {
+        if (data?.field === "email")
+          setErrors((p) => ({ ...p, email: "이미 사용 중인 이메일입니다." }));
+        if (data?.field === "phone")
+          setErrors((p) => ({ ...p, phone: "이미 사용 중인 전화번호입니다." }));
+        if (data?.error === "PASSWORD_MISMATCH")
+          setErrors((p) => ({
+            ...p,
+            passwordConfirm: "비밀번호가 일치하지 않습니다.",
+          }));
+        if (!data?.field && !data?.error) alert("가입 실패");
+        return;
+      }
+
+      alert("회원가입 완료");
+      window.location.href = "/auth/login";
     } catch {
-      alert("회원가입 중 오류가 발생했습니다.");
+      alert("네트워크 오류");
     } finally {
       setSubmitting(false);
     }
   };
 
+  // ---- render
   return (
     <div className="container mx-auto max-w-lg px-4 py-8">
       <h1 className="mb-6 text-2xl font-semibold">회원가입</h1>
@@ -164,15 +236,23 @@ export default function Register() {
             className="w-full rounded-xl border px-3 py-2 outline-none focus:ring-2 focus:ring-gray-900"
             required
           />
+          {emailStatus === "checking" && (
+            <p className="mt-1 text-sm text-gray-500">이메일 확인 중…</p>
+          )}
+          {emailStatus === "ok" && !errors.email && form.email && (
+            <p className="mt-1 text-sm text-green-600">
+              사용 가능한 이메일입니다.
+            </p>
+          )}
           {errors.email && (
             <p className="mt-1 text-sm text-red-600">{errors.email}</p>
           )}
         </div>
 
-        {/* 패스워드 */}
+        {/* 비밀번호 */}
         <div className="mb-4">
           <label htmlFor="password" className="mb-1 block text-sm font-medium">
-            패스워드
+            비밀번호
           </label>
           <input
             id="password"
@@ -192,13 +272,13 @@ export default function Register() {
           )}
         </div>
 
-        {/* 패스워드 컨펌 */}
+        {/* 비밀번호 확인 */}
         <div className="mb-4">
           <label
             htmlFor="passwordConfirm"
             className="mb-1 block text-sm font-medium"
           >
-            패스워드 컨펌
+            비밀번호 확인
           </label>
           <input
             id="passwordConfirm"
@@ -249,6 +329,7 @@ export default function Register() {
             id="phone"
             name="phone"
             type="tel"
+            inputMode="numeric"
             autoComplete="tel"
             placeholder="010-1234-5678"
             value={form.phone}
@@ -266,7 +347,6 @@ export default function Register() {
         <div className="mb-2 space-y-2">
           <label className="text-sm font-medium">동의 항목</label>
 
-          {/* 이용약관 */}
           <div className="flex items-start gap-3">
             <input
               id="terms"
@@ -289,7 +369,6 @@ export default function Register() {
             </button>
           </div>
 
-          {/* 개인정보처리방침 */}
           <div className="flex items-start gap-3">
             <input
               id="privacy"
@@ -312,7 +391,6 @@ export default function Register() {
             </button>
           </div>
 
-          {/* 선택: 마케팅 */}
           <div className="flex items-start gap-3">
             <input
               id="marketing"
@@ -357,7 +435,6 @@ export default function Register() {
         </Link>
       </p>
 
-      {/* 모달: 헤더 없는 약관 전용 라우트 불러오기 */}
       <Modal
         open={openModal === "terms"}
         onClose={() => setOpenModal(null)}
@@ -376,7 +453,6 @@ export default function Register() {
           title="개인정보처리방침"
         />
       </Modal>
-
       <Modal
         open={openModal === "marketing"}
         onClose={() => setOpenModal(null)}

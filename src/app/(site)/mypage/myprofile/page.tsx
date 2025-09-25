@@ -1,71 +1,73 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useEffect, useState } from "react";
+import { formatPhoneKR } from "@/lib/formatPhoneKR";
 
-/** 실제로는 서버에서 받아올 초기값 */
-const INITIAL = {
-  name: "김미정",
-  email: "test@gmail.com (카카오)",
-  phone: "010-4263-0074",
-  referral: "ABCD",
+type Profile = {
+  name: string;
+  email: string;
+  phone: string;
+  referralCode: string;
 };
 
 export default function ProfilePage() {
-  const [form, setForm] = useState(INITIAL);
+  const [data, setData] = useState<Profile | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  const saveField = useCallback(
-    async (key: keyof typeof INITIAL, value: string) => {
-      // 실제 API 연동 예시
-      // await fetch("/api/profile", {
-      //   method: "PATCH",
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify({ [key]: value }),
-      // });
-      setForm((prev) => ({ ...prev, [key]: value }));
-    },
-    []
-  );
+  // ✅ 서버에서 DB값 가져오기(쿠키 동봉, 캐시 금지)
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const r = await fetch("/api/mypage/myprofile", {
+          credentials: "include",
+          cache: "no-store",
+        });
+        const d = await r.json();
+        if (!alive) return;
+        if (r.ok && d?.ok) setData(d.user);
+        else setData(null);
+      } finally {
+        if (alive) setLoading(false);
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  if (loading) {
+    return (
+      <>
+        <h1 className="text-2xl font-extrabold">회원 정보</h1>
+        <div className="mt-6 h-72 rounded-2xl border bg-white shadow-sm animate-pulse" />
+      </>
+    );
+  }
 
   return (
     <>
       <h1 className="text-2xl font-extrabold">회원 정보</h1>
 
       <div className="mt-6 overflow-hidden rounded-2xl border bg-white shadow-sm">
-        <EditableRow
-          label="이름"
-          value={form.name}
-          onSave={(v) => saveField("name", v)}
-        />
-
+        <ReadOnlyRow label="이름" value={data?.name ?? ""} />
         <Divider />
-
-        <EditableRow
-          label="이메일"
-          value={form.email}
-          onSave={(v) => saveField("email", v)}
-          inputMode="email"
-          placeholder="name@example.com"
-        />
-
+        <ReadOnlyRow label="이메일" value={data?.email ?? ""} />
         <Divider />
-
-        <EditableRow
+        <ReadOnlyRow
           label="휴대폰 번호"
-          value={form.phone}
-          onSave={(v) => saveField("phone", v)}
-          inputMode="tel"
-          placeholder="010-0000-0000"
+          value={formatPhoneKR(data?.phone ?? "")}
         />
-
         <Divider />
-
-        {/* 추천인 코드는 읽기 전용 + 복사 버튼만 */}
         <ReadOnlyRow
           label="추천인 코드"
-          value={form.referral}
+          value={data?.referralCode ?? ""}
           rightExtra={
             <SmallBtn
-              onClick={() => navigator.clipboard.writeText(form.referral)}
+              onClick={() =>
+                data?.referralCode &&
+                navigator.clipboard.writeText(data.referralCode)
+              }
             >
               복사
             </SmallBtn>
@@ -76,83 +78,7 @@ export default function ProfilePage() {
   );
 }
 
-/* ---------------- 재사용 컴포넌트 ---------------- */
-
-function EditableRow({
-  label,
-  value,
-  onSave,
-  inputMode = "text",
-  placeholder,
-}: {
-  label: string;
-  value: string;
-  onSave: (value: string) => Promise<void> | void;
-  inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
-  placeholder?: string;
-}) {
-  const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState(value);
-  const [saving, setSaving] = useState(false);
-
-  if (!editing && draft !== value) {
-    setDraft(value);
-  }
-
-  const handleSave = async () => {
-    try {
-      setSaving(true);
-      await onSave(draft.trim());
-      setEditing(false);
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  const handleCancel = () => {
-    setDraft(value);
-    setEditing(false);
-  };
-
-  return (
-    <div className="flex items-center px-6 py-5">
-      <div className="w-36 shrink-0 text-sm font-medium text-gray-600">
-        {label}
-      </div>
-      <div className="mx-6 h-5 w-px shrink-0 bg-gray-200" />
-
-      <div className="flex-1">
-        {editing ? (
-          <input
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            placeholder={placeholder}
-            inputMode={inputMode}
-            className="w-full max-w-md rounded-lg border px-3 py-2 text-gray-900 outline-none focus:ring-2 focus:ring-black/10"
-            autoFocus
-          />
-        ) : (
-          <div className="text-gray-900">{value}</div>
-        )}
-      </div>
-
-      <div className="ml-4 flex items-center gap-2">
-        {editing ? (
-          <>
-            <SmallBtn onClick={handleSave} disabled={saving}>
-              {saving ? "저장중..." : "저장"}
-            </SmallBtn>
-            <SmallBtn onClick={handleCancel} disabled={saving}>
-              취소
-            </SmallBtn>
-          </>
-        ) : (
-          <SmallBtn onClick={() => setEditing(true)}>변경</SmallBtn>
-        )}
-      </div>
-    </div>
-  );
-}
+/* ---------- 기존 디자인 유지용 공용 컴포넌트 ---------- */
 
 function ReadOnlyRow({
   label,
@@ -169,9 +95,7 @@ function ReadOnlyRow({
         {label}
       </div>
       <div className="mx-6 h-5 w-px shrink-0 bg-gray-200" />
-
       <div className="flex-1 text-gray-900">{value}</div>
-
       <div className="ml-4">{rightExtra}</div>
     </div>
   );
@@ -194,8 +118,8 @@ function SmallBtn({
     <button
       onClick={onClick}
       disabled={disabled}
-      className="rounded-lg border px-3 py-1.5 text-sm font-semibold hover:bg-gray-50 disabled:opacity-60 disabled:cursor-not-allowed"
       type="button"
+      className="rounded-lg border px-3 py-1.5 text-sm font-semibold hover:bg-gray-50 disabled:opacity-60 disabled:cursor-not-allowed"
     >
       {children}
     </button>

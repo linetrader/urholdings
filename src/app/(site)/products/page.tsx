@@ -8,6 +8,16 @@ import coverDoge from "@/images/cover-doge.jpg";
 import coverDatacenter from "@/images/cover-datacenter.png";
 import coverAI from "@/images/cover-ai.jpg";
 
+const coverMap: Record<string, StaticImageData> = {
+  "/images/cover-doge.jpg": coverDoge,
+  "/images/cover-datacenter.png": coverDatacenter,
+  "/images/cover-ai.jpg": coverAI,
+  // DB에 키만 저장했다면: "doge": coverDoge, 등으로 매핑
+};
+
+const normalizeCover = (src: string | StaticImageData) =>
+  typeof src === "string" ? coverMap[src] ?? src : src;
+
 type Funding = {
   id: string;
   title: string;
@@ -117,7 +127,7 @@ function FundingCard({ f }: { f: Funding }) {
   );
 }
 
-export const dynamic = "force-dynamic";
+// export const dynamic = "force-dynamic";
 
 export default async function Products() {
   const rows = await listProducts();
@@ -164,13 +174,14 @@ export default async function Products() {
     },
   ];
 
+  // …데이터 변환부
   const data: Funding[] =
     rows.length > 0
       ? rows.map((p) => ({
           id: p.id,
           title: p.name,
           status: p.status ?? "ACTIVE",
-          cover: p.coverUrl ?? coverDoge, // string 경로 또는 디폴트
+          cover: normalizeCover(p.coverUrl ?? coverDoge),
           desc: p.shortDesc ?? "",
           investAmount: p.investAmount ?? 0,
           totalProfit: p.totalProfit ?? 0,
