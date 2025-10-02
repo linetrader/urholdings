@@ -1,7 +1,25 @@
+// src/app/(site)/auth/register/page.tsx
 "use client";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+
+/* 다음 우편번호 타입 */
+declare global {
+  interface Window {
+    daum?: {
+      Postcode: new (opts: {
+        oncomplete: (data: {
+          address: string;
+          addressType: string;
+          bname: string;
+          buildingName: string;
+          zonecode: string;
+        }) => void;
+      }) => { open: () => void };
+    };
+  }
+}
 
 type FormState = {
   email: string;
@@ -12,6 +30,10 @@ type FormState = {
   terms: boolean;
   privacy: boolean;
   marketing: boolean;
+  dob: string; // 필수
+  address: string; // 선택
+  addressDetail: string; // 선택
+  referralCode: string; // 선택
 };
 
 function Modal({
@@ -87,6 +109,10 @@ export default function Register() {
     terms: false,
     privacy: false,
     marketing: false,
+    dob: "",
+    address: "",
+    addressDetail: "",
+    referralCode: "", // 선택
   });
   const [errors, setErrors] = useState<
     Partial<Record<keyof FormState, string>>
@@ -102,12 +128,49 @@ export default function Register() {
   >("idle");
   const emailTimer = useRef<number | null>(null);
 
+  // 다음 우편번호 스크립트 로드
+  useEffect(() => {
+    const s = document.createElement("script");
+    s.src =
+      "https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
+    s.async = true;
+    document.body.appendChild(s);
+  }, []);
+
+  // URL ?ref= 로 추천인 코드 자동 채움(있을 때만)
+  useEffect(() => {
+    const sp = new URLSearchParams(window.location.search);
+    const ref = sp.get("ref") || sp.get("referral");
+    if (ref && !form.referralCode) {
+      setForm((p) => ({ ...p, referralCode: ref.toUpperCase() }));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // ---- helpers
   const formatPhoneKR = (v: string) => {
     const d = v.replace(/\D/g, "").slice(0, 11);
     if (d.length <= 3) return d;
     if (d.length <= 7) return `${d.slice(0, 3)}-${d.slice(3)}`;
     return `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}`;
+  };
+  const formatDob = (v: string) => {
+    const d = v.replace(/\D/g, "").slice(0, 8);
+    const y = d.slice(0, 4);
+    const m = d.slice(4, 6);
+    const day = d.slice(6, 8);
+    let out = y;
+    if (m) out += `-${m}`;
+    if (day) out += `-${day}`;
+    return out;
+  };
+  const isValidDate = (yyyyMmDd: string) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(yyyyMmDd)) return false;
+    const [y, m, d] = yyyyMmDd.split("-").map(Number);
+    const dt = new Date(y, m - 1, d);
+    return (
+      dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d
+    );
   };
 
   // ---- handlers
@@ -117,6 +180,11 @@ export default function Register() {
     if (name === "phone") {
       setForm((p) => ({ ...p, phone: formatPhoneKR(value) }));
       setErrors((p) => ({ ...p, phone: "" }));
+      return;
+    }
+    if (name === "dob") {
+      setForm((p) => ({ ...p, dob: formatDob(value) }));
+      setErrors((p) => ({ ...p, dob: "" }));
       return;
     }
 
@@ -156,6 +224,24 @@ export default function Register() {
     };
   }, []);
 
+  // 주소검색
+  const searchAddress = () => {
+    if (!window.daum?.Postcode) {
+      alert("주소 검색 모듈이 아직 로드되지 않았습니다.");
+      return;
+    }
+    new window.daum.Postcode({
+      oncomplete: (data) => {
+        let full = data.address;
+        if (data.addressType === "R") {
+          if (data.bname) full += " " + data.bname;
+          if (data.buildingName) full += " " + data.buildingName;
+        }
+        setForm((p) => ({ ...p, address: full }));
+      },
+    }).open();
+  };
+
   const validate = () => {
     const e: Partial<Record<keyof FormState, string>> = {};
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
@@ -167,6 +253,17 @@ export default function Register() {
     if (!form.name.trim()) e.name = "이름을 입력하세요.";
     if (!/^0\d{1,2}-\d{3,4}-\d{4}$/.test(form.phone))
       e.phone = "전화번호 형식이 올바르지 않습니다. 예) 010-1234-5678";
+    if (!form.dob.trim()) e.dob = "생년월일을 입력하세요.";
+    else if (!isValidDate(form.dob))
+      e.dob = "생년월일 형식이 올바르지 않습니다.";
+
+    // 추천인 코드는 선택. 입력한 경우만 형식 체크.
+    if (
+      form.referralCode.trim() &&
+      !/^[A-Z0-9]{4,12}$/i.test(form.referralCode.trim())
+    )
+      e.referralCode = "추천인 코드는 영문/숫자 4~12자입니다.";
+
     if (!form.terms) e.terms = "이용약관에 동의해야 합니다.";
     if (!form.privacy) e.privacy = "개인정보처리방침에 동의해야 합니다.";
     setErrors(e);
@@ -182,7 +279,7 @@ export default function Register() {
       const res = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify(form), // dob, address, addressDetail, referralCode 포함
       });
       const data = await res.json();
 
@@ -191,6 +288,11 @@ export default function Register() {
           setErrors((p) => ({ ...p, email: "이미 사용 중인 이메일입니다." }));
         if (data?.field === "phone")
           setErrors((p) => ({ ...p, phone: "이미 사용 중인 전화번호입니다." }));
+        if (data?.field === "referralCode")
+          setErrors((p) => ({
+            ...p,
+            referralCode: "유효하지 않은 추천인 코드입니다.",
+          }));
         if (data?.error === "PASSWORD_MISMATCH")
           setErrors((p) => ({
             ...p,
@@ -321,7 +423,7 @@ export default function Register() {
         </div>
 
         {/* 전화번호 */}
-        <div className="mb-5">
+        <div className="mb-4">
           <label htmlFor="phone" className="mb-1 block text-sm font-medium">
             전화번호
           </label>
@@ -343,8 +445,61 @@ export default function Register() {
           )}
         </div>
 
+        {/* 생년월일(필수) */}
+        <div className="mb-4">
+          <label htmlFor="dob" className="mb-1 block text-sm font-medium">
+            생년월일
+          </label>
+          <input
+            id="dob"
+            name="dob"
+            type="text"
+            placeholder="YYYY-MM-DD"
+            value={form.dob}
+            onChange={onChange}
+            aria-invalid={!!errors.dob}
+            maxLength={10}
+            className="w-full rounded-xl border px-3 py-2 outline-none focus:ring-2 focus:ring-gray-900"
+            required
+          />
+          {errors.dob && (
+            <p className="mt-1 text-sm text-red-600">{errors.dob}</p>
+          )}
+        </div>
+
+        {/* 주소(선택) */}
+        <div className="mb-4">
+          <label className="mb-1 block text-sm font-medium">주소(선택)</label>
+          <div className="flex">
+            <input
+              type="text"
+              placeholder="주소를 입력하세요"
+              value={form.address}
+              readOnly
+              className="w-full rounded-xl border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-400"
+            />
+            <button
+              type="button"
+              onClick={searchAddress}
+              className="ml-2 whitespace-nowrap rounded-xl bg-blue-600 px-3 py-2 text-white hover:bg-blue-700"
+            >
+              주소검색
+            </button>
+          </div>
+          <input
+            type="text"
+            name="addressDetail"
+            placeholder="상세주소(선택)"
+            value={form.addressDetail}
+            onChange={(e) =>
+              setForm((p) => ({ ...p, addressDetail: e.target.value }))
+            }
+            className="mt-2 w-full rounded-xl border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-400"
+          />
+        </div>
+
         {/* 동의 */}
-        <div className="mb-2 space-y-2">
+        <div className="mb-4 space-y-2">
           <label className="text-sm font-medium">동의 항목</label>
 
           <div className="flex items-start gap-3">
@@ -411,18 +566,35 @@ export default function Register() {
               보기
             </button>
           </div>
+        </div>
 
-          {(errors.terms || errors.privacy) && (
-            <p className="mt-1 text-sm text-red-600">
-              {errors.terms || errors.privacy}
-            </p>
+        {/* 추천인 코드(선택) — 폼 맨 아래 */}
+        <div className="mb-4">
+          <label
+            htmlFor="referralCode"
+            className="mb-1 block text-sm font-medium"
+          >
+            추천인 코드(선택)
+          </label>
+          <input
+            id="referralCode"
+            name="referralCode"
+            type="text"
+            placeholder="예) ABC123"
+            value={form.referralCode}
+            onChange={onChange}
+            aria-invalid={!!errors.referralCode}
+            className="w-full rounded-xl border px-3 py-2 outline-none focus:ring-2 focus:ring-gray-900"
+          />
+          {errors.referralCode && (
+            <p className="mt-1 text-sm text-red-600">{errors.referralCode}</p>
           )}
         </div>
 
         <button
           type="submit"
           disabled={submitting}
-          className="mt-4 w-full rounded-xl bg-gray-900 px-4 py-3 text-white disabled:opacity-60"
+          className="mt-2 w-full rounded-xl bg-gray-900 px-4 py-3 text-white disabled:opacity-60"
         >
           {submitting ? "처리 중..." : "회원가입"}
         </button>

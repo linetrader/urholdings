@@ -2,8 +2,8 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { listProducts } from "@/lib/db";
+import type { Product as DBProduct } from "@/lib/db";
 
-// ✅ 커버 이미지(디폴트용)
 import coverDoge from "@/images/cover-doge.jpg";
 import coverDatacenter from "@/images/cover-datacenter.png";
 import coverAI from "@/images/cover-ai.jpg";
@@ -12,17 +12,16 @@ const coverMap: Record<string, StaticImageData> = {
   "/images/cover-doge.jpg": coverDoge,
   "/images/cover-datacenter.png": coverDatacenter,
   "/images/cover-ai.jpg": coverAI,
-  // DB에 키만 저장했다면: "doge": coverDoge, 등으로 매핑
 };
 
-const normalizeCover = (src: string | StaticImageData) =>
-  typeof src === "string" ? coverMap[src] ?? src : src;
+const normalizeCover = (src?: string | StaticImageData) =>
+  typeof src === "string" ? coverMap[src] ?? src : src ?? coverDoge;
 
 type Funding = {
-  id: string;
+  slug: string;
   title: string;
   status: "ACTIVE" | "COMPLETED" | "COMING_SOON";
-  cover: string | StaticImageData; // ← string도 허용 (DB의 coverUrl)
+  cover: string | StaticImageData;
   desc: string;
   investAmount: number;
   totalProfit: number;
@@ -34,7 +33,6 @@ type Funding = {
 
 const WON = (n: number) => n.toLocaleString("ko-KR") + "원";
 
-// === 뱃지 ===
 function Badge({ status }: { status: Funding["status"] }) {
   const map = {
     ACTIVE: { text: "모집중", cls: "bg-emerald-500" },
@@ -50,7 +48,6 @@ function Badge({ status }: { status: Funding["status"] }) {
   );
 }
 
-// === 진행률 바 ===
 function Progress({ pct }: { pct: number }) {
   const safe = Math.min(100, Math.max(0, pct));
   return (
@@ -66,12 +63,10 @@ function Progress({ pct }: { pct: number }) {
   );
 }
 
-// === 카드 ===
 function FundingCard({ f }: { f: Funding }) {
   const isComing = f.status === "COMING_SOON";
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white text-slate-900 shadow-sm">
-      {/* Cover */}
       <div className="relative h-56 w-full overflow-hidden">
         <Image
           src={f.cover}
@@ -82,13 +77,9 @@ function FundingCard({ f }: { f: Funding }) {
         />
         <Badge status={f.status} />
       </div>
-
-      {/* Body */}
       <div className="flex flex-1 flex-col p-6">
         <h3 className="text-2xl font-bold tracking-tight">{f.title}</h3>
         <p className="mt-2 text-sm text-slate-600">{f.desc}</p>
-
-        {/* 금액 정보 */}
         <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
           <dt className="text-slate-500">투자금</dt>
           <dd className="text-slate-800">{WON(f.investAmount)}</dd>
@@ -97,7 +88,6 @@ function FundingCard({ f }: { f: Funding }) {
           <dt className="text-slate-500">일 평균 수익금</dt>
           <dd className="text-slate-800">{WON(f.dailyAvgProfit)}</dd>
         </dl>
-
         <div className="mt-5">
           <span className="text-sm text-slate-500">진행률</span>
           <Progress pct={f.progressPct} />
@@ -106,8 +96,6 @@ function FundingCard({ f }: { f: Funding }) {
             <span>{WON(f.target)}</span>
           </div>
         </div>
-
-        {/* 버튼 */}
         {isComing ? (
           <button
             disabled
@@ -116,7 +104,7 @@ function FundingCard({ f }: { f: Funding }) {
             COMING SOON
           </button>
         ) : (
-          <Link href={`/products/${f.id}`} className="mt-auto">
+          <Link href={`/products/${f.slug}`} className="mt-auto">
             <button className="h-12 w-full rounded-xl px-4 text-sm font-semibold bg-indigo-600 text-white transition-colors hover:bg-indigo-500">
               가입하기
             </button>
@@ -127,14 +115,21 @@ function FundingCard({ f }: { f: Funding }) {
   );
 }
 
-// export const dynamic = "force-dynamic";
-
 export default async function Products() {
-  const rows = await listProducts();
+  // 1) 안전 가드: 실패 시 fallback 사용
+  let rows: DBProduct[] = [];
+  try {
+    const r = await listProducts();
+    rows = Array.isArray(r) ? r : [];
+  } catch (e) {
+    if (process.env.NODE_ENV !== "production")
+      console.error("listProducts failed:", e);
+  }
 
+  // 2) fallback
   const fallback: Funding[] = [
     {
-      id: "f1",
+      slug: "f1",
       title: "펀딩 I",
       status: "ACTIVE",
       cover: coverDoge,
@@ -147,7 +142,7 @@ export default async function Products() {
       target: 3_000_000_000,
     },
     {
-      id: "f2",
+      slug: "f2",
       title: "펀딩 II",
       status: "ACTIVE",
       cover: coverDatacenter,
@@ -160,7 +155,7 @@ export default async function Products() {
       target: 3_000_000_000,
     },
     {
-      id: "f3",
+      slug: "f3",
       title: "펀딩 III",
       status: "COMING_SOON",
       cover: coverAI,
@@ -174,29 +169,33 @@ export default async function Products() {
     },
   ];
 
-  // …데이터 변환부
-  const data: Funding[] =
-    rows.length > 0
-      ? rows.map((p) => ({
-          id: p.id,
-          title: p.name,
-          status: p.status ?? "ACTIVE",
-          cover: normalizeCover(p.coverUrl ?? coverDoge),
-          desc: p.shortDesc ?? "",
-          investAmount: p.investAmount ?? 0,
-          totalProfit: p.totalProfit ?? 0,
-          dailyAvgProfit: p.dailyAvgProfit ?? 0,
-          progressPct: p.progressPct ?? 0,
-          raised: p.raised ?? 0,
-          target: p.target ?? 0,
-        }))
-      : fallback;
+  // 3) 매핑 + slug 보정 + 중복 제거
+  const mapped: Funding[] = rows.map((p) => ({
+    slug: p.slug || p.id || "no-slug",
+    title: p.name,
+    status: (p.status ?? "ACTIVE") as Funding["status"],
+    cover: normalizeCover(p.coverUrl),
+    desc: p.shortDesc ?? "",
+    investAmount: p.investAmount ?? 0,
+    totalProfit: p.totalProfit ?? 0,
+    dailyAvgProfit: p.dailyAvgProfit ?? 0,
+    progressPct: p.progressPct ?? 0,
+    raised: p.raised ?? 0,
+    target: p.target ?? 0,
+  }));
+
+  const data: Funding[] = (mapped.length ? mapped : fallback).filter(
+    (d) => d.slug && d.slug.trim() !== ""
+  );
+  const uniq: Funding[] = Array.from(
+    new Map(data.map((d) => [d.slug, d])).values()
+  );
 
   return (
     <main className="mx-auto max-w-7xl px-4 md:px-6 py-10">
       <section className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
-        {data.map((f) => (
-          <FundingCard key={f.id} f={f} />
+        {uniq.map((f) => (
+          <FundingCard key={f.slug} f={f} />
         ))}
       </section>
     </main>

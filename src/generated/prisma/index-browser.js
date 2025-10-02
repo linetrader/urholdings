@@ -125,11 +125,24 @@ exports.Prisma.BankAccountScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   userId: 'userId',
+  ownerType: 'ownerType',
+  purpose: 'purpose',
   bankName: 'bankName',
+  bankCode: 'bankCode',
   accountNumber: 'accountNumber',
   holderName: 'holderName',
+  maskedNumber: 'maskedNumber',
+  last4: 'last4',
+  country: 'country',
+  currency: 'currency',
   isDefault: 'isDefault',
-  verifiedAt: 'verifiedAt'
+  isActive: 'isActive',
+  deletedAt: 'deletedAt',
+  verificationStatus: 'verificationStatus',
+  verifiedAt: 'verifiedAt',
+  verifiedBy: 'verifiedBy',
+  verificationRef: 'verificationRef',
+  metadata: 'metadata'
 };
 
 exports.Prisma.HistoryScalarFieldEnum = {
@@ -142,8 +155,11 @@ exports.Prisma.HistoryScalarFieldEnum = {
   status: 'status',
   amount: 'amount',
   quantity: 'quantity',
+  currency: 'currency',
+  assetSymbol: 'assetSymbol',
   externalRef: 'externalRef',
   memo: 'memo',
+  rejectReason: 'rejectReason',
   requestedAt: 'requestedAt',
   processedAt: 'processedAt'
 };
@@ -164,33 +180,95 @@ exports.Prisma.InquiryScalarFieldEnum = {
 
 exports.Prisma.InquiryAttachmentScalarFieldEnum = {
   id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
   inquiryId: 'inquiryId',
   fileName: 'fileName',
   fileUrl: 'fileUrl',
   fileSize: 'fileSize',
-  mimeType: 'mimeType'
+  mimeType: 'mimeType',
+  checksumSHA256: 'checksumSHA256',
+  status: 'status',
+  isInline: 'isInline',
+  scanStatus: 'scanStatus',
+  scannedAt: 'scannedAt',
+  uploaderUserId: 'uploaderUserId'
 };
 
 exports.Prisma.MarketingConsentScalarFieldEnum = {
   id: 'id',
   createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
   userId: 'userId',
   policyVersion: 'policyVersion',
+  channel: 'channel',
   consented: 'consented',
   consentedAt: 'consentedAt',
-  ipAddress: 'ipAddress'
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  locale: 'locale'
+};
+
+exports.Prisma.OrderScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  userId: 'userId',
+  status: 'status',
+  totalCents: 'totalCents',
+  paidAt: 'paidAt',
+  paymentDueAt: 'paymentDueAt',
+  idempotencyKey: 'idempotencyKey',
+  contractNo: 'contractNo',
+  contractDate: 'contractDate',
+  completedAt: 'completedAt',
+  nameSnapshot: 'nameSnapshot',
+  birthSnapshot: 'birthSnapshot',
+  emailSnapshot: 'emailSnapshot',
+  phoneSnapshot: 'phoneSnapshot',
+  addressSnapshot: 'addressSnapshot',
+  signatureSvg: 'signatureSvg',
+  signatureHash: 'signatureHash'
+};
+
+exports.Prisma.OrderItemScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  orderId: 'orderId',
+  productId: 'productId',
+  productNameSnapshot: 'productNameSnapshot',
+  quantity: 'quantity',
+  unitPriceCents: 'unitPriceCents'
+};
+
+exports.Prisma.ProductPriceScalarFieldEnum = {
+  productId: 'productId',
+  priceCents: 'priceCents',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.OrderDocumentScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  orderId: 'orderId',
+  fileUrl: 'fileUrl',
+  storageKey: 'storageKey',
+  mimeType: 'mimeType',
+  fileSize: 'fileSize',
+  sha256: 'sha256',
+  versionLabel: 'versionLabel',
+  signedAt: 'signedAt'
 };
 
 exports.Prisma.ProductScalarFieldEnum = {
   id: 'id',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
+  slug: 'slug',
   name: 'name',
   description: 'description',
   isActive: 'isActive',
   displayOrder: 'displayOrder',
-  totalBalance: 'totalBalance',
-  roi: 'roi'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.ProductMetricDailyScalarFieldEnum = {
@@ -198,7 +276,9 @@ exports.Prisma.ProductMetricDailyScalarFieldEnum = {
   productId: 'productId',
   date: 'date',
   totalBalance: 'totalBalance',
-  roi: 'roi'
+  roi: 'roi',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.SupportInquiryScalarFieldEnum = {
@@ -207,21 +287,28 @@ exports.Prisma.SupportInquiryScalarFieldEnum = {
   updatedAt: 'updatedAt',
   userId: 'userId',
   type: 'type',
+  status: 'status',
   phone: 'phone',
   email: 'email',
   writer: 'writer',
   title: 'title',
-  content: 'content'
+  content: 'content',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent'
 };
 
 exports.Prisma.SupportFileScalarFieldEnum = {
   id: 'id',
   createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
   inquiryId: 'inquiryId',
   path: 'path',
   name: 'name',
   mime: 'mime',
-  size: 'size'
+  size: 'size',
+  scanStatus: 'scanStatus',
+  scannedAt: 'scannedAt',
+  checksumSHA256: 'checksumSHA256'
 };
 
 exports.Prisma.UserScalarFieldEnum = {
@@ -236,6 +323,10 @@ exports.Prisma.UserScalarFieldEnum = {
   marketingOptIn: 'marketingOptIn',
   emailVerifiedAt: 'emailVerifiedAt',
   phoneVerifiedAt: 'phoneVerifiedAt',
+  dob: 'dob',
+  address: 'address',
+  addressDetail: 'addressDetail',
+  postcode: 'postcode',
   referralCode: 'referralCode',
   referrerId: 'referrerId',
   deletedAt: 'deletedAt'
@@ -256,15 +347,40 @@ exports.Prisma.SortOrder = {
   desc: 'desc'
 };
 
+exports.Prisma.NullableJsonNullValueInput = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull
+};
+
 exports.Prisma.QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
+};
+
+exports.Prisma.JsonNullValueFilter = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull,
+  AnyNull: Prisma.AnyNull
 };
 
 exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
+exports.BankAccountPurpose = exports.$Enums.BankAccountPurpose = {
+  USER_PAYOUT: 'USER_PAYOUT',
+  COMPANY_INTAKE: 'COMPANY_INTAKE',
+  ESCROW: 'ESCROW',
+  VIRTUAL: 'VIRTUAL'
+};
+
+exports.VerificationStatus = exports.$Enums.VerificationStatus = {
+  UNVERIFIED: 'UNVERIFIED',
+  PENDING: 'PENDING',
+  VERIFIED: 'VERIFIED',
+  REJECTED: 'REJECTED'
+};
+
 exports.HistoryKind = exports.$Enums.HistoryKind = {
   DEPOSIT: 'DEPOSIT',
   WITHDRAW: 'WITHDRAW',
@@ -294,12 +410,42 @@ exports.InquiryStatus = exports.$Enums.InquiryStatus = {
   REJECTED: 'REJECTED'
 };
 
+exports.AttachmentStatus = exports.$Enums.AttachmentStatus = {
+  ACTIVE: 'ACTIVE',
+  SOFT_DELETED: 'SOFT_DELETED'
+};
+
+exports.ScanStatus = exports.$Enums.ScanStatus = {
+  PENDING: 'PENDING',
+  PASSED: 'PASSED',
+  FAILED: 'FAILED'
+};
+
+exports.MarketingChannel = exports.$Enums.MarketingChannel = {
+  EMAIL: 'EMAIL',
+  SMS: 'SMS',
+  PUSH: 'PUSH',
+  TELEMARKETING: 'TELEMARKETING',
+  OTHER: 'OTHER'
+};
+
+exports.OrderStatus = exports.$Enums.OrderStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELED: 'CANCELED'
+};
+
 exports.Prisma.ModelName = {
   BankAccount: 'BankAccount',
   History: 'History',
   Inquiry: 'Inquiry',
   InquiryAttachment: 'InquiryAttachment',
   MarketingConsent: 'MarketingConsent',
+  Order: 'Order',
+  OrderItem: 'OrderItem',
+  ProductPrice: 'ProductPrice',
+  OrderDocument: 'OrderDocument',
   Product: 'Product',
   ProductMetricDaily: 'ProductMetricDaily',
   SupportInquiry: 'SupportInquiry',

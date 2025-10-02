@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 const INQ_TYPES = ["상품 문의", "회원 문의", "출금 문의", "기타 문의"] as const;
 type InqType = (typeof INQ_TYPES)[number];
 
-/** 프로필 API 응답 타입 (any 금지) */
+/** 프로필 API 응답 타입 */
 type ProfileRes =
   | {
       ok: true;
@@ -19,19 +19,18 @@ type ProfileRes =
 export default function SupportPage() {
   const router = useRouter();
 
-  // ─ 상태 ─
+  // 상태
   const [inqType, setInqType] = useState<InqType>("상품 문의");
   const [phoneMid, setPhoneMid] = useState(""); // 4자리
   const [phoneEnd, setPhoneEnd] = useState(""); // 4자리
-  const [email, setEmail] = useState("");
-  const [writer, setWriter] = useState("작성자"); // DB에서 채우고, 읽기 전용
+  const [writer, setWriter] = useState("작성자"); // DB에서 채움, readOnly
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(false);
   const [fileCount, setFileCount] = useState(0);
   const fileRef = useRef<HTMLInputElement | null>(null);
 
-  // ─ 제한/유틸 ─
+  // 제한/유틸
   const MAX_CONTENT = 200;
   const remain = MAX_CONTENT - content.length;
   const only4 = (v: string) => v.replace(/\D/g, "").slice(0, 4);
@@ -39,11 +38,10 @@ export default function SupportPage() {
     phoneMid.replace(/\D/g, "").length === 4 &&
     phoneEnd.replace(/\D/g, "").length === 4;
 
-  /** 제출 버튼 비활성 조건: UX는 유지(전화/이메일/제목/내용 필요) */
-  const disabled =
-    loading || !validPhone || !email.trim() || !title.trim() || !content.trim();
+  /** 제출 버튼 비활성: 전화/제목/내용 필요 */
+  const disabled = loading || !validPhone || !title.trim() || !content.trim();
 
-  // ─ 최초 로드: 프로필 자동 채움 (실패해도 조용히 무시) ─
+  // 최초 로드: 프로필 자동 채움 (실패해도 조용히 무시)
   useEffect(() => {
     (async () => {
       try {
@@ -51,28 +49,27 @@ export default function SupportPage() {
           cache: "no-store",
           credentials: "include",
         });
-        if (!r.ok) return; // 조용히 무시
+        if (!r.ok) return;
         const d: ProfileRes = await r.json();
         if (!d.ok) return;
 
         // 작성자: 이름 → 고정
         setWriter(d.user.name || "작성자");
-        // 이메일: 자동 채움(수정 가능)
-        setEmail(d.user.email || "");
 
         // 휴대폰: 자동 채움(수정 가능)
         const digits = (d.user.phone || "").replace(/\D/g, "");
-        const mid = digits.slice(3, 7);
-        const end = digits.slice(7, 11);
+        const is010 = digits.startsWith("010") && digits.length >= 11;
+        const mid = is010 ? digits.slice(3, 7) : "";
+        const end = is010 ? digits.slice(7, 11) : "";
         if (mid.length === 4) setPhoneMid(mid);
         if (end.length === 4) setPhoneEnd(end);
       } catch {
-        // 조용히 무시
+        /* silent */
       }
     })();
   }, []);
 
-  // ─ 제출 ─
+  // 제출
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (disabled || content.length > MAX_CONTENT) return;
@@ -81,9 +78,9 @@ export default function SupportPage() {
     try {
       const fd = new FormData();
       fd.append("type", inqType);
-      fd.append("phone", `010-${phoneMid}-${phoneEnd}`); // 서버에서 DB값 사용 가능(기존 동작 유지)
-      fd.append("email", email.trim());
-      fd.append("writer", writer);
+      fd.append("phone", `010-${phoneMid}-${phoneEnd}`); // 서버에서 최종 검증
+      // fd.append("email", ...);  // 전송 안 함. 서버가 DB 이메일로 강제
+      // fd.append("writer", ...); // 전송 안 함. 서버가 DB 이름으로 강제
       fd.append("title", title.trim());
       fd.append("content", content.trim());
       if (fileRef.current?.files?.length) {
@@ -94,7 +91,7 @@ export default function SupportPage() {
       if (!res.ok) throw new Error((await res.text()) || "전송 실패");
 
       alert("문의가 전송되었습니다.");
-      router.push("/support"); // 목록/완료 화면으로 이동(필요시 라우트 조정)
+      router.replace("/mypage/myinquiries");
     } catch (err: unknown) {
       const msg =
         err instanceof Error
@@ -108,7 +105,7 @@ export default function SupportPage() {
     }
   };
 
-  /* ==== 스타일 토큰(기존 디자인 유지) ==== */
+  /* ==== 스타일 토큰 ==== */
   const page = "bg-white";
   const container = "mx-auto w-full max-w-5xl px-6 py-10";
   const rowFirst =
@@ -153,7 +150,12 @@ export default function SupportPage() {
         <div className={row}>
           <div className={th}>작성자</div>
           <div className={td}>
-            <input value={writer} readOnly className={readonly} />
+            <input
+              value={writer}
+              readOnly
+              aria-readonly="true"
+              className={readonly}
+            />
           </div>
         </div>
 

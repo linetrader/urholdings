@@ -1,28 +1,47 @@
+//prisma/schema/History.prisma
+
+// 자금/거래 이� �(입금·출금·상품구매 등) 원장
 model History {
   id        String   @id @default(uuid()) @db.Uuid
-  createdAt DateTime @default(now())
+  createdAt DateTime @default(now()) // 생성 시각(요청 � �수 시각과 동일하게 둘 수도 있음)
   updatedAt DateTime @updatedAt
 
-  userId    String        @db.Uuid
-  productId String?       @db.Uuid
-  kind      HistoryKind
-  status    HistoryStatus @default(PENDING)
+  /// 주체·대상
+  userId    String   @db.Uuid // 필수: 이� �의 소� 자
+  productId String?  @db.Uuid // PURCHASE일 때 연관 상품(없을 수 있음)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
 
-  // 금액/수량
-  amount   Decimal  @db.Decimal(20, 2)
-  quantity Decimal? @db.Decimal(38, 18)
+  /// 분류
+  kind   HistoryKind // DEPOSIT | WITHDRAW | PURCHASE
+  status HistoryStatus @default(PENDING) // PENDING | COMPLETED | REJECTED
 
-  // 외부 결제/이체/트랜잭션 식별자
-  externalRef String?
-  memo        String?
+  /// 금액/수량
+  amount   Decimal  @db.Decimal(20, 2) // KRW 기본 가� �(소수 2자리). 가상자산이면 8~18자리로 조� �.
+  quantity Decimal? @db.Decimal(38, 18) // � 큰/수량(현금만 다루면 null)
 
-  requestedAt DateTime  @default(now())
-  processedAt DateTime?
+  /// 통화/자산 메타(� 택) — 다중 자산/다중 통화 지원 시 권장
+  currency    String? // 예: "KRW" | "USD"
+  assetSymbol String? // 예: "BTC" | "VAST"
 
-  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  /// 외부 식별자 및 설명
+  externalRef  String? // 은행 거래번호, PG사 결� �ID, TX 해시 등
+  memo         String? // 사용자/관리자 메모
+  rejectReason String? // REJECTED 사�  기록
 
-  @@index([userId, createdAt])
-  @@index([productId, createdAt])
-  @@index([status, createdAt])
+  /// 타임라인
+  requestedAt DateTime  @default(now()) // 사용자가 요청한 시각
+  processedAt DateTime? // 완료/거� � 처리 시각
+
+  /// � 의사항(� 플리케이션 규칙 권장)
+  /// - status=COMPLETED 또는 REJECTED → processedAt 필수 세팅
+  /// - WITHDRAW 금액은 양수로 � �장하�  kind로 방향 구분(부호 혼동 방지)
+  /// - externalRef가 존재하면 중복 처리 방지 로직(idempotency) � �용
+
+  /// 인덱스(조회 패턴 기준)
+  @@index([userId, createdAt]) // 사용자 타임라인 조회
+  @@index([productId, createdAt]) // 상품 기준 이� �
+  @@index([status, createdAt]) // 상태별 모니터링
+  @@index([userId, status, kind, createdAt]) // 실무 다건 조회(대기/종류별)
+  @@index([externalRef]) // 외부 트랜잭션 역추� �
 }

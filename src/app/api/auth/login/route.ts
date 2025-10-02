@@ -1,3 +1,6 @@
+// src/app/api/auth/login/route.ts
+export const runtime = "nodejs";
+
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
@@ -6,15 +9,25 @@ import { prisma } from "@/lib/prisma";
 
 const LoginSchema = z.object({
   email: z.string().email(),
-  password: z.string().min(1),
+  password: z.string().min(8).max(128),
 });
 
 const COOKIE = process.env.JWT_COOKIE_NAME || "ur_holdings";
 
+function assertJwtSecret(): string {
+  const s = process.env.JWT_SECRET;
+  if (!s || s.length < 32) throw new Error("JWT_SECRET missing or too short");
+  return s;
+}
+
+async function passwordMatches(input: string, stored: string) {
+  if (stored?.startsWith("$2")) return bcrypt.compare(input, stored); // 해시
+  return input === stored; // 평문
+}
+
 export async function POST(req: Request) {
   try {
-    const json = await req.json();
-    const parsed = LoginSchema.safeParse(json);
+    const parsed = LoginSchema.safeParse(await req.json());
     if (!parsed.success) {
       return NextResponse.json(
         { ok: false, error: "INVALID_INPUT", details: parsed.error.flatten() },
@@ -22,36 +35,51 @@ export async function POST(req: Request) {
       );
     }
 
-    const { email, password } = parsed.data;
-    const lowerEmail = email.toLowerCase().trim();
+    const email = parsed.data.email.toLowerCase().trim();
+    const pw = parsed.data.password;
 
-    // 1) 사용자 조회
     const user = await prisma.user.findUnique({
-      where: { email: lowerEmail },
-      select: { id: true, email: true, passwordHash: true, name: true },
+      where: { email },
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        passwordHash: true,
+        role: true,
+      },
     });
-    if (!user)
+    if (!user?.passwordHash) {
       return NextResponse.json(
         { ok: false, error: "INVALID_CREDENTIALS" },
         { status: 401 }
       );
+    }
 
-    // 2) 비밀번호 검증 (bcrypt 또는 평문)
-    const v = user.passwordHash;
-    const ok =
-      typeof v === "string" && v.startsWith("$2")
-        ? await bcrypt.compare(password, v)
-        : password === v;
-    if (!ok)
+    const ok = await passwordMatches(pw, user.passwordHash);
+    if (!ok) {
       return NextResponse.json(
         { ok: false, error: "INVALID_CREDENTIALS" },
         { status: 401 }
       );
+    }
 
-    // 3) JWT 발급: 미들웨어와 동일 옵션(audience/issuer) + name/email 포함
+    // 첫 로그인 시 평문 → 해시로 업그레이드
+    if (!user.passwordHash.startsWith("$2")) {
+      const newHash = await bcrypt.hash(pw, 12);
+      await prisma.user.update({
+        where: { id: user.id },
+        data: { passwordHash: newHash },
+      });
+    }
+
     const token = jwt.sign(
-      { sub: String(user.id), email: user.email, name: user.name },
-      process.env.JWT_SECRET!, // >=16자
+      {
+        sub: String(user.id),
+        email: user.email,
+        name: user.name,
+        role: user.role,
+      },
+      assertJwtSecret(),
       {
         expiresIn: "7d",
         audience: "app",
@@ -59,23 +87,27 @@ export async function POST(req: Request) {
       }
     );
 
-    // 4) 쿠키 저장: http면 secure=false, https면 secure=true
-    const proto =
-      req.headers.get("x-forwarded-proto") ||
-      new URL(req.url).protocol.replace(":", ""); // "http" | "https"
-    const secure = proto === "https";
-
+    const isProd = process.env.NODE_ENV === "production";
     const res = NextResponse.json(
-      { ok: true, user: { id: user.id, email: user.email, name: user.name } },
+      {
+        ok: true,
+        user: {
+          id: user.id,
+          email: user.email,
+          name: user.name,
+          role: user.role,
+        },
+      },
       { status: 200 }
     );
     res.cookies.set(COOKIE, token, {
       httpOnly: true,
-      secure, // ← 핵심: 프로토콜에 맞춤
+      secure: isProd,
       sameSite: "lax",
       path: "/",
       maxAge: 60 * 60 * 24 * 7,
     });
+    res.headers.set("Cache-Control", "no-store");
     return res;
   } catch {
     return NextResponse.json(

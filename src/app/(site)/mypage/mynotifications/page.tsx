@@ -32,6 +32,7 @@ async function fetchSettings(): Promise<NotificationSettings> {
 async function saveSettings(payload: NotificationSettings) {
   await sleep(300);
   // 실제로는 POST/PUT 호출
+  console.log("저장할 데이터:", payload);
   return { ok: true };
 }
 function sleep(ms: number) {
@@ -66,7 +67,7 @@ export default function MyNotificationsPage() {
     "grid grid-cols-[220px_1fr] items-center border-t first:border-t-0";
   const th = "px-6 py-5 text-sm font-medium text-gray-700";
   const td = "px-6 py-5";
-  const hint = "mt-1 text-xs text-gray-500";
+  // const hint = "mt-1 text-xs text-gray-500";
 
   return (
     <>
@@ -98,127 +99,7 @@ export default function MyNotificationsPage() {
                   })
                 }
               />
-              <Toggle
-                label="푸시 알림"
-                checked={data.channels.push}
-                onChange={(v) =>
-                  setData({
-                    ...data,
-                    channels: { ...data.channels, push: v },
-                  })
-                }
-              />
             </div>
-            <p className={hint}>
-              앱 설치 시 푸시 수신이 가능해요. 브라우저 권한을 허용해야 할 수도
-              있어요.
-            </p>
-          </div>
-        </div>
-
-        {/* 빈도 */}
-        <div className={`${row}`}>
-          <div className={th}>알림 빈도</div>
-          <div className={td}>
-            <select
-              value={data.frequency}
-              onChange={(e) =>
-                setData({ ...data, frequency: e.target.value as Frequency })
-              }
-              className="h-10 rounded border px-3 text-sm"
-            >
-              {(["즉시", "매시간", "매일", "매주"] as const).map((f) => (
-                <option key={f} value={f}>
-                  {f}
-                </option>
-              ))}
-            </select>
-            <p className={hint}>보안 알림은 항상 즉시 발송됩니다.</p>
-          </div>
-        </div>
-
-        {/* 카테고리별 */}
-        <div className={`${row}`}>
-          <div className={th}>보안 알림</div>
-          <div className={td}>
-            <Toggle
-              label="로그인/비밀번호 변경 등 보안 관련 알림 받기"
-              checked={data.security}
-              onChange={(v) => setData({ ...data, security: v })}
-            />
-            <p className={hint}>권장: 켜두기</p>
-          </div>
-        </div>
-
-        <div className={`${row}`}>
-          <div className={th}>상품/서비스 업데이트</div>
-          <div className={td}>
-            <Toggle
-              label="신규 기능, 점검, 약관 변경 등 서비스 공지 받기"
-              checked={data.productUpdates}
-              onChange={(v) => setData({ ...data, productUpdates: v })}
-            />
-          </div>
-        </div>
-
-        <div className={`${row}`}>
-          <div className={th}>마케팅 정보 수신</div>
-          <div className={td}>
-            <Toggle
-              label="프로모션/이벤트 알림 받기"
-              checked={data.marketing}
-              onChange={(v) => setData({ ...data, marketing: v })}
-            />
-            <p className={hint}>
-              언제든지 변경할 수 있으며, 수신 거부 시에도 서비스 필수 안내는
-              발송될 수 있어요.
-            </p>
-          </div>
-        </div>
-
-        {/* 조용한 시간 */}
-        <div className={`${row}`}>
-          <div className={th}>조용한 시간(야간 미알림)</div>
-          <div className={td}>
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Toggle
-                label="설정 사용"
-                checked={data.quiet.enabled}
-                onChange={(v) =>
-                  setData({ ...data, quiet: { ...data.quiet, enabled: v } })
-                }
-              />
-              <div className="flex items-center gap-2">
-                <input
-                  type="time"
-                  disabled={!data.quiet.enabled}
-                  value={data.quiet.start}
-                  onChange={(e) =>
-                    setData({
-                      ...data,
-                      quiet: { ...data.quiet, start: e.target.value },
-                    })
-                  }
-                  className="h-10 rounded border px-3 text-sm disabled:bg-gray-50"
-                />
-                <span className="text-sm text-gray-500">~</span>
-                <input
-                  type="time"
-                  disabled={!data.quiet.enabled}
-                  value={data.quiet.end}
-                  onChange={(e) =>
-                    setData({
-                      ...data,
-                      quiet: { ...data.quiet, end: e.target.value },
-                    })
-                  }
-                  className="h-10 rounded border px-3 text-sm disabled:bg-gray-50"
-                />
-              </div>
-            </div>
-            <p className={hint}>
-              보안 알림은 조용한 시간과 상관없이 발송됩니다.
-            </p>
           </div>
         </div>
 
@@ -232,7 +113,7 @@ export default function MyNotificationsPage() {
                 const res = await saveSettings(data);
                 if (!("ok" in res) || !res.ok) throw new Error("저장 실패");
                 alert("저장되었습니다.");
-              } catch (e) {
+              } catch {
                 alert("저장 중 오류가 발생했습니다.");
               } finally {
                 setSaving(false);

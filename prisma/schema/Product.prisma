@@ -1,20 +1,21 @@
+//prisma/schema/Product.prisma
+
 model Product {
-  id        String   @id @default(uuid()) @db.Uuid
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  name         String  @unique
+  id           String   @id @default(uuid()) @db.Uuid
+  slug         String   @unique @db.VarChar(64) // ← 짧은 키(f1, fund-1 등)
+  name         String   @unique // 이름도 유니크 유지하려면 그대로
   description  String
-  // 운영 표시 값(옵션)
-  isActive     Boolean @default(true)
-  displayOrder Int     @default(0)
+  isActive     Boolean  @default(true)
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
-  // 대시보드 표시에 쓰는 스냅샷 테이블(일별)
-  metrics   ProductMetricDaily[]
-  positions UserPosition[]
-  histories History[]
+  metrics      ProductMetricDaily[]
+  positions    UserPosition[]
+  histories    History[]
+  OrderItem    OrderItem[]
+  ProductPrice ProductPrice[]
 
-  // 필요하면 즉시 표시용 캐시 필드(배치 업데이트)
-  totalBalance Decimal? @db.Decimal(20, 2)
-  roi          Decimal? @db.Decimal(9, 6)
+  @@index([isActive, displayOrder])
+  @@index([createdAt])
 }

@@ -1,17 +1,41 @@
+// prisma/schema/BankAccount.prisma
 model BankAccount {
   id        String   @id @default(uuid()) @db.Uuid
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  userId        String    @db.Uuid
+  // 소�  및 용도
+  userId    String?            @db.Uuid // 사용자 환불/� �산용일 때만 세팅
+  user      User?              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ownerType String             @default("USER") // "USER" | "COMPANY"
+  purpose   BankAccountPurpose @default(USER_PAYOUT)
+
+  // 은행 � �보
   bankName      String
+  bankCode      String? // 예: 004(국민), 088(� 한) 등
   accountNumber String
   holderName    String
-  isDefault     Boolean   @default(true)
-  verifiedAt    DateTime?
+  maskedNumber  String? // 예: ****-**-*****-1234
+  last4         String? // accountNumber 마지막 4자리
+  country       String  @default("KR")
+  currency      String  @default("KRW")
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // 기본/상태
+  isDefault Boolean   @default(false)
+  isActive  Boolean   @default(true)
+  deletedAt DateTime?
 
-  @@unique([userId, accountNumber])
+  // 검증
+  verificationStatus VerificationStatus @default(UNVERIFIED)
+  verifiedAt         DateTime?
+  verifiedBy         String? // admin:uid or provider
+  verificationRef    String? // 외부 인증 트랜잭션 ID
+
+  // 메타
+  metadata Json?
+
+  @@unique([userId, accountNumber]) // 한 사용자 내 동일 계좌 중복 방지
   @@index([userId, isDefault])
+  @@index([purpose, isActive])
+  @@index([bankCode, accountNumber])
 }

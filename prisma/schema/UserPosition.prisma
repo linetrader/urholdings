@@ -1,19 +1,23 @@
+//prisma/schema/UserPosition.prisma
+
+/// 사용자별 상품 보�  잔� (� � �-상품 1행 집계 테이블)
 model UserPosition {
   id        String   @id @default(uuid()) @db.Uuid
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  userId    String @db.Uuid
-  productId String @db.Uuid
+  /// 소� 자·대상 상품
+  userId    String  @db.Uuid
+  productId String  @db.Uuid
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
-  // 현재 잔고(한 행 집계)
-  quantity Decimal @db.Decimal(38, 18)
-  amount   Decimal @db.Decimal(20, 2)
+  /// 현재 잔� (집계 값)
+  quantity Decimal @db.Decimal(38, 18) // � 큰·좌수 등
+  amount   Decimal @db.Decimal(20, 2) // 원화 평가액(표시용 캐시)
 
-  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
-
-  @@unique([userId, productId]) // 유저-상품 당 1행
+  /// � � �-상품 당 1행 � � � 및 조회 인덱스
+  @@unique([userId, productId])
   @@index([userId])
   @@index([productId])
 }

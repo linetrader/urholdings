@@ -2,7 +2,6 @@
 /**
  * 홈 우측 패널(로그인 상태, 내 상품 요약)을 위한 공용 훅
  * - /api/auth/me 로 로그인 상태 조회
- * - /api/products/my-brief 로 가입 상품 요약 조회(없으면 빈 배열)
  * - logout() 호출 시 전체 새로고침
  */
 
@@ -46,18 +45,18 @@ export function useAccountPanel() {
           email: d.user.email,
         });
 
-        // 2) 내 가입 상품 요약
-        const rp = await fetch("/api/products/my-brief", {
-          cache: "no-store",
-          credentials: "include",
-        }).catch(() => null);
+        // // 2) 내 가입 상품 요약
+        // const rp = await fetch("/api/products", {
+        //   cache: "no-store",
+        //   credentials: "include",
+        // }).catch(() => null);
 
-        if (rp && rp.ok) {
-          const dp = await rp.json();
-          setSubs(Array.isArray(dp?.items) ? dp.items : []);
-        } else {
-          setSubs([]);
-        }
+        // if (rp && rp.ok) {
+        //   const dp = await rp.json();
+        //   setSubs(Array.isArray(dp?.items) ? dp.items : []);
+        // } else {
+        //   setSubs([]);
+        // }
       } else {
         // 비로그인 처리
         setMe(null);

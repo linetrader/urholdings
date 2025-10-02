@@ -26,7 +26,8 @@
   "include": [
     "next-env.d.ts",
     "src/**/*", // src 폴더 전체를 명시
-    ".next/types/**/*.ts"
+    ".next/types/**/*.ts",
+    "middleware.ts"
   ],
 
   "exclude": ["node_modules"]

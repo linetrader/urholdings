@@ -1,11 +1,14 @@
-// src/lib/prisma.ts
-// ⚠️ 생성된 클라이언트 경로 사용: src/generated/prisma
-import { PrismaClient } from "@/generated/prisma";
+// file: src/lib/prisma.ts
+// 생성 경로가 schema.prisma의 generator.output와 일치해야 합니다.
+import { PrismaClient, Prisma } from "@/generated/prisma";
 
-const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
+declare global {
+  // hot-reload 시 단일 인스턴스 유지
+  var prisma: PrismaClient | undefined;
+}
 
-export const prisma =
-  globalForPrisma.prisma ??
+export const prisma: PrismaClient =
+  global.prisma ??
   new PrismaClient({
     log:
       process.env.NODE_ENV === "development"
@@ -13,4 +16,7 @@ export const prisma =
         : ["error"],
   });
 
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
+if (process.env.NODE_ENV !== "production") global.prisma = prisma;
+
+// 필요 시 타입만 재노출
+export type { Prisma };

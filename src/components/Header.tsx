@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname, useSearchParams, useRouter } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import logo from "@/images/logo.png";
 import wLogo from "@/images/w_logo.png";
@@ -10,12 +10,12 @@ import wLogo from "@/images/w_logo.png";
 type Me = { id: string; name?: string; email?: string } | null;
 
 export default function Header() {
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  // 로그인 상태: undefined=로딩, null=비로그인, object=로그인
   const [me, setMe] = useState<Me | undefined>(undefined);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   async function loadMe() {
     try {
@@ -31,37 +31,30 @@ export default function Header() {
     }
   }
 
-  // 최초 + 경로 변경 시 재조회
   useEffect(() => {
     loadMe();
   }, [pathname]);
 
-  // 탭 포커스 복귀 시 재조회
   useEffect(() => {
     const onFocus = () => loadMe();
     const onVis = () => document.visibilityState === "visible" && loadMe();
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
     window.addEventListener("focus", onFocus);
     document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("focus", onFocus);
       document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
+
+  useEffect(() => setOpen(false), [pathname]);
 
   const authed = !!me;
   const displayName =
     me?.name ?? (me?.email ? me.email.split("@")[0] : "내 계정");
-
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  useEffect(() => setOpen(false), [pathname]);
 
   const isHome = pathname === "/";
   const isLegal =
@@ -76,18 +69,19 @@ export default function Header() {
     { name: "대시보드", href: "/dashboard" },
   ];
   const CENTER = [
-    { name: "투자 상품", href: "/products" },
-    { name: "거래 내역", href: "/transactions" },
+    { name: "투자상품", href: "/products" },
+    { name: "거래내역", href: "/transactions" },
     { name: "출금", href: "/withdraw" },
     { name: "이벤트", href: "/events" },
     { name: "고객센터", href: "/support" },
+    { name: "뉴스피드", href: "/newsfeeds" },
   ];
   const MENUS_WITHOUT_AUTH = [...LEFT, ...CENTER];
 
   const isTransparent = isHome && !scrolled;
   const linkClass = (active: boolean) =>
     [
-      "px-2 py-1 transition-colors",
+      "inline-flex items-center px-2 py-1 transition-colors whitespace-nowrap break-keep",
       isTransparent
         ? "text-white/90 hover:text-white"
         : "text-gray-700 hover:text-black",
@@ -126,7 +120,7 @@ export default function Header() {
       >
         <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link href="/" className="flex items-center gap-2">
-            <Image src={logoSrc} alt="로고" className="h-18 w-auto" priority />
+            <Image src={logoSrc} alt="로고" className="h-6 w-auto" priority />
             <span
               className={[
                 "hidden sm:inline font-semibold",
@@ -137,14 +131,18 @@ export default function Header() {
             </span>
           </Link>
 
-          <nav className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block">
+          {/* 가운데 네비 - 줄바꿈 방지 */}
+          <nav
+            className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block"
+            role="navigation"
+          >
             <div
               className={[
-                "flex items-center text-sm",
+                "flex flex-nowrap items-center gap-6 text-sm whitespace-nowrap overflow-x-auto",
                 isTransparent ? "text-white" : "text-gray-900",
               ].join(" ")}
             >
-              <div className="flex items-center gap-6">
+              <div className="flex flex-nowrap items-center gap-6">
                 {LEFT.map((n) => (
                   <Link
                     key={n.href}
@@ -163,7 +161,7 @@ export default function Header() {
               >
                 |
               </span>
-              <div className="flex items-center gap-6">
+              <div className="flex flex-nowrap items-center gap-6">
                 {CENTER.map((n) => (
                   <Link
                     key={n.href}
@@ -198,7 +196,7 @@ export default function Header() {
                 <Link
                   href="/mypage"
                   className={[
-                    "text-sm",
+                    "text-sm whitespace-nowrap break-keep",
                     isTransparent
                       ? "text-white hover:underline"
                       : "text-gray-900 hover:underline",
@@ -214,9 +212,10 @@ export default function Header() {
           </div>
         </div>
 
+        {/* 모바일 드롭다운 */}
         <div
           className={[
-            "md:hidden transition-[max-height] overflow-hidden border-t bg-white",
+            "md:hidden transition-[max-height] overflow-hidden border-top bg-white",
             open ? "max-h-96" : "max-h-0",
           ].join(" ")}
         >
@@ -227,7 +226,7 @@ export default function Header() {
                   <Link
                     href={n.href}
                     className={[
-                      "block rounded-md px-3 py-2",
+                      "block rounded-md px-3 py-2 whitespace-nowrap break-keep",
                       pathname === n.href
                         ? "bg-gray-100 text-black font-semibold"
                         : "text-gray-700 hover:bg-gray-50 hover:text-black",
@@ -282,6 +281,7 @@ export default function Header() {
         </div>
       </header>
 
+      {/* 고정 헤더 높이 보정 */}
       <div aria-hidden className="h-16" />
     </>
   );

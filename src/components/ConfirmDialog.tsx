@@ -1,12 +1,11 @@
-// src/components/ui/ConfirmDialog.tsx
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 type Props = {
   open: boolean;
   title: string;
-  message: React.ReactNode; // 문자열/JSX 모두 OK
+  message: ReactNode; // 문자열/JSX 모두 OK
   cancelText?: string;
   confirmText?: string;
   confirmLoading?: boolean; // 확인 중 상태 표시용
@@ -15,7 +14,7 @@ type Props = {
   dismissOnBackdrop?: boolean; // 바깥 클릭 닫기 (기본 true)
 };
 
-export function ConfirmDialog({
+function ConfirmDialogComponent({
   open,
   title,
   message,
@@ -30,13 +29,11 @@ export function ConfirmDialog({
   const cancelBtnRef = useRef<HTMLButtonElement | null>(null);
   const prevFocusedRef = useRef<HTMLElement | null>(null);
 
-  // ESC, 스크롤 잠금, 포커스 트랩
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onCancel();
       if (e.key === "Tab") {
-        // focus trap
         const root = dialogRef.current;
         if (!root) return;
         const focusables = root.querySelectorAll<HTMLElement>(
@@ -58,7 +55,6 @@ export function ConfirmDialog({
     prevFocusedRef.current = document.activeElement as HTMLElement | null;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
-    // 초기 포커스
     setTimeout(() => cancelBtnRef.current?.focus(), 0);
 
     return () => {
@@ -72,12 +68,10 @@ export function ConfirmDialog({
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center">
-      {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black/50"
         onClick={dismissOnBackdrop ? onCancel : undefined}
       />
-      {/* Dialog */}
       <div
         ref={dialogRef}
         role="dialog"
@@ -93,17 +87,15 @@ export function ConfirmDialog({
           {title}
         </h3>
 
-        {/* 메시지 */}
-        <div className="mt-2 text-sm text-gray-600 leading-relaxed whitespace-pre-line">
+        <div className="mt-2 whitespace-pre-line text-sm leading-relaxed text-gray-600">
           {message}
         </div>
 
-        {/* 버튼들 */}
         <div className="mt-5 grid grid-cols-2 gap-3">
           <button
             ref={cancelBtnRef}
             onClick={onCancel}
-            className="h-10 rounded-xl bg-gray-100 text-gray-900 font-medium hover:bg-gray-200"
+            className="h-10 rounded-xl bg-gray-100 font-medium text-gray-900 hover:bg-gray-200"
             disabled={confirmLoading}
           >
             {cancelText}
@@ -111,7 +103,7 @@ export function ConfirmDialog({
           <button
             onClick={onConfirm}
             disabled={confirmLoading}
-            className="h-10 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 disabled:opacity-60"
+            className="h-10 rounded-xl bg-blue-600 font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
           >
             {confirmLoading ? "요청 중..." : confirmText}
           </button>
@@ -120,3 +112,9 @@ export function ConfirmDialog({
     </div>
   );
 }
+
+// 기본 내보내기
+export default ConfirmDialogComponent;
+
+// 이름 내보내기도 유지(기존 코드 호환)
+export { ConfirmDialogComponent as ConfirmDialog };

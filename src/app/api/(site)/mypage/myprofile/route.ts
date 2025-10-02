@@ -1,50 +1,57 @@
+// src/app/api/mypage/myprofile/route.ts
+export const runtime = "nodejs";
+
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
+import jwt from "jsonwebtoken";
 import { prisma } from "@/lib/prisma";
-export const dynamic = "force-dynamic"; // GET 캐시 방지
 
-export async function GET(req: Request) {
+const COOKIE = process.env.JWT_COOKIE_NAME || "ur_holdings";
+
+function getSecret() {
+  const s = process.env.JWT_SECRET;
+  if (!s || s.length < 32) throw new Error("JWT_SECRET missing or too short");
+  return s;
+}
+
+export async function GET() {
   try {
-    // ✅ 미들웨어가 넣어준 사용자 ID (문자열)만 신뢰
-    const userId = req.headers.get("x-user-id");
-    if (!userId) {
-      return NextResponse.json(
-        { ok: false, error: "UNAUTHORIZED" },
-        { status: 401 }
-      );
-    }
+    const cookieStore = await cookies(); // ✅ await
+    const token = cookieStore.get(COOKIE)?.value; // ✅ 사용
+    if (!token) return NextResponse.json({ ok: false }, { status: 401 });
 
-    // ✅ Prisma 스키마가 String @id 이므로 숫자로 변환하지 말고 그대로 사용
+    const opts: jwt.VerifyOptions = {
+      audience: "app",
+      ...(process.env.JWT_ISSUER ? { issuer: process.env.JWT_ISSUER } : {}),
+    };
+    const payload = jwt.verify(token, getSecret(), opts) as { sub: string };
+
     const user = await prisma.user.findUnique({
-      where: { id: userId },
+      where: { id: payload.sub },
       select: {
         name: true,
         email: true,
         phone: true,
         referralCode: true,
+        dob: true,
+        address: true,
+        addressDetail: true,
+        postcode: true,
       },
     });
-
-    if (!user) {
-      return NextResponse.json(
-        { ok: false, error: "NOT_FOUND" },
-        { status: 404 }
-      );
-    }
+    if (!user) return NextResponse.json({ ok: false }, { status: 404 });
 
     return NextResponse.json({
       ok: true,
       user: {
-        name: user.name ?? "",
-        email: user.email ?? "",
-        phone: user.phone ?? "",
-        referralCode: user.referralCode ?? "",
+        ...user,
+        dob: user.dob ? user.dob.toISOString().slice(0, 10) : null,
       },
     });
-  } catch (e) {
-    console.error(e);
+  } catch {
     return NextResponse.json(
-      { ok: false, error: "SERVER_ERROR" },
-      { status: 500 }
+      { ok: false, error: "UNAUTHORIZED" },
+      { status: 401 }
     );
   }
 }

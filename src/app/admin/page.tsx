@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 // ---------------------------------------------
-// 👇 여기는 지금은 더미데이터. DB 붙일 땐 Prisma 등으로 교체
+// 👇 더미데이터 (DB 붙이면 교체)
 // import { prisma } from "@/lib/db";
 const mock = {
   users: [
@@ -47,7 +47,7 @@ const mock = {
 };
 
 // ---------------------------------------------
-// 섹션 렌더 유틸 (간단 스타일)
+// 섹션 유틸
 function Section({
   id,
   title,
@@ -70,80 +70,90 @@ function Section({
 export default async function AdminPage({
   searchParams,
 }: {
-  searchParams?: Record<string, string | string[]>;
+  // ✅ Next 15: searchParams 는 Promise 로 받아서 await 해야 함
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const editEventId = String(searchParams?.editEvent ?? "");
-  const editProductId = String(searchParams?.editProduct ?? "");
+  const sp = await searchParams;
+  const editEventId = String(sp?.editEvent ?? "");
+  const editProductId = String(sp?.editProduct ?? "");
 
-  // -------------------- 서버액션들 (DB 붙일 때 내부 구현만 교체) --------------------
+  // -------------------- 서버액션 (DB 붙일 때 내부만 교체) --------------------
   async function replaceMainVideo(formData: FormData) {
     "use server";
-    const _file = formData.get("file") as File | null;
-    // TODO: _file 업로드 → S3/R2에 저장 → URL만 DB에 저장
-    // await prisma.media.upsert({ where:{type:"mainVideo"}, update:{url}, create:{type:"mainVideo",url} });
+    // const _file = formData.get("file") as File | null;
+    // TODO: 업로드 후 URL 저장
+    console.log("폼데이터:", Object.fromEntries(formData.entries()));
     revalidatePath("/admin");
   }
 
   async function createEvent(formData: FormData) {
     "use server";
-    const title = String(formData.get("title") || "");
-    const content = String(formData.get("content") || "");
-    const startsAt = new Date(String(formData.get("startsAt") || new Date()));
-    // await prisma.event.create({ data: { title, content, startsAt } });
+    // const title = String(formData.get("title") || "");
+    // const content = String(formData.get("content") || "");
+    // const _startsAt = new Date(String(formData.get("startsAt") || new Date()));
+    // TODO: DB 저장
+    console.log("폼데이터:", Object.fromEntries(formData.entries()));
     revalidatePath("/admin#events-list");
   }
   async function updateEvent(formData: FormData) {
     "use server";
-    const id = String(formData.get("id") || "");
-    const title = String(formData.get("title") || "");
-    const content = String(formData.get("content") || "");
-    // await prisma.event.update({ where:{ id }, data:{ title, content }});
+    // const id = String(formData.get("id") || "");
+    // const title = String(formData.get("title") || "");
+    // const content = String(formData.get("content") || "");
+    // TODO: DB 업데이트
+    console.log("폼데이터:", Object.fromEntries(formData.entries()));
     revalidatePath("/admin#events-list");
   }
   async function deleteEvent(formData: FormData) {
     "use server";
-    const id = String(formData.get("id") || "");
-    // await prisma.event.delete({ where:{ id }});
+    // const id = String(formData.get("id") || "");
+    // TODO: DB 삭제
+    console.log("폼데이터:", Object.fromEntries(formData.entries()));
     revalidatePath("/admin#events-list");
   }
 
   async function createProduct(formData: FormData) {
     "use server";
-    const name = String(formData.get("name") || "");
-    const price = Number(formData.get("price") || 0);
-    // await prisma.product.create({ data: { name, price } });
+    // const name = String(formData.get("name") || "");
+    // const price = Number(formData.get("price") || 0);
+    // TODO: DB 저장
+    console.log("폼데이터:", Object.fromEntries(formData.entries()));
     revalidatePath("/admin#products-list");
   }
   async function updateProduct(formData: FormData) {
     "use server";
-    const id = String(formData.get("id") || "");
-    const name = String(formData.get("name") || "");
-    const price = Number(formData.get("price") || 0);
-    // await prisma.product.update({ where:{ id }, data:{ name, price }});
+    // const id = String(formData.get("id") || "");
+    // const name = String(formData.get("name") || "");
+    // const price = Number(formData.get("price") || 0);
+    // TODO: DB 업데이트
+    console.log("폼데이터:", Object.fromEntries(formData.entries()));
     revalidatePath("/admin#products-list");
   }
   async function deleteProduct(formData: FormData) {
     "use server";
-    const id = String(formData.get("id") || "");
-    // await prisma.product.delete({ where:{ id }});
+    // const id = String(formData.get("id") || "");
+    // TODO: DB 삭제
+    console.log("폼데이터:", Object.fromEntries(formData.entries()));
     revalidatePath("/admin#products-list");
   }
 
   async function updateUser(formData: FormData) {
     "use server";
-    const id = String(formData.get("id") || "");
-    const name = String(formData.get("name") || "");
-    const phone = String(formData.get("phone") || "");
-    const role = String(formData.get("role") || "");
-    // await prisma.user.update({ where:{ id }, data:{ name, phone, role }});
+    // const id = String(formData.get("id") || "");
+    // const name = String(formData.get("name") || "");
+    // const phone = String(formData.get("phone") || "");
+    // const role = String(formData.get("role") || "");
+    // TODO: DB 업데이트
+    console.log("폼데이터:", Object.fromEntries(formData.entries()));
     revalidatePath("/admin#users-list");
   }
 
   async function updateInquiryStatus(formData: FormData) {
     "use server";
-    const id = String(formData.get("id") || "");
-    const status = String(formData.get("status") || "open");
-    // await prisma.inquiry.update({ where:{ id }, data:{ status }});
+    // const id = String(formData.get("id") || "");
+    // const status = String(formData.get("status") || "open");
+    // TODO: DB 업데이트
+    console.log("폼데이터:", Object.fromEntries(formData.entries()));
     revalidatePath("/admin#inquiries");
   }
 
@@ -234,7 +244,10 @@ export default async function AdminPage({
       </Section>
 
       {/* ===== 홈페이지 설정 ===== */}
-      <Section id="media" title="홈페이지 설정 · 홈페이지 동영상 교체">
+      <Section
+        id="media"
+        title="홈페이지 설정 · 홈페이지 동영상 교체 (작업 예정)"
+      >
         <div className="flex items-center gap-6">
           <video
             src={mock.mainVideoUrl}
@@ -248,7 +261,7 @@ export default async function AdminPage({
         </div>
       </Section>
 
-      <Section id="events-list" title="홈페이지 설정 · 이벤트 목록">
+      <Section id="events-list" title="홈페이지 설정 · 이벤트 목록 (작업 예정)">
         <div className="space-y-3">
           {mock.events.map((e) => (
             <div
@@ -276,7 +289,7 @@ export default async function AdminPage({
         </div>
       </Section>
 
-      <Section id="events-new" title="홈페이지 설정 · 이벤트 등록">
+      <Section id="events-new" title="홈페이지 설정 · 이벤트 등록 (작업 예정)">
         <form action={createEvent} className="grid gap-2 max-w-lg">
           <input
             name="title"
@@ -298,7 +311,7 @@ export default async function AdminPage({
         </form>
       </Section>
 
-      <Section id="events-edit" title="홈페이지 설정 · 이벤트 수정">
+      <Section id="events-edit" title="홈페이지 설정 · 이벤트 수정 (작업 예정)">
         {editEventId ? (
           <form action={updateEvent} className="grid gap-2 max-w-lg">
             <input type="hidden" name="id" value={editEventId} />
@@ -322,7 +335,7 @@ export default async function AdminPage({
       </Section>
 
       {/* ===== 상품 설정 ===== */}
-      <Section id="products-list" title="상품 설정 · 상품 목록">
+      <Section id="products-list" title="상품 설정 · 상품 목록 (작업 예정)">
         <div className="overflow-x-auto">
           <table className="min-w-[720px] w-full border">
             <thead className="bg-gray-50 text-sm">
@@ -359,7 +372,7 @@ export default async function AdminPage({
         </div>
       </Section>
 
-      <Section id="products-new" title="상품 설정 · 상품 등록">
+      <Section id="products-new" title="상품 설정 · 상품 등록 (작업 예정)">
         <form action={createProduct} className="grid gap-2 max-w-md">
           <input
             name="name"
@@ -377,7 +390,7 @@ export default async function AdminPage({
         </form>
       </Section>
 
-      <Section id="products-edit" title="상품 설정 · 상품 수정">
+      <Section id="products-edit" title="상품 설정 · 상품 수정 (작업 예정)">
         {editProductId ? (
           <form action={updateProduct} className="grid gap-2 max-w-md">
             <input type="hidden" name="id" value={editProductId} />

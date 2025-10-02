@@ -105,6 +105,7 @@ export default function MyPageLayout({
 
           <nav className="space-y-2">
             <NavLink href="/mypage/myprofile" label="회원 정보" />
+            <NavLink href="/mypage/myorders" label="주문한 상품" />
             <NavLink href="/mypage/myproducts" label="가입한 상품" />
             <NavLink href="/mypage/myaccounts" label="수익 계좌" />
             <NavLink href="/mypage/myinquiries" label="내가 작성한 문의" />

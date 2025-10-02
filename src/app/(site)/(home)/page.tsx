@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import useStickyPlaybackRate from "@/hooks/useStickyPlaybackRate";
-import { useCountUp } from "@/hooks/useCountUp";
+// import { useCountUp } from "@/hooks/useCountUp";
 import { useAccountPanel } from "@/hooks/useAccountPanel";
 
 // 로컬 이미지
@@ -167,11 +167,11 @@ function CountUp({
     let raf = 0;
     let startTime = 0;
 
-    const format = (n: number) =>
-      n.toLocaleString("ko-KR", {
-        minimumFractionDigits: decimals,
-        maximumFractionDigits: decimals,
-      });
+    // const format = (n: number) =>
+    //   n.toLocaleString("ko-KR", {
+    //     minimumFractionDigits: decimals,
+    //     maximumFractionDigits: decimals,
+    //   });
 
     const animate = (t: number) => {
       if (!startTime) startTime = t;
@@ -253,7 +253,6 @@ export default function Home() {
             muted
             playsInline
             preload="auto"
-            poster="/images/company-poster.jpg"
             src="/videos/main.mp4"
           >
             <source src="/videos/main.mp4" type="video/mp4" />

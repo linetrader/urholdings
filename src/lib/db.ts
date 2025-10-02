@@ -1,12 +1,12 @@
 // src/lib/db.ts
 export type Product = {
-  id: string;
+  id: string; // 내부용(선택)
+  slug?: string; // 라우팅 키
   name: string;
   shortDesc?: string;
   detail?: string;
   status?: "ACTIVE" | "COMPLETED" | "COMING_SOON";
-  // 커버 이미지는 /public/images 에 두고 경로만 저장해도 됩니다.
-  coverUrl?: string; // 예: "/images/cover-doge.jpg"
+  coverUrl?: string;
   investAmount?: number;
   totalProfit?: number;
   dailyAvgProfit?: number;
@@ -15,19 +15,12 @@ export type Product = {
   target?: number;
 };
 
-// src/lib/db.ts 에 선택적으로 있으면 편한 유틸
-export async function deleteDraft(id: string) {
-  return mem.drafts.delete(id);
-}
-export async function listOrders() {
-  return Array.from(mem.orders.values());
-}
-
-export type Draft = { id: string; productId: string; amount: number };
+export type Draft = { id: string; productSlug: string; amount: number };
 
 export type Order = {
   id: string;
-  productId: string;
+
+  productSlug: string;
   amount: number;
   name: string;
   birth: string;
@@ -36,7 +29,7 @@ export type Order = {
   address: string;
 };
 
-// 개발 중 HMR에서도 살아있게 전역 메모리 사용
+// ===== HMR-safe in-memory store =====
 declare global {
   // eslint-disable-next-line no-var
   var __MEMDB__:
@@ -52,6 +45,7 @@ const mem = globalThis.__MEMDB__ ?? {
   products: [
     {
       id: "f1",
+      slug: "f1",
       name: "펀딩 I",
       shortDesc: "도지코인 채굴 기반 수익",
       detail: "친환경 에너지와 글로벌 파트너십으로 안정적 수익",
@@ -66,6 +60,7 @@ const mem = globalThis.__MEMDB__ ?? {
     },
     {
       id: "f2",
+      slug: "f2",
       name: "펀딩 II",
       shortDesc: "태양광 데이터센터",
       detail: "전력 변동 영향 최소화",
@@ -80,6 +75,7 @@ const mem = globalThis.__MEMDB__ ?? {
     },
     {
       id: "f3",
+      slug: "f3",
       name: "펀딩 III",
       shortDesc: "디지털 참여 혁신 플랫폼",
       detail: "단일 토큰 스테이킹",
@@ -89,7 +85,7 @@ const mem = globalThis.__MEMDB__ ?? {
       raised: 0,
       target: 8_000_000_000,
     },
-  ],
+  ] as Product[],
   drafts: new Map<string, Draft>(),
   orders: new Map<string, Order>(),
 };
@@ -100,18 +96,23 @@ if (process.env.NODE_ENV !== "production") {
 
 const rid = () => Math.random().toString(36).slice(2, 10);
 
-// ====== Products ======
+// ===== Products =====
 export async function listProducts(): Promise<Product[]> {
   return mem.products;
 }
 
+export async function getProductBySlug(slug: string): Promise<Product | null> {
+  return mem.products.find((p) => p.slug === slug) ?? null;
+}
+
+// 하위호환(가능하면 사용 금지)
 export async function getProductById(id: string): Promise<Product | null> {
   return mem.products.find((p) => p.id === id) ?? null;
 }
 
-// ====== Draft (상세에서 금액 입력 후 결제 페이지로 전달할 임시 신청) ======
+// ===== Draft =====
 export async function createDraft(input: {
-  productId: string;
+  productSlug: string;
   amount: number;
 }): Promise<Draft> {
   const d: Draft = { id: rid(), ...input };
@@ -123,9 +124,13 @@ export async function getDraft(id: string): Promise<Draft | null> {
   return mem.drafts.get(id) ?? null;
 }
 
-// ====== Order (결제/개인정보 입력 후 확정) ======
+export async function deleteDraft(id: string) {
+  return mem.drafts.delete(id);
+}
+
+// ===== Orders =====
 export async function finalizeOrder(input: {
-  productId: string;
+  productSlug: string;
   amount: number;
   name: string;
   birth: string;
@@ -140,4 +145,8 @@ export async function finalizeOrder(input: {
 
 export async function getOrder(id: string): Promise<Order | null> {
   return mem.orders.get(id) ?? null;
+}
+
+export async function listOrders() {
+  return Array.from(mem.orders.values());
 }

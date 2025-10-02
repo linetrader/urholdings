@@ -1,80 +1,34 @@
+// file: src/app/mypage/myinquiries/page.tsx
 "use client";
 
-import { useMemo, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useState,
+  type ChangeEvent,
+  type ReactNode,
+} from "react";
 
 /* ====== 타입 ====== */
-type InquiryType =
-  | "계정/로그인"
-  | "입출금"
-  | "상품/수익"
-  | "버그 신고"
-  | "기타";
+type InquiryType = "상품 문의" | "회원 문의" | "출금 문의" | "기타 문의";
 type InquiryStatus = "접수" | "처리중" | "완료" | "보류";
 
 type Inquiry = {
   id: string;
-  createdAt: string; // "YYYY-MM-DD HH:mm:ss" or ISO
+  createdAt: string; // ISO
   type: InquiryType;
   title: string;
   content: string;
   status: InquiryStatus;
-  answeredAt?: string; // 완료 시
-  answer?: string; // 답변 내용
+  answeredAt?: string;
+  answer?: string;
 };
 
-/* ====== MOCK (서버로 대체 예정) ====== */
-const MOCK: Inquiry[] = [
-  {
-    id: "q1",
-    createdAt: "2025-08-02 10:12:33",
-    type: "입출금",
-    title: "출금 신청 이후 계좌 반영이 늦습니다",
-    content: "어제 오후에 출금했는데 아직 잔액이 동일해요. 확인 부탁드립니다.",
-    status: "완료",
-    answeredAt: "2025-08-02 13:40:00",
-    answer: "출금 처리 완료되었고 영업일 기준 1~2일 내 반영됩니다.",
-  },
-  {
-    id: "q2",
-    createdAt: "2025-08-01 09:30:10",
-    type: "상품/수익",
-    title: "펀딩Ⅱ 수익률 산정 방식 문의",
-    content: "일 평균 수익금과 총 수익금 계산식을 알려주세요.",
-    status: "처리중",
-  },
-  {
-    id: "q3",
-    createdAt: "2025-07-28 22:03:51",
-    type: "버그 신고",
-    title: "모바일에서 버튼이 눌리지 않아요",
-    content:
-      "iPhone 14 / iOS 17.5 / 사파리에서 가입하기 버튼이 반응이 없습니다.",
-    status: "보류",
-  },
-  {
-    id: "q4",
-    createdAt: "2025-07-25 08:11:02",
-    type: "계정/로그인",
-    title: "카카오 로그인 실패",
-    content: "카카오 연동 시 에러 코드 -3001 발생합니다.",
-    status: "접수",
-  },
-];
+type MyListRes = { ok: true; items: Inquiry[] } | { ok: false; error: string };
 
 /* ====== 유틸 ====== */
-const TYPES: readonly InquiryType[] = [
-  "계정/로그인",
-  "입출금",
-  "상품/수익",
-  "버그 신고",
-  "기타",
-] as const;
-const STATI: readonly InquiryStatus[] = [
-  "접수",
-  "처리중",
-  "완료",
-  "보류",
-] as const;
+const TYPES = ["상품 문의", "회원 문의", "출금 문의", "기타 문의"] as const;
+const STATI = ["접수", "처리중", "완료", "보류"] as const;
 
 function isType(x: string): x is InquiryType {
   return (TYPES as readonly string[]).includes(x);
@@ -82,19 +36,20 @@ function isType(x: string): x is InquiryType {
 function isStatus(x: string): x is InquiryStatus {
   return (STATI as readonly string[]).includes(x);
 }
-
-function pad(n: number) {
-  return n.toString().padStart(2, "0");
-}
+const pad = (n: number) => n.toString().padStart(2, "0");
 function toAmPm(h24: number) {
   const ampm = h24 >= 12 ? "오후" : "오전";
   const h12 = ((h24 + 11) % 12) + 1;
   return { ampm, h12 };
 }
-function fmtDateTime(s: string) {
-  const [date, time = "00:00:00"] = s.replace("T", " ").split(" ");
-  const [Y, M, D] = date.split("-");
-  const [hh, mm, ss] = time.split(":").map(Number);
+function fmtDateTime(iso: string) {
+  const d = new Date(iso);
+  const Y = d.getFullYear();
+  const M = pad(d.getMonth() + 1);
+  const D = pad(d.getDate());
+  const hh = d.getHours(),
+    mm = d.getMinutes(),
+    ss = d.getSeconds();
   const { ampm, h12 } = toAmPm(hh);
   return `${Y}. ${M}. ${D}. ${ampm} ${pad(h12)}:${pad(mm)}:${pad(ss)}`;
 }
@@ -105,6 +60,9 @@ function addEndOfDay(dtLocal: string) {
 
 /* ====== 페이지 ====== */
 export default function MyInquiriesPage() {
+  const [items, setItems] = useState<Inquiry[]>([]);
+  const [loading, setLoading] = useState(false);
+
   // 필터
   const [start, setStart] = useState("");
   const [end, setEnd] = useState("");
@@ -112,23 +70,40 @@ export default function MyInquiriesPage() {
   const [fstatus, setFstatus] = useState<"전체" | InquiryStatus>("전체");
   const [q, setQ] = useState("");
 
-  // 펼침(상세) 상태: id -> open?
+  // 상세 펼침
   const [openId, setOpenId] = useState<string | null>(null);
 
+  useEffect(() => {
+    (async () => {
+      setLoading(true);
+      try {
+        const r = await fetch("/api/mypage/myinquiries", {
+          cache: "no-store",
+          credentials: "include",
+        });
+        if (!r.ok) throw new Error("목록 조회 실패");
+        const d: MyListRes = await r.json();
+        if (d.ok) setItems(d.items);
+      } catch {
+        /* silent */
+      } finally {
+        setLoading(false);
+      }
+    })();
+  }, []);
+
   const filtered = useMemo(() => {
-    return MOCK.filter((row) => {
-      const dt = row.createdAt.replace(" ", "T");
+    return items.filter((row) => {
+      const dt = row.createdAt; // ISO
       if (start && dt < start) return false;
       if (end && dt > addEndOfDay(end)) return false;
       if (ftype !== "전체" && row.type !== ftype) return false;
       if (fstatus !== "전체" && row.status !== fstatus) return false;
-
       const hay = `${row.title} ${row.content ?? ""} ${row.id}`.toLowerCase();
       if (q && !hay.includes(q.toLowerCase())) return false;
-
       return true;
     });
-  }, [start, end, ftype, fstatus, q]);
+  }, [items, start, end, ftype, fstatus, q]);
 
   const reset = () => {
     setStart("");
@@ -149,7 +124,9 @@ export default function MyInquiriesPage() {
           <input
             type="datetime-local"
             value={start}
-            onChange={(e) => setStart(e.target.value)}
+            onChange={(e: ChangeEvent<HTMLInputElement>) =>
+              setStart(e.target.value)
+            }
             className="rounded-lg border px-3 py-2 text-sm"
           />
         </div>
@@ -158,14 +135,16 @@ export default function MyInquiriesPage() {
           <input
             type="datetime-local"
             value={end}
-            onChange={(e) => setEnd(e.target.value)}
+            onChange={(e: ChangeEvent<HTMLInputElement>) =>
+              setEnd(e.target.value)
+            }
             className="rounded-lg border px-3 py-2 text-sm"
           />
         </div>
 
         <select
           value={ftype}
-          onChange={(e) =>
+          onChange={(e: ChangeEvent<HTMLSelectElement>) =>
             setFtype(isType(e.target.value) ? e.target.value : "전체")
           }
           className="rounded-lg border px-3 py-2 text-sm"
@@ -180,7 +159,7 @@ export default function MyInquiriesPage() {
 
         <select
           value={fstatus}
-          onChange={(e) =>
+          onChange={(e: ChangeEvent<HTMLSelectElement>) =>
             setFstatus(isStatus(e.target.value) ? e.target.value : "전체")
           }
           className="rounded-lg border px-3 py-2 text-sm"
@@ -200,7 +179,9 @@ export default function MyInquiriesPage() {
         <div className="ml-auto flex items-center gap-2">
           <input
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={(e: ChangeEvent<HTMLInputElement>) =>
+              setQ(e.target.value)
+            }
             placeholder="검색(제목/내용/ID)"
             className="w-72 rounded-lg border px-3 py-2 text-sm"
           />
@@ -225,7 +206,16 @@ export default function MyInquiriesPage() {
               </tr>
             </thead>
             <tbody>
-              {filtered.length === 0 ? (
+              {loading ? (
+                <tr>
+                  <td
+                    colSpan={6}
+                    className="px-6 py-12 text-center text-gray-500"
+                  >
+                    불러오는 중
+                  </td>
+                </tr>
+              ) : filtered.length === 0 ? (
                 <tr>
                   <td
                     colSpan={6}
@@ -253,7 +243,7 @@ export default function MyInquiriesPage() {
 
         <div className="px-6 py-3 text-sm text-gray-600 border-t">
           총{" "}
-          <span className="font-semibold text-gray-900">{filtered.length}</span>
+          <span className="font-semibold text-gray-900">{filtered.length}</span>{" "}
           건
         </div>
       </div>
@@ -321,7 +311,7 @@ function Th({
   children,
   className = "",
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
 }) {
   return <th className={`px-6 py-3 ${className}`}>{children}</th>;
@@ -330,7 +320,7 @@ function Td({
   children,
   className = "",
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
 }) {
   return <td className={`px-6 py-4 align-top ${className}`}>{children}</td>;
@@ -339,7 +329,7 @@ function SmallBtn({
   children,
   onClick,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   onClick?: () => void;
 }) {
   return (
@@ -352,7 +342,6 @@ function SmallBtn({
     </button>
   );
 }
-
 function StatusBadge({ status }: { status: InquiryStatus }) {
   const map: Record<InquiryStatus, string> = {
     접수: "bg-indigo-50 text-indigo-700 border-indigo-200",
@@ -368,7 +357,6 @@ function StatusBadge({ status }: { status: InquiryStatus }) {
     </span>
   );
 }
-
 function TypeBadge({ type }: { type: InquiryType }) {
   return (
     <span className="inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-semibold bg-blue-50 text-blue-700 border-blue-200">

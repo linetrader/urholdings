@@ -1,0 +1,74 @@
+//prisma/schema/enums.prisma
+
+enum BankAccountPurpose {
+  USER_PAYOUT
+  COMPANY_INTAKE
+  ESCROW
+  VIRTUAL
+}
+
+enum VerificationStatus {
+  UNVERIFIED
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum HistoryKind {
+  DEPOSIT
+  WITHDRAW
+  PURCHASE
+}
+
+enum HistoryStatus {
+  PENDING
+  COMPLETED
+  REJECTED
+}
+
+// 문의 유형
+enum InquiryType {
+  GENERAL
+  BILLING
+  TECH
+  WITHDRAW
+  DEPOSIT
+  PRODUCT
+  OTHER
+}
+
+// 문의 상태
+enum InquiryStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  REJECTED
+}
+
+enum AttachmentStatus {
+  ACTIVE
+  SOFT_DELETED
+}
+
+enum ScanStatus {
+  PENDING
+  PASSED
+  FAILED
+}
+
+enum MarketingChannel {
+  EMAIL
+  SMS
+  PUSH
+  TELEMARKETING
+  OTHER
+}
+
+// 주문 상태
+enum OrderStatus {
+  PENDING // 생성됨(미결� �)
+  APPROVED // 입금 확인/승인 완료(계약 완료)
+  REJECTED // 반� �
+  CANCELED // 취소(사용자/관리자)
+  // EXPIRED // 결� �기한 초과(옵션)
+}

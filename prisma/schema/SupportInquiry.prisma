@@ -1,25 +1,42 @@
+//prisma/schema/SupportInquiry.prisma
+
+/// � 객센터 문의
 model SupportInquiry {
   id        String   @id @default(uuid()) @db.Uuid
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  // 작성자 (User.id가 String @db.Uuid 라는 전제)
+  // 작성자
   userId String @db.Uuid
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  type    InquiryType
+  // 분류/상태
+  type   InquiryType
+  status InquiryStatus @default(OPEN)
+
+  // 연락/� �목/내용
   phone   String
   email   String
   writer  String
   title   String
-  content String      @db.Text
+  content String @db.Text
 
+  // 메타(� 택)
+  ipAddress String?
+  userAgent String?
+
+  // 첨부
   files SupportFile[]
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+  @@index([type, createdAt])
 }
 
 model SupportFile {
   id        String   @id @default(uuid()) @db.Uuid
   createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   inquiryId String         @db.Uuid
   inquiry   SupportInquiry @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
@@ -28,4 +45,12 @@ model SupportFile {
   name String
   mime String
   size Int
+
+  // 보안 스캔(� 택)
+  scanStatus     ScanStatus @default(PENDING)
+  scannedAt      DateTime?
+  checksumSHA256 String?
+
+  @@index([inquiryId])
+  @@index([scanStatus, createdAt])
 }

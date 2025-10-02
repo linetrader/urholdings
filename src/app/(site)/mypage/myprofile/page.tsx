@@ -1,3 +1,4 @@
+// src/app/(site)/mypage/myprofile/page.tsx
 "use client";
 
 import { useEffect, useState } from "react";
@@ -8,13 +9,16 @@ type Profile = {
   email: string;
   phone: string;
   referralCode: string;
+  dob: string | null; // ISO 또는 "YYYY-MM-DD"
+  address: string | null;
+  addressDetail: string | null;
+  postcode: string | null;
 };
 
 export default function ProfilePage() {
   const [data, setData] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // ✅ 서버에서 DB값 가져오기(쿠키 동봉, 캐시 금지)
   useEffect(() => {
     let alive = true;
     (async () => {
@@ -25,7 +29,7 @@ export default function ProfilePage() {
         });
         const d = await r.json();
         if (!alive) return;
-        if (r.ok && d?.ok) setData(d.user);
+        if (r.ok && d?.ok) setData(d.user as Profile);
         else setData(null);
       } finally {
         if (alive) setLoading(false);
@@ -35,6 +39,21 @@ export default function ProfilePage() {
       alive = false;
     };
   }, []);
+
+  const v = (s?: string | null) => (s && s.trim() ? s : "정보없음");
+  const fmtDob = (raw?: string | null) => {
+    if (!raw) return "정보없음";
+    const m = /^(\d{4}-\d{2}-\d{2})/.exec(raw);
+    return m ? m[1] : new Date(raw).toISOString().slice(0, 10);
+  };
+  const fullAddress = (() => {
+    const base = [data?.address ?? "", data?.addressDetail ?? ""]
+      .filter((x) => x && x.trim())
+      .join(" ");
+    const pc =
+      data?.postcode && data.postcode.trim() ? ` (${data.postcode})` : "";
+    return base ? base + pc : "정보없음";
+  })();
 
   if (loading) {
     return (
@@ -50,24 +69,29 @@ export default function ProfilePage() {
       <h1 className="text-2xl font-extrabold">회원 정보</h1>
 
       <div className="mt-6 overflow-hidden rounded-2xl border bg-white shadow-sm">
-        <ReadOnlyRow label="이름" value={data?.name ?? ""} />
+        <ReadOnlyRow label="이름" value={v(data?.name)} />
         <Divider />
-        <ReadOnlyRow label="이메일" value={data?.email ?? ""} />
+        <ReadOnlyRow label="이메일" value={v(data?.email)} />
         <Divider />
         <ReadOnlyRow
           label="휴대폰 번호"
-          value={formatPhoneKR(data?.phone ?? "")}
+          value={v(formatPhoneKR(data?.phone ?? ""))}
         />
+        <Divider />
+        <ReadOnlyRow label="생년월일" value={fmtDob(data?.dob)} />
+        <Divider />
+        <ReadOnlyRow label="주소" value={fullAddress} />
         <Divider />
         <ReadOnlyRow
           label="추천인 코드"
-          value={data?.referralCode ?? ""}
+          value={v(data?.referralCode)}
           rightExtra={
             <SmallBtn
               onClick={() =>
                 data?.referralCode &&
                 navigator.clipboard.writeText(data.referralCode)
               }
+              disabled={!data?.referralCode}
             >
               복사
             </SmallBtn>
@@ -78,8 +102,7 @@ export default function ProfilePage() {
   );
 }
 
-/* ---------- 기존 디자인 유지용 공용 컴포넌트 ---------- */
-
+/* ---------- 공용 컴포넌트 ---------- */
 function ReadOnlyRow({
   label,
   value,
@@ -100,11 +123,9 @@ function ReadOnlyRow({
     </div>
   );
 }
-
 function Divider() {
   return <div className="h-px w-full bg-gray-200" />;
 }
-
 function SmallBtn({
   children,
   onClick,
