@@ -1,37 +1,48 @@
-// src/app/(site)/products/[id]/complete/page.tsx
-import { cookies } from "next/headers";
-import { getProductById } from "@/lib/db";
+// src/app/(site)/products/[slug]/complete/page.tsx
+import { headers } from "next/headers";
 import ButtonRow from "../components/ButtonRow";
 import CopyButton from "../components/CopyButton";
 
 export const dynamic = "force-dynamic";
 
+type ApiResp = {
+  ok: boolean;
+  contractNo?: string;
+  product?: string;
+  amount?: number;
+  completedAt?: string;
+};
+
+async function load(slug: string): Promise<ApiResp> {
+  const h = await headers();
+  const proto = h.get("x-forwarded-proto") ?? "http";
+  const host = h.get("host") ?? "localhost:3000";
+  const base = `${proto}://${host}`;
+  const cookie = h.get("cookie") ?? "";
+
+  const res = await fetch(
+    `${base}/api/products/${encodeURIComponent(slug)}/complete`,
+    {
+      cache: "no-store",
+      headers: { cookie },
+    }
+  );
+  if (!res.ok) return { ok: false };
+  return res.json();
+}
+
 export default async function CompletePage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const store = await cookies();
-  const raw = store.get("completePayload")?.value;
+  const { slug } = await params;
+  const data = await load(slug);
 
-  let amount = 0;
-  let productKey = params.id; // 쿠키에 id가 오든 name이 오든 대응
-  let contractNumber = "";
-  let completedAt = "";
-
-  if (raw) {
-    try {
-      const data = JSON.parse(decodeURIComponent(raw));
-      amount = Number(data.amount) || 0;
-      productKey = String(data.product || productKey);
-      contractNumber = String(data.contractNumber || "");
-      completedAt = String(data.completedAt || "");
-    } catch {}
-  }
-
-  // ✅ id → 실제 상품명으로 매핑 (id가 아니면 그대로 사용)
-  const dbProd = await getProductById(productKey);
-  const productName = dbProd?.name ?? productKey;
+  const contractNumber = data.contractNo ?? "-";
+  const productName = data.product ?? "-";
+  const amount = typeof data.amount === "number" ? data.amount : 0;
+  const completedAt = data.completedAt ?? "-";
 
   const bankName = "국민은행";
   const accountHolder = "김명한";
@@ -68,20 +79,20 @@ export default async function CompletePage({
           </h2>
           <div className="space-y-2 text-gray-700 text-lg leading-relaxed">
             <p>
-              <span className="font-medium">계약 번호:</span>{" "}
-              {contractNumber || "-"}
+              <span className="font-medium">계약 번호:</span> {contractNumber}
             </p>
             <p>
-              <span className="font-medium">투자 상품:</span>{" "}
-              {productName || "-"}
+              <span className="font-medium">투자 상품:</span> {productName}
             </p>
             <p>
               <span className="font-medium">투자 금액:</span> ₩
-              {Number.isFinite(amount) ? amount.toLocaleString() : "0"}
+              {Number.isFinite(amount) ? amount.toLocaleString("ko-KR") : "0"}
             </p>
             <p>
               <span className="font-medium">계약 완료:</span>{" "}
-              {completedAt || "-"}
+              {completedAt !== "-"
+                ? new Date(completedAt).toLocaleString("ko-KR")
+                : "-"}
             </p>
           </div>
         </div>

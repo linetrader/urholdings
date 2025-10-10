@@ -40,6 +40,7 @@ const PUBLIC: RegExp[] = [
   /^\/api\/auth\/check-email$/,
   // ✅ 개발 중 /admin 전면 공개
   /^\/admin(?:\/.*)?$/,
+  /^\/api\/admin(?:\/.*)?$/,
 ];
 const isPublic = (p: string) => PUBLIC.some((re) => re.test(p));
 
@@ -107,6 +108,17 @@ function redirectToLogin(req: NextRequest) {
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
+
+  // ① admin API 우회
+  if (pathname.startsWith("/api/admin/")) {
+    const adminId = req.headers.get("x-admin-id");
+    if (adminId) return NextResponse.next();
+    return NextResponse.json(
+      { ok: false, code: "UNAUTHORIZED" },
+      { status: 401 }
+    );
+  }
+
   if (isStatic(pathname)) return NextResponse.next();
 
   const token = req.cookies.get(COOKIE)?.value;

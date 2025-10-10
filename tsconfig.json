@@ -27,7 +27,8 @@
     "next-env.d.ts",
     "src/**/*", // src 폴더 전체를 명시
     ".next/types/**/*.ts",
-    "middleware.ts"
+    "middleware.ts",
+    "src/app/(site)/mypage/myproducts/.tsx"
   ],
 
   "exclude": ["node_modules"]

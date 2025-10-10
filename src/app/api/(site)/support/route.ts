@@ -1,4 +1,4 @@
-// file: src/app/api/(site)/support/route.ts
+//src/app/api/(site)/support/route.ts
 export const runtime = "nodejs";
 
 import { NextResponse } from "next/server";
@@ -7,8 +7,8 @@ import { z } from "zod";
 import { promises as fs } from "fs";
 import path from "path";
 import { randomUUID } from "crypto";
-import { getAuthUser } from "@/lib/auth";
-import type { Prisma } from "@/generated/prisma";
+import { getSessionUser } from "@/lib/auth";
+import { Prisma, InquiryType } from "@/generated/prisma"; // ← enum/타입 직접 사용
 
 const MAX_FILES = 5;
 const MAX_SIZE = 10 * 1024 * 1024; // 10MB
@@ -19,12 +19,12 @@ const ALLOWED_MIME = new Set([
   "image/png",
   "image/gif",
   "image/webp",
-  // 흔한 변형
   "image/jpg",
   "image/pjpeg",
   "image/x-png",
 ]);
 const ALLOWED_EXT = new Set([".jpg", ".jpeg", ".png", ".gif", ".webp"]);
+
 const normMime = (t: string) => {
   const v = (t || "").toLowerCase();
   if (v === "image/jpg" || v === "image/pjpeg") return "image/jpeg";
@@ -45,26 +45,27 @@ const guessMime = (ext: string) =>
 // 폼에서 email 받지 않음. 서버에서 me.email로 강제 저장.
 const FormSchema = z.object({
   type: z.enum(["상품 문의", "회원 문의", "출금 문의", "기타 문의"]),
-  phone: z.string().regex(/^010-\d{4}-\d{4}$/),
-  title: z.string().min(1),
-  content: z.string().min(1).max(200),
+  phone: z
+    .string()
+    .regex(/^010-\d{4}-\d{4}$/, "휴대폰 번호 형식이 올바르지 않습니다."),
+  title: z.string().min(1, "제목을 입력하세요."),
+  content: z
+    .string()
+    .min(1, "내용을 입력하세요.")
+    .max(200, "내용은 200자 이내로 입력하세요."),
 });
 
-// DB enum 타입 추론 후 라벨 매핑
-type CreateArg = Parameters<typeof prisma.supportInquiry.create>[0];
-type DataField = CreateArg extends { data: infer D } ? D : never;
-type TypeField = DataField extends { type?: infer T } ? T : never;
-
+// 라벨 → DB enum
 type ClientLabel = "상품 문의" | "회원 문의" | "출금 문의" | "기타 문의";
-const TO_ENUM = {
-  "상품 문의": "PRODUCT",
-  "회원 문의": "GENERAL",
-  "출금 문의": "WITHDRAW",
-  "기타 문의": "OTHER",
-} as const satisfies Record<ClientLabel, TypeField>;
+const TO_ENUM: Record<ClientLabel, InquiryType> = {
+  "상품 문의": InquiryType.PRODUCT,
+  "회원 문의": InquiryType.GENERAL,
+  "출금 문의": InquiryType.WITHDRAW,
+  "기타 문의": InquiryType.OTHER,
+};
 
 export async function POST(req: Request) {
-  const me = await getAuthUser();
+  const me = await getSessionUser();
   if (!me) {
     return NextResponse.json(
       { ok: false, error: "UNAUTHORIZED" },

@@ -1,70 +1,51 @@
-import { ApiOrder, MyOrder, OrderStatusApi, OrderStatusKo } from "./types";
-
-export function mapApiToKo(s: OrderStatusApi): OrderStatusKo {
-  switch (s) {
-    case "PENDING":
-      return "대기";
-    case "APPROVED":
-      return "승인";
-    case "REJECTED":
-      return "거절";
-    case "CANCELED":
-      return "취소";
-  }
-}
-
+// src/app/(site)/mypage/myorders/utils.ts
+/** ₩ 포맷 */
 export function formatKRW(n: number) {
   const sign = n < 0 ? "-" : "";
   const v = Math.abs(n);
   return `${sign}₩${v.toLocaleString("ko-KR")}`;
 }
 
-function pad(n: number) {
-  return n.toString().padStart(2, "0");
-}
-function toAmPm(h24: number) {
-  const ampm = h24 >= 12 ? "오후" : "오전";
-  const h12 = ((h24 + 11) % 12) + 1;
-  return { ampm, h12 };
+/** 날짜 + 시간 포맷 (예: 2025.10.10.\n오전 11:51:35) */
+export function formatDateTime(iso?: string | Date) {
+  if (!iso) return "";
+  const d = typeof iso === "string" ? new Date(iso) : iso;
+
+  // ✅ 날짜 (2025.10.10.)
+  const date = d
+    .toLocaleDateString("ko-KR", {
+      timeZone: "Asia/Seoul",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    })
+    .replace(/\s*/g, "") // 공백 완전 제거
+    .replace(/\.$/, ""); // 마지막 점 중복 방지
+
+  // ✅ 시간 (오전 11:51:35 — 공백 유지)
+  const time = d
+    .toLocaleTimeString("ko-KR", {
+      timeZone: "Asia/Seoul",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true,
+    })
+    .replace(/\s+/g, " "); // 자연스러운 한 칸 공백 유지
+
+  // ✅ 날짜 끝에 점 하나만 + 줄바꿈
+  return `${date}.\n${time}`;
 }
 
-/** "YYYY-MM-DD HH:mm:ss" 또는 ISO → "YYYY. M. D. 오전/오후 hh:mm:ss" */
-export function formatDateTime(s: string) {
-  const [date, time = "00:00:00"] = s.replace("T", " ").split(" ");
-  const [Y, M, D] = date.split("-");
-  const [rawH, mm, ss] = time.split(":").map(Number);
-  const { ampm, h12 } = toAmPm(rawH);
-  return `${Y}. ${Number(M)}. ${Number(D)}. ${ampm} ${pad(h12)}:${pad(
-    mm
-  )}:${pad(ss)}`;
-}
-
-/** datetime-local 종료일 끝까지 포함 */
+/** datetime-local 종료일 끝까지 포함(필요시 사용) */
 export function addEndOfDay(dtLocal: string) {
   if (dtLocal.includes("T")) return dtLocal;
   return `${dtLocal}T23:59`;
 }
 
+/** 쿼리스트링 빌더(필요시 사용) */
 export function buildQuery(params: Record<string, string | undefined>) {
   const sp = new URLSearchParams();
-  Object.entries(params).forEach(([k, v]) => {
-    if (v != null && v !== "") sp.set(k, v);
-  });
+  for (const [k, v] of Object.entries(params)) if (v) sp.set(k, v);
   return sp.toString();
-}
-
-/** 서버 JSON → 화면용 레코드 */
-export function mapApiToRow(x: ApiOrder): MyOrder {
-  const totalWon = x.totalCents; // 서버가 원 단위면 그대로 사용
-  return {
-    id: x.id,
-    datetime: x.createdAt.replace("Z", ""),
-    product: x.productName,
-    quantity: x.quantity,
-    total: totalWon,
-    status: mapApiToKo(x.status),
-    paymentDue: x.paymentDueAt ?? undefined,
-    paidAt: x.paidAt ?? undefined,
-    memo: x.memo ?? undefined,
-  };
 }

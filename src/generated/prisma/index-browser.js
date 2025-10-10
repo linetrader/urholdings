@@ -217,8 +217,14 @@ exports.Prisma.OrderScalarFieldEnum = {
   status: 'status',
   totalCents: 'totalCents',
   paidAt: 'paidAt',
+  paidBy: 'paidBy',
   paymentDueAt: 'paymentDueAt',
-  idempotencyKey: 'idempotencyKey',
+  approvedAt: 'approvedAt',
+  approvedBy: 'approvedBy',
+  rejectReason: 'rejectReason',
+  cancelYn: 'cancelYn',
+  cancelAt: 'cancelAt',
+  cancelBy: 'cancelBy',
   contractNo: 'contractNo',
   contractDate: 'contractDate',
   completedAt: 'completedAt',
@@ -228,7 +234,8 @@ exports.Prisma.OrderScalarFieldEnum = {
   phoneSnapshot: 'phoneSnapshot',
   addressSnapshot: 'addressSnapshot',
   signatureSvg: 'signatureSvg',
-  signatureHash: 'signatureHash'
+  signatureHash: 'signatureHash',
+  idempotencyKey: 'idempotencyKey'
 };
 
 exports.Prisma.OrderItemScalarFieldEnum = {
@@ -239,12 +246,6 @@ exports.Prisma.OrderItemScalarFieldEnum = {
   productNameSnapshot: 'productNameSnapshot',
   quantity: 'quantity',
   unitPriceCents: 'unitPriceCents'
-};
-
-exports.Prisma.ProductPriceScalarFieldEnum = {
-  productId: 'productId',
-  priceCents: 'priceCents',
-  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.OrderDocumentScalarFieldEnum = {
@@ -444,7 +445,6 @@ exports.Prisma.ModelName = {
   MarketingConsent: 'MarketingConsent',
   Order: 'Order',
   OrderItem: 'OrderItem',
-  ProductPrice: 'ProductPrice',
   OrderDocument: 'OrderDocument',
   Product: 'Product',
   ProductMetricDaily: 'ProductMetricDaily',

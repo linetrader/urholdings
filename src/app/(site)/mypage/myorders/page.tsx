@@ -3,33 +3,48 @@
 import { useEffect, useMemo, useState } from "react";
 import { STATUS_ALL, type MyOrder } from "./types";
 import { formatDateTime, formatKRW } from "./utils";
-import { fetchMyOrders } from "./api";
 import { Th } from "./ui/Th";
 import { Td } from "./ui/Td";
 import { StatusBadge } from "./ui/StatusBadge";
 
 type OrderStatusKo = (typeof STATUS_ALL)[number];
 
+// 주문 데이터 조회
+async function fetchMyOrders(args: {
+  orderDate: string;
+  status: "전체" | OrderStatusKo;
+  q: string;
+}): Promise<MyOrder[]> {
+  const p = new URLSearchParams();
+  if (args.orderDate) p.set("orderDate", args.orderDate);
+  if (args.q) p.set("q", args.q);
+  if (args.status && args.status !== "전체") p.set("status", args.status);
+
+  const res = await fetch(`/api/mypage/myorders?${p.toString()}`, {
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("fetch failed");
+  return res.json();
+}
+
 export default function MyOrdersPage() {
-  // 필터 상태
-  const [start, setStart] = useState<string>("");
-  const [end, setEnd] = useState<string>("");
+  // 상태 관리
+  const [orderDate, setOrderDate] = useState<string>("");
   const [status, setStatus] = useState<"전체" | OrderStatusKo>("전체");
   const [q, setQ] = useState<string>("");
 
-  // 데이터 상태
   const [rows, setRows] = useState<MyOrder[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // 조회
+  // 데이터 조회
   useEffect(() => {
     let ignore = false;
     (async () => {
       setLoading(true);
       setError(null);
       try {
-        const data = await fetchMyOrders({ start, end, status, q });
+        const data = await fetchMyOrders({ orderDate, status, q });
         if (!ignore) setRows(data);
       } catch {
         if (!ignore) {
@@ -43,77 +58,74 @@ export default function MyOrdersPage() {
     return () => {
       ignore = true;
     };
-  }, [start, end, status, q]);
+  }, [orderDate, status, q]);
 
+  // 초기화
   const reset = () => {
-    setStart("");
-    setEnd("");
+    setOrderDate("");
     setStatus("전체");
     setQ("");
   };
 
-  // 클라이언트 추가 필터(안전망)
-  const filtered = useMemo(() => {
-    return rows; // fetchMyOrders에서 이미 필터링됨
-  }, [rows]);
+  const filtered = useMemo(() => rows, [rows]);
 
   return (
     <>
       <h1 className="text-2xl font-extrabold">주문한 상품</h1>
-
       {/* 필터 바 */}
-      <div className="mt-6 flex flex-wrap items-center gap-3">
-        <div className="flex items-center gap-2">
-          <label className="text-sm text-gray-600">시작일</label>
+      <div className="mt-6 flex flex-wrap items-center gap-3 lg:flex-nowrap">
+        {/* 주문일 */}
+        <div className="flex items-center gap-2 basis-1/2 sm:basis-auto">
+          <label className="text-sm text-gray-600 whitespace-nowrap">
+            주문일
+          </label>
           <input
-            type="datetime-local"
-            value={start}
-            onChange={(e) => setStart(e.target.value)}
-            className="rounded-lg border px-3 py-2 text-sm"
-          />
-        </div>
-        <div className="flex items-center gap-2">
-          <label className="text-sm text-gray-600">종료일</label>
-          <input
-            type="datetime-local"
-            value={end}
-            onChange={(e) => setEnd(e.target.value)}
-            className="rounded-lg border px-3 py-2 text-sm"
+            type="date"
+            value={orderDate}
+            onChange={(e) => setOrderDate(e.target.value)}
+            className="h-10 md:h-11 w-full sm:w-44 md:w-56 rounded-lg border px-3 text-sm"
           />
         </div>
 
-        <select
-          value={status}
-          onChange={(e) =>
-            setStatus(
-              (STATUS_ALL as readonly string[]).includes(e.target.value)
-                ? (e.target.value as OrderStatusKo)
-                : "전체"
-            )
-          }
-          className="rounded-lg border px-3 py-2 text-sm"
-        >
-          <option value="전체">전체</option>
-          {STATUS_ALL.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
+        {/* 상태 + 초기화 */}
+        <div className="flex items-center gap-2 basis-1/2 sm:basis-auto">
+          <select
+            value={status}
+            onChange={(e) =>
+              setStatus(
+                (STATUS_ALL as readonly string[]).includes(e.target.value)
+                  ? (e.target.value as OrderStatusKo)
+                  : "전체"
+              )
+            }
+            className="h-10 md:h-11 rounded-lg border px-3 text-sm"
+          >
+            <option value="전체">전체</option>
+            {STATUS_ALL.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
 
-        <button onClick={reset} className="rounded-lg border px-3 py-2 text-sm">
-          초기화
-        </button>
+          <button
+            onClick={reset}
+            className="h-10 md:h-11 rounded-lg border px-4 text-sm"
+          >
+            초기화
+          </button>
+        </div>
 
-        <div className="ml-auto flex items-center gap-2">
+        {/* 상품명 검색 */}
+        <div className="flex items-center gap-2 basis-full lg:basis-auto lg:ml-auto flex-1 min-w-0">
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="검색어 (상품/비고/ID)"
-            className="w-80 rounded-lg border px-3 py-2 text-sm"
+            placeholder="상품명 검색"
+            className="h-10 md:h-11 flex-1 min-w-[200px] rounded-lg border px-3 text-sm"
           />
           <button
-            className="rounded-lg bg-gray-900 px-4 py-2 text-sm font-semibold text-white"
+            className="h-10 md:h-11 shrink-0 rounded-lg bg-gray-900 px-4 text-sm font-semibold text-white"
             onClick={() => void 0}
           >
             검색
@@ -136,6 +148,7 @@ export default function MyOrdersPage() {
                 <Th>비고</Th>
               </tr>
             </thead>
+
             <tbody>
               {loading ? (
                 <tr>
@@ -172,13 +185,61 @@ export default function MyOrdersPage() {
                     <Td>
                       {row.paidAt ? formatDateTime(row.paidAt) : "미입금"}
                     </Td>
-                    <Td className="text-gray-700">{row.memo ?? "-"}</Td>
+                    <Td className="text-gray-700">
+                      {row.canCancel ? (
+                        <button
+                          onClick={async () => {
+                            const confirmed =
+                              window.confirm("주문을 취소하시겠습니까?");
+                            if (!confirmed) return; // ❌ 취소 클릭 시 아무 작업도 안 함
+
+                            // ✅ 서버에 취소 요청
+                            console.log("🧾 취소 요청 row:", row);
+                            const res = await fetch(
+                              `/api/mypage/myorders/${row.id}/cancel`,
+                              {
+                                method: "POST",
+                              }
+                            );
+
+                            if (res.ok) {
+                              alert("주문이 취소되었습니다.");
+                              // ✅ 상태 갱신 (재조회)
+                              setLoading(true);
+                              try {
+                                const data = await fetchMyOrders({
+                                  orderDate,
+                                  status,
+                                  q,
+                                });
+                                setRows(data);
+                              } finally {
+                                setLoading(false);
+                              }
+                            } else {
+                              const data = await res.json().catch(() => ({}));
+                              alert(
+                                data.error
+                                  ? `취소 실패: ${data.error}`
+                                  : "취소 처리 중 오류가 발생했습니다."
+                              );
+                            }
+                          }}
+                          className="rounded-md border px-3 py-1 text-sm hover:bg-gray-50 text-gray-800"
+                        >
+                          취소
+                        </button>
+                      ) : (
+                        row.memo ?? "-"
+                      )}
+                    </Td>
                   </tr>
                 ))
               )}
             </tbody>
           </table>
         </div>
+
         <div className="border-t px-6 py-3 text-sm text-gray-600">
           총{" "}
           <span className="font-semibold text-gray-900">{filtered.length}</span>{" "}

@@ -14,7 +14,7 @@ model Product {
   positions    UserPosition[]
   histories    History[]
   OrderItem    OrderItem[]
-  ProductPrice ProductPrice[]
+
 
   @@index([isActive, displayOrder])
   @@index([createdAt])
