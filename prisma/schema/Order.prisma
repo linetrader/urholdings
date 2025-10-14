@@ -1,5 +1,4 @@
 // prisma/schema/Order.prisma
-import { OrderStatus } from "./enums.prisma"
 
 model Order {
   id          String   @id @default(uuid()) @db.Uuid

@@ -178,6 +178,7 @@ model MarketingConsent {
 }
 
 // prisma/schema/Order.prisma
+
 model Order {
   id        String   @id @default(uuid()) @db.Uuid
   createdAt DateTime @default(now())
