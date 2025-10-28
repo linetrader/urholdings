@@ -1,0 +1,40 @@
+model WithdrawRequest {
+  id         String @id @default(uuid())
+  userId     String @db.Uuid
+  productId  String @db.Uuid
+  // ✅ 추가
+  positionId String @db.Uuid
+
+  unit    String
+  amount  Int
+  fee     Int
+  receive Int
+  bank    String
+  account String
+  holder  String
+
+  status    WithdrawStatus @default(PENDING)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  approvedAt  DateTime?
+  rejectedAt  DateTime?
+  canceledAt  DateTime?
+  completedAt DateTime?
+
+  // 스냅샷(이미 사용 중이면 유지)
+  beforeAmount Decimal? @db.Decimal(20, 2)
+  afterAmount  Decimal? @db.Decimal(20, 2)
+
+  // relations
+  user     User         @relation("UserWithdrawRequests", fields: [userId], references: [id], onDelete: Cascade)
+  product  Product      @relation("ProductWithdrawRequests", fields: [productId], references: [id])
+  position UserPosition @relation(fields: [positionId], references: [id]) // ✅ 추가
+
+  @@index([userId, createdAt])
+  @@index([userId, status])
+  @@index([productId, status])
+  @@index([approvedAt])
+  @@index([completedAt])
+  @@index([positionId, status]) // ✅ 추가
+}

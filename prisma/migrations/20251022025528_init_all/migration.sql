@@ -1,4 +1,10 @@
 -- CreateEnum
+CREATE TYPE "public"."PositionStatus" AS ENUM ('ACTIVE', 'CONTRACT_EXPIRED', 'STOPPED', 'CLOSED');
+
+-- CreateEnum
+CREATE TYPE "public"."WithdrawStatus" AS ENUM ('PENDING', 'APPROVED', 'REJECTED', 'CANCELED', 'COMPLETED');
+
+-- CreateEnum
 CREATE TYPE "public"."BankAccountPurpose" AS ENUM ('USER_PAYOUT', 'COMPANY_INTAKE', 'ESCROW', 'VIRTUAL');
 
 -- CreateEnum
@@ -35,7 +41,7 @@ CREATE TABLE "public"."BankAccount" (
     "updatedAt" TIMESTAMP(3) NOT NULL,
     "userId" UUID,
     "ownerType" TEXT NOT NULL DEFAULT 'USER',
-    "purpose" "public"."BankAccountPurpose" NOT NULL,
+    "purpose" "public"."BankAccountPurpose" NOT NULL DEFAULT 'USER_PAYOUT',
     "bankName" TEXT NOT NULL,
     "bankCode" TEXT,
     "accountNumber" TEXT NOT NULL,
@@ -141,7 +147,7 @@ CREATE TABLE "public"."Order" (
     "status" "public"."OrderStatus" NOT NULL DEFAULT 'PENDING',
     "totalCents" INTEGER NOT NULL,
     "paidAt" TIMESTAMP(3),
-    "paymentDueAt" TIMESTAMP(3) NOT NULL,
+    "paymentDueAt" TIMESTAMP(3) NOT NULL DEFAULT (now() + '48:00:00'::interval),
     "idempotencyKey" TEXT,
     "contractNo" TEXT NOT NULL,
     "contractDate" TIMESTAMP(3) NOT NULL,
@@ -153,6 +159,13 @@ CREATE TABLE "public"."Order" (
     "addressSnapshot" TEXT NOT NULL,
     "signatureSvg" TEXT,
     "signatureHash" TEXT,
+    "approvedAt" TIMESTAMP(3),
+    "approvedBy" TEXT,
+    "paidBy" TEXT,
+    "rejectReason" TEXT,
+    "cancelAt" TIMESTAMP(3),
+    "cancelBy" TEXT,
+    "cancelYn" BOOLEAN NOT NULL DEFAULT false,
 
     CONSTRAINT "Order_pkey" PRIMARY KEY ("id")
 );
@@ -168,15 +181,6 @@ CREATE TABLE "public"."OrderItem" (
     "unitPriceCents" INTEGER NOT NULL,
 
     CONSTRAINT "OrderItem_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "public"."ProductPrice" (
-    "productId" UUID NOT NULL,
-    "priceCents" INTEGER NOT NULL,
-    "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-    CONSTRAINT "ProductPrice_pkey" PRIMARY KEY ("productId")
 );
 
 -- CreateTable
@@ -202,9 +206,12 @@ CREATE TABLE "public"."Product" (
     "name" TEXT NOT NULL,
     "description" TEXT NOT NULL,
     "isActive" BOOLEAN NOT NULL DEFAULT true,
+    "canWithdraw" BOOLEAN NOT NULL DEFAULT true,
+    "unit" VARCHAR(8) NOT NULL DEFAULT 'KRW',
     "displayOrder" INTEGER NOT NULL DEFAULT 0,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
+    "stoppedAt" TIMESTAMP(3),
 
     CONSTRAINT "Product_pkey" PRIMARY KEY ("id")
 );
@@ -220,6 +227,35 @@ CREATE TABLE "public"."ProductMetricDaily" (
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
     CONSTRAINT "ProductMetricDaily_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "public"."ProductPublic" (
+    "productId" UUID NOT NULL,
+    "shortDesc" VARCHAR(255) NOT NULL,
+    "longDesc" TEXT NOT NULL,
+    "aprBps" INTEGER NOT NULL,
+    "minAmount" INTEGER NOT NULL,
+    "saleStartAt" TIMESTAMP(3) NOT NULL,
+    "saleEndAt" TIMESTAMP(3) NOT NULL,
+    "thumbnailUrl" TEXT NOT NULL,
+    "targetAmount" INTEGER NOT NULL DEFAULT 0,
+    "raisedAmount" INTEGER NOT NULL DEFAULT 0,
+    "displayOrder" INTEGER NOT NULL DEFAULT 0,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "ProductPublic_pkey" PRIMARY KEY ("productId")
+);
+
+-- CreateTable
+CREATE TABLE "public"."ProductYieldTier" (
+    "id" UUID NOT NULL,
+    "productId" UUID NOT NULL,
+    "minDays" INTEGER NOT NULL,
+    "aprBps" INTEGER NOT NULL,
+    "priority" INTEGER NOT NULL DEFAULT 0,
+
+    CONSTRAINT "ProductYieldTier_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -291,8 +327,52 @@ CREATE TABLE "public"."UserPosition" (
     "productId" UUID NOT NULL,
     "quantity" DECIMAL(38,18) NOT NULL,
     "amount" DECIMAL(20,2) NOT NULL,
+    "startDate" TIMESTAMP(3) NOT NULL,
+    "endDate" TIMESTAMP(3) NOT NULL,
+    "status" "public"."PositionStatus" NOT NULL DEFAULT 'ACTIVE',
+    "haltedAt" TIMESTAMP(3),
+    "closedAt" TIMESTAMP(3),
+    "accruedKrw" INTEGER NOT NULL DEFAULT 0,
+    "availableKrw" INTEGER NOT NULL DEFAULT 0,
+    "lastAccruedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "UserPosition_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "public"."WithdrawDailyStat" (
+    "id" TEXT NOT NULL,
+    "userId" UUID NOT NULL,
+    "yyyymmdd" TEXT NOT NULL,
+    "count" INTEGER NOT NULL DEFAULT 0,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "WithdrawDailyStat_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "public"."WithdrawRequest" (
+    "id" TEXT NOT NULL,
+    "userId" UUID NOT NULL,
+    "productId" UUID NOT NULL,
+    "positionId" UUID,
+    "unit" TEXT NOT NULL,
+    "amount" INTEGER NOT NULL,
+    "fee" INTEGER NOT NULL,
+    "receive" INTEGER NOT NULL,
+    "bank" TEXT NOT NULL,
+    "account" TEXT NOT NULL,
+    "holder" TEXT NOT NULL,
+    "status" "public"."WithdrawStatus" NOT NULL DEFAULT 'PENDING',
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "approvedAt" TIMESTAMP(3),
+    "rejectedAt" TIMESTAMP(3),
+    "canceledAt" TIMESTAMP(3),
+    "completedAt" TIMESTAMP(3),
+    "beforeAvailableKrw" INTEGER,
+
+    CONSTRAINT "WithdrawRequest_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateIndex
@@ -359,6 +439,9 @@ CREATE INDEX "Order_status_paymentDueAt_idx" ON "public"."Order"("status", "paym
 CREATE INDEX "Order_userId_createdAt_idx" ON "public"."Order"("userId", "createdAt");
 
 -- CreateIndex
+CREATE INDEX "Order_approvedAt_idx" ON "public"."Order"("approvedAt");
+
+-- CreateIndex
 CREATE INDEX "Order_contractDate_idx" ON "public"."Order"("contractDate");
 
 -- CreateIndex
@@ -389,6 +472,9 @@ CREATE INDEX "Product_isActive_displayOrder_idx" ON "public"."Product"("isActive
 CREATE INDEX "Product_createdAt_idx" ON "public"."Product"("createdAt");
 
 -- CreateIndex
+CREATE INDEX "Product_stoppedAt_idx" ON "public"."Product"("stoppedAt");
+
+-- CreateIndex
 CREATE INDEX "ProductMetricDaily_date_idx" ON "public"."ProductMetricDaily"("date");
 
 -- CreateIndex
@@ -396,6 +482,18 @@ CREATE INDEX "ProductMetricDaily_productId_date_idx" ON "public"."ProductMetricD
 
 -- CreateIndex
 CREATE UNIQUE INDEX "ProductMetricDaily_productId_date_key" ON "public"."ProductMetricDaily"("productId", "date");
+
+-- CreateIndex
+CREATE INDEX "ProductPublic_saleStartAt_saleEndAt_idx" ON "public"."ProductPublic"("saleStartAt", "saleEndAt");
+
+-- CreateIndex
+CREATE INDEX "ProductPublic_displayOrder_idx" ON "public"."ProductPublic"("displayOrder");
+
+-- CreateIndex
+CREATE INDEX "ProductYieldTier_productId_minDays_priority_idx" ON "public"."ProductYieldTier"("productId", "minDays", "priority");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "ProductYieldTier_productId_minDays_key" ON "public"."ProductYieldTier"("productId", "minDays");
 
 -- CreateIndex
 CREATE INDEX "SupportInquiry_userId_createdAt_idx" ON "public"."SupportInquiry"("userId", "createdAt");
@@ -437,16 +535,43 @@ CREATE INDEX "UserPosition_userId_idx" ON "public"."UserPosition"("userId");
 CREATE INDEX "UserPosition_productId_idx" ON "public"."UserPosition"("productId");
 
 -- CreateIndex
+CREATE INDEX "UserPosition_status_idx" ON "public"."UserPosition"("status");
+
+-- CreateIndex
+CREATE INDEX "UserPosition_endDate_idx" ON "public"."UserPosition"("endDate");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "UserPosition_userId_productId_key" ON "public"."UserPosition"("userId", "productId");
+
+-- CreateIndex
+CREATE INDEX "WithdrawDailyStat_userId_idx" ON "public"."WithdrawDailyStat"("userId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "WithdrawDailyStat_userId_yyyymmdd_key" ON "public"."WithdrawDailyStat"("userId", "yyyymmdd");
+
+-- CreateIndex
+CREATE INDEX "WithdrawRequest_userId_createdAt_idx" ON "public"."WithdrawRequest"("userId", "createdAt");
+
+-- CreateIndex
+CREATE INDEX "WithdrawRequest_userId_status_idx" ON "public"."WithdrawRequest"("userId", "status");
+
+-- CreateIndex
+CREATE INDEX "WithdrawRequest_productId_status_idx" ON "public"."WithdrawRequest"("productId", "status");
+
+-- CreateIndex
+CREATE INDEX "WithdrawRequest_approvedAt_idx" ON "public"."WithdrawRequest"("approvedAt");
+
+-- CreateIndex
+CREATE INDEX "WithdrawRequest_completedAt_idx" ON "public"."WithdrawRequest"("completedAt");
 
 -- AddForeignKey
 ALTER TABLE "public"."BankAccount" ADD CONSTRAINT "BankAccount_userId_fkey" FOREIGN KEY ("userId") REFERENCES "public"."User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "public"."History" ADD CONSTRAINT "History_userId_fkey" FOREIGN KEY ("userId") REFERENCES "public"."User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "public"."History" ADD CONSTRAINT "History_productId_fkey" FOREIGN KEY ("productId") REFERENCES "public"."Product"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "public"."History" ADD CONSTRAINT "History_productId_fkey" FOREIGN KEY ("productId") REFERENCES "public"."Product"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE "public"."History" ADD CONSTRAINT "History_userId_fkey" FOREIGN KEY ("userId") REFERENCES "public"."User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "public"."Inquiry" ADD CONSTRAINT "Inquiry_userId_fkey" FOREIGN KEY ("userId") REFERENCES "public"."User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
@@ -470,13 +595,16 @@ ALTER TABLE "public"."OrderItem" ADD CONSTRAINT "OrderItem_orderId_fkey" FOREIGN
 ALTER TABLE "public"."OrderItem" ADD CONSTRAINT "OrderItem_productId_fkey" FOREIGN KEY ("productId") REFERENCES "public"."Product"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "public"."ProductPrice" ADD CONSTRAINT "ProductPrice_productId_fkey" FOREIGN KEY ("productId") REFERENCES "public"."Product"("id") ON DELETE CASCADE ON UPDATE CASCADE;
-
--- AddForeignKey
 ALTER TABLE "public"."OrderDocument" ADD CONSTRAINT "OrderDocument_orderId_fkey" FOREIGN KEY ("orderId") REFERENCES "public"."Order"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "public"."ProductMetricDaily" ADD CONSTRAINT "ProductMetricDaily_productId_fkey" FOREIGN KEY ("productId") REFERENCES "public"."Product"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "public"."ProductPublic" ADD CONSTRAINT "ProductPublic_productId_fkey" FOREIGN KEY ("productId") REFERENCES "public"."Product"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "public"."ProductYieldTier" ADD CONSTRAINT "ProductYieldTier_productId_fkey" FOREIGN KEY ("productId") REFERENCES "public"."Product"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "public"."SupportInquiry" ADD CONSTRAINT "SupportInquiry_userId_fkey" FOREIGN KEY ("userId") REFERENCES "public"."User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
@@ -488,7 +616,16 @@ ALTER TABLE "public"."SupportFile" ADD CONSTRAINT "SupportFile_inquiryId_fkey" F
 ALTER TABLE "public"."User" ADD CONSTRAINT "User_referrerId_fkey" FOREIGN KEY ("referrerId") REFERENCES "public"."User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE "public"."UserPosition" ADD CONSTRAINT "UserPosition_productId_fkey" FOREIGN KEY ("productId") REFERENCES "public"."Product"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE "public"."UserPosition" ADD CONSTRAINT "UserPosition_userId_fkey" FOREIGN KEY ("userId") REFERENCES "public"."User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "public"."UserPosition" ADD CONSTRAINT "UserPosition_productId_fkey" FOREIGN KEY ("productId") REFERENCES "public"."Product"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "public"."WithdrawDailyStat" ADD CONSTRAINT "WithdrawDailyStat_userId_fkey" FOREIGN KEY ("userId") REFERENCES "public"."User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "public"."WithdrawRequest" ADD CONSTRAINT "WithdrawRequest_productId_fkey" FOREIGN KEY ("productId") REFERENCES "public"."Product"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "public"."WithdrawRequest" ADD CONSTRAINT "WithdrawRequest_userId_fkey" FOREIGN KEY ("userId") REFERENCES "public"."User"("id") ON DELETE CASCADE ON UPDATE CASCADE;

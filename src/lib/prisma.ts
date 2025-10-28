@@ -1,22 +1,35 @@
 // file: src/lib/prisma.ts
-// 생성 경로가 schema.prisma의 generator.output와 일치해야 합니다.
 import { PrismaClient, Prisma } from "@/generated/prisma";
 
-declare global {
-  // hot-reload 시 단일 인스턴스 유지
-  var prisma: PrismaClient | undefined;
-}
+// 런타임 실제 URL 로그(비번 마스킹)
+(() => {
+  const url = process.env.DATABASE_URL ?? "";
+  const masked = url.replace(/:(.+)@/, ":********@");
+  console.log("DATABASE_URL(runtime) =", masked || "(empty)");
+})();
 
-export const prisma: PrismaClient =
-  global.prisma ??
+// HMR 안전 전역 저장소
+const globalForPrisma = globalThis as unknown as {
+  prisma?: PrismaClient;
+};
+
+// 명시적 datasource로 env 충돌 회피
+const DATABASE_URL =
+  process.env.DATABASE_URL ??
+  "postgresql://postgres:ur01178661@127.0.0.1:5432/urholdings";
+
+export const prisma =
+  globalForPrisma.prisma ??
   new PrismaClient({
+    datasources: { db: { url: DATABASE_URL } },
     log:
       process.env.NODE_ENV === "development"
         ? ["query", "error", "warn"]
         : ["error"],
   });
 
-if (process.env.NODE_ENV !== "production") global.prisma = prisma;
+if (process.env.NODE_ENV !== "production") {
+  globalForPrisma.prisma = prisma;
+}
 
-// 필요 시 타입만 재노출
 export type { Prisma };

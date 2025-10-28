@@ -20,22 +20,40 @@ type Ticket = {
   receive?: number;
 };
 
+function isTicket(v: unknown): v is Ticket {
+  if (typeof v !== "object" || v === null) return false;
+  const o = v as Record<string, unknown>;
+  const unitOk = o.unit === "KRW" || o.unit === "DOGE" || o.unit === "VAST";
+  return (
+    typeof o.fund === "string" &&
+    unitOk &&
+    typeof o.amount === "number" &&
+    typeof o.bank === "string" &&
+    typeof o.account === "string" &&
+    typeof o.holder === "string" &&
+    typeof o.ts === "number"
+  );
+}
+function tryParseTicket(raw: string): Ticket | null {
+  try {
+    const a: unknown = JSON.parse(raw);
+    if (isTicket(a)) return a;
+  } catch {}
+  try {
+    const decoded = decodeURIComponent(raw);
+    const b: unknown = JSON.parse(decoded);
+    if (isTicket(b)) return b;
+  } catch {}
+  return null;
+}
+
 const fmtKRW = (n: number) => "₩" + (n || 0).toLocaleString("ko-KR");
 const fmtNum = (n: number) => (n || 0).toLocaleString("ko-KR");
 
 export default async function WithdrawSuccessPage() {
-  // ✅ 서버 라우터(/withdraw/submit)가 굽는 httpOnly 쿠키 읽기
   const cookieStore = await cookies();
-  const raw = cookieStore.get("withdrawTicket")?.value;
-
-  let t: Ticket | null = null;
-  if (raw) {
-    try {
-      t = JSON.parse(decodeURIComponent(raw)) as Ticket;
-    } catch {
-      t = null;
-    }
-  }
+  const raw = cookieStore.get("withdrawTicket")?.value ?? null;
+  const t = raw ? tryParseTicket(raw) : null;
 
   const Shell = ({
     title,
@@ -73,7 +91,6 @@ export default async function WithdrawSuccessPage() {
     );
   }
 
-  // 시간/번호 포맷
   const whenRaw = t.requestedAt ?? t.ts;
   const when =
     typeof whenRaw === "string" ? new Date(whenRaw) : new Date(whenRaw);
@@ -84,17 +101,14 @@ export default async function WithdrawSuccessPage() {
     hour: "2-digit",
     minute: "2-digit",
   }).format(when);
-
-  const rid =
-    t.requestId ??
-    `WD-${when.getFullYear()}${String(when.getMonth() + 1).padStart(
-      2,
-      "0"
-    )}${String(when.getDate()).padStart(2, "0")}-${Math.floor(
-      (t.ts || Date.now()) % 1_000_000
-    )
-      .toString()
-      .padStart(6, "0")}`;
+  const rid = `WD-${when.getFullYear()}${String(when.getMonth() + 1).padStart(
+    2,
+    "0"
+  )}${String(when.getDate()).padStart(2, "0")}-${Math.floor(
+    (t.ts || Date.now()) % 1_000_000
+  )
+    .toString()
+    .padStart(6, "0")}`;
 
   return (
     <Shell
@@ -102,7 +116,6 @@ export default async function WithdrawSuccessPage() {
       subtitle="처리 상태는 마이페이지 > 출금 내역에서 확인하실 수 있습니다."
     >
       <br />
-      {/* 출금 요청 정보 */}
       <section>
         <h2 className="text-lg font-semibold border-b pb-3 leading-snug">
           출금 요청 정보
@@ -122,7 +135,6 @@ export default async function WithdrawSuccessPage() {
         </div>
       </section>
 
-      {/* 출금 계좌 정보 */}
       <section className="mt-8">
         <h2 className="text-lg font-semibold border-b pb-3 leading-snug">
           출금 계좌 정보
@@ -137,7 +149,6 @@ export default async function WithdrawSuccessPage() {
         </div>
       </section>
 
-      {/* (선택) 정산 요약 */}
       {(typeof t.fee === "number" || typeof t.receive === "number") && (
         <section className="mt-8">
           <h2 className="text-lg font-semibold border-b pb-3 leading-snug">
@@ -168,19 +179,18 @@ export default async function WithdrawSuccessPage() {
         </section>
       )}
 
-      {/* 버튼 */}
-      <div className="mt-8 flex flex-wrap justify-start gap-3">
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link
           href="/"
-          className="h-12 inline-flex items-center rounded-2xl bg-blue-600 px-6 text-sm md:text-base font-semibold text-white hover:bg-blue-700 active:bg-blue-800"
+          className="h-12 inline-flex items-center rounded-2xl bg-blue-600 px-6 text-sm md:text-base font-semibold text-white hover:bg-blue-700"
         >
           홈으로
         </Link>
         <Link
-          href="/mypage/withdrawals"
+          href="/mypage/mywithdrawals"
           className="h-12 inline-flex items-center rounded-2xl bg-gray-100 px-6 text-sm md:text-base font-medium text-gray-900 hover:bg-gray-200"
         >
-          출금 내역 보기
+          출금내역 보기
         </Link>
       </div>
     </Shell>

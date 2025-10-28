@@ -1,20 +1,9 @@
 //src/app/(site)/mypage/myproducts/types.ts
 
-export type DealStatus = "완료" | "진행중" | "취소";
-export type DealType = "입금" | "출금";
-
-export type ProductDeal = {
+export interface ProductDeal {
   id: string;
-  datetime: string; // "YYYY-MM-DD HH:mm:ss" 또는 ISO
-  type: DealType;
-  product: string;
-  memo?: string;
-  amount: number;
-  balance: number;
-  status: DealStatus;
-};
-
-export type ApiResponse = {
-  items: ProductDeal[];
-  total: number;
-};
+  datetime: string; // 가입일시
+  product: string; // 상품명
+  amount: number; // 총액
+  documentUrl: string; // 계약서 다운로드 링크
+}

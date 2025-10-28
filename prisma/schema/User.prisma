@@ -1,46 +1,36 @@
-//prisma/schema/User.prisma
-
 model User {
-  id        String   @id @default(uuid()) @db.Uuid // PK. UUID 자동 생성. 사용자 � �  식별자
-  createdAt DateTime @default(now()) // 생성 시각. � �코드 생성 시 현재시간 자동 입� �
-  updatedAt DateTime @updatedAt // 수� � 시각. � �코드가 변경�  때마다 자동 갱� 
+  id                 String              @id @default(uuid()) @db.Uuid
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  email              String              @unique
+  role               String              @default("user")
+  passwordHash       String
+  name               String
+  phone              String              @unique
+  marketingOptIn     Boolean             @default(false)
+  emailVerifiedAt    DateTime?
+  phoneVerifiedAt    DateTime?
+  dob                DateTime?           @db.Date
+  address            String?
+  addressDetail      String?
+  postcode           String?
+  referralCode       String              @unique
+  referrerId         String?             @db.Uuid
+  deletedAt          DateTime?
+  bankAccounts       BankAccount[]
+  histories          History[]
+  inquiries          Inquiry[]
+  InquiryAttachment  InquiryAttachment[]
+  marketingConsents  MarketingConsent[]
+  Order              Order[]
+  SupportInquiry     SupportInquiry[]
+  referrer           User?               @relation("UserReferrals", fields: [referrerId], references: [id])
+  referees           User[]              @relation("UserReferrals")
+  positions          UserPosition[]
+  withdrawDailyStats WithdrawDailyStat[] @relation("UserWithdrawDailyStats")
+  withdrawRequests   WithdrawRequest[]   @relation("UserWithdrawRequests")
 
-  email           String    @unique // 로그인용 이메일. 중복 불가
-  role            String    @default("user") // 권한. "user"(기본) 또는 "admin"
-  passwordHash    String // 비밀번호 해시. bcrypt 등으로 암호화된 문자열
-  name            String // 사용자 이름
-  phone           String    @unique // 휴대폰 번호. 숫자만 � �장, 중복 불가
-  marketingOptIn  Boolean   @default(false) // 마케팅 수�  동의 여부 (true/false)
-  emailVerifiedAt DateTime? // 이메일 인증 완료 시각. 인증 � �이면 NULL
-  phoneVerifiedAt DateTime? // 휴대폰 인증 완료 시각. 인증 � �이면 NULL
-
-  // 추가 프로필 � �보
-  dob           DateTime? @db.Date // 생년월일(YYYY-MM-DD). 기존 데이터 보존 위해 NULL 허용
-  address       String? // 기본 주소(� 택)
-  addressDetail String? // 상세 주소(� 택)
-  postcode      String? // 우편번호(� 택)
-
-  // 추천인 관� �
-  referralCode String  @unique // 본인 추천 코드. 중복 불가
-  referrerId   String? @db.Uuid // 추천해 준 사용자 ID. 없을 수 있음
-  referrer     User?   @relation("UserReferrals", fields: [referrerId], references: [id])
-  // referrerId가 가리키는 상위 User (추천인)
-  referees     User[]  @relation("UserReferrals") // 자� 을 추천인으로 둔 하위 User 목록 (피추천인)
-
-  // 다른 테이블과의 관계
-  bankAccounts      BankAccount[] // 연결된 은행계좌 � �코드 목록
-  positions         UserPosition[] // 사용자 직책/역�  등 추가 � �보
-  histories         History[] // 거래·활동 내역
-  inquiries         Inquiry[] // � 객 문의 내역
-  marketingConsents MarketingConsent[] // 마케팅 동의 이� �(버� � 관리 등)
-
-  // 운영 편의
-  deletedAt         DateTime? // 소프트 삭� � 시각. NULL이면 활성 상태
-  SupportInquiry    SupportInquiry[]
-  InquiryAttachment InquiryAttachment[]
-  Order             Order[]
-
-  @@index([createdAt]) // createdAt 컬럼 인덱스 (최근 가입자 조회용)
-  @@index([phone]) // phone 컬럼 인덱스 (� �화번호 검색 최� �화)
-  @@index([dob]) // dob 컬럼 인덱스 (� 택)
+  @@index([createdAt])
+  @@index([phone])
+  @@index([dob])
 }

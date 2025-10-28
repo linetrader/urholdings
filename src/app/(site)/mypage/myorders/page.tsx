@@ -1,3 +1,4 @@
+// src/app/(site)/mypage/myproducts/MyProductsClient.tsx
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -9,7 +10,7 @@ import { StatusBadge } from "./ui/StatusBadge";
 
 type OrderStatusKo = (typeof STATUS_ALL)[number];
 
-// 주문 데이터 조회
+/** 주문 데이터 조회 */
 async function fetchMyOrders(args: {
   orderDate: string;
   status: "전체" | OrderStatusKo;
@@ -28,16 +29,17 @@ async function fetchMyOrders(args: {
 }
 
 export default function MyOrdersPage() {
-  // 상태 관리
+  // 필터 상태
   const [orderDate, setOrderDate] = useState<string>("");
   const [status, setStatus] = useState<"전체" | OrderStatusKo>("전체");
   const [q, setQ] = useState<string>("");
 
+  // 데이터 상태
   const [rows, setRows] = useState<MyOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // 데이터 조회
+  // 조회
   useEffect(() => {
     let ignore = false;
     (async () => {
@@ -72,6 +74,7 @@ export default function MyOrdersPage() {
   return (
     <>
       <h1 className="text-2xl font-extrabold">주문한 상품</h1>
+
       {/* 필터 바 */}
       <div className="mt-6 flex flex-wrap items-center gap-3 lg:flex-nowrap">
         {/* 주문일 */}
@@ -182,29 +185,25 @@ export default function MyOrdersPage() {
                     <Td>
                       {row.paymentDue ? formatDateTime(row.paymentDue) : "-"}
                     </Td>
-                    <Td>
-                      {row.paidAt ? formatDateTime(row.paidAt) : "미입금"}
-                    </Td>
+
+                    {/* ✅ 승인=입금완료: approvedAt 있으면 '완료 + 날짜', 없으면 '미입금' */}
+                    <Td>{row.approvedAt ? `완료` : "미입금"}</Td>
+
                     <Td className="text-gray-700">
                       {row.canCancel ? (
                         <button
                           onClick={async () => {
                             const confirmed =
                               window.confirm("주문을 취소하시겠습니까?");
-                            if (!confirmed) return; // ❌ 취소 클릭 시 아무 작업도 안 함
-
-                            // ✅ 서버에 취소 요청
-                            console.log("🧾 취소 요청 row:", row);
+                            if (!confirmed) return;
                             const res = await fetch(
                               `/api/mypage/myorders/${row.id}/cancel`,
                               {
                                 method: "POST",
                               }
                             );
-
                             if (res.ok) {
                               alert("주문이 취소되었습니다.");
-                              // ✅ 상태 갱신 (재조회)
                               setLoading(true);
                               try {
                                 const data = await fetchMyOrders({
@@ -217,7 +216,9 @@ export default function MyOrdersPage() {
                                 setLoading(false);
                               }
                             } else {
-                              const data = await res.json().catch(() => ({}));
+                              const data = await res
+                                .json()
+                                .catch(() => ({} as { error?: string }));
                               alert(
                                 data.error
                                   ? `취소 실패: ${data.error}`

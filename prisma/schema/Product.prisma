@@ -1,21 +1,36 @@
-//prisma/schema/Product.prisma
-
 model Product {
-  id           String   @id @default(uuid()) @db.Uuid
-  slug         String   @unique @db.VarChar(64) // ← 짧은 키(f1, fund-1 등)
-  name         String   @unique // 이름도 유니크 유지하려면 그대로
-  description  String
-  isActive     Boolean  @default(true)
+  id          String  @id @default(uuid()) @db.Uuid
+  slug        String  @unique @db.VarChar(64)
+  name        String  @unique
+  description String
+  isActive    Boolean @default(true)
+  canWithdraw Boolean @default(true)
+  unit        String  @default("KRW") @db.VarChar(8)
+
   displayOrder Int      @default(0)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  metrics      ProductMetricDaily[]
-  positions    UserPosition[]
-  histories    History[]
-  OrderItem    OrderItem[]
+  // 적립 중단 신호
+  stoppedAt DateTime?
 
+  // 🔽 추가: 상품 기본 만기 정책
+  termDays Int? // N일 만기(없으면 무기한)
+  openAt   DateTime? // 판매/적립 시작일(옵션)
+  closeAt  DateTime? // 판매 종료일(옵션)
+
+  histories        History[]
+  OrderItem        OrderItem[]
+  metrics          ProductMetricDaily[]
+  yieldTiers       ProductYieldTier[]
+  positions        UserPosition[]
+  withdrawRequests WithdrawRequest[]    @relation("ProductWithdrawRequests")
+
+  public ProductPublic? @relation("Product_ProductPublic")
 
   @@index([isActive, displayOrder])
   @@index([createdAt])
+  @@index([stoppedAt])
+  @@index([openAt])
+  @@index([closeAt])
 }

@@ -1,32 +1,20 @@
-//prisma/schema/SupportInquiry.prisma
-
 /// � 객센터 문의
 model SupportInquiry {
-  id        String   @id @default(uuid()) @db.Uuid
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  // 작성자
-  userId String @db.Uuid
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  // 분류/상태
-  type   InquiryType
-  status InquiryStatus @default(OPEN)
-
-  // 연락/� �목/내용
-  phone   String
-  email   String
-  writer  String
-  title   String
-  content String @db.Text
-
-  // 메타(� 택)
+  id        String        @id @default(uuid()) @db.Uuid
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  userId    String        @db.Uuid
+  type      InquiryType
+  status    InquiryStatus @default(OPEN)
+  phone     String
+  email     String
+  writer    String
+  title     String
+  content   String
   ipAddress String?
   userAgent String?
-
-  // 첨부
-  files SupportFile[]
+  files     SupportFile[]
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
   @@index([status, createdAt])
@@ -34,22 +22,18 @@ model SupportInquiry {
 }
 
 model SupportFile {
-  id        String   @id @default(uuid()) @db.Uuid
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  inquiryId String         @db.Uuid
-  inquiry   SupportInquiry @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
-
-  path String // /uploads/support/{inquiryId}/{file}
-  name String
-  mime String
-  size Int
-
-  // 보안 스캔(� 택)
-  scanStatus     ScanStatus @default(PENDING)
+  id             String         @id @default(uuid()) @db.Uuid
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  inquiryId      String         @db.Uuid
+  path           String
+  name           String
+  mime           String
+  size           Int
+  scanStatus     ScanStatus     @default(PENDING)
   scannedAt      DateTime?
   checksumSHA256 String?
+  inquiry        SupportInquiry @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
 
   @@index([inquiryId])
   @@index([scanStatus, createdAt])

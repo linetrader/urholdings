@@ -1,75 +1,100 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import type { DealType, ProductDeal } from "./types";
-import { FALLBACK } from "./mock";
+import type { ProductDeal } from "./types";
 import { formatDateTime, formatKRW } from "./utils";
-import { Th, Td, StatusBadge, TypeBadge } from "./ui";
+import { Th, Td } from "./ui";
 
-type FilterStatus = "전체" | DealType;
+/* ---------- 타입가드 ---------- */
+const isObj = (v: unknown): v is Record<string, unknown> =>
+  typeof v === "object" && v !== null;
+
+const asStr = (v: unknown): string | undefined =>
+  typeof v === "string" ? v : undefined;
+
+const asNum = (v: unknown): number | undefined =>
+  typeof v === "number"
+    ? v
+    : typeof v === "string" && Number.isFinite(+v)
+    ? +v
+    : undefined;
+
+const firstItemName = (v: unknown): string | undefined => {
+  if (!Array.isArray(v) || v.length === 0 || !isObj(v[0])) return undefined;
+  const name = (v[0] as Record<string, unknown>)["productNameSnapshot"];
+  return asStr(name);
+};
+
+const firstDocUrl = (v: unknown): string | undefined => {
+  if (!Array.isArray(v) || v.length === 0 || !isObj(v[0])) return undefined;
+  const url = (v[0] as Record<string, unknown>)["fileUrl"];
+  return asStr(url);
+};
+
+const isProductDeal = (v: unknown): v is ProductDeal =>
+  isObj(v) &&
+  typeof v.id === "string" &&
+  typeof v.datetime === "string" &&
+  typeof v.product === "string" &&
+  typeof v.amount === "number" &&
+  typeof v.documentUrl === "string";
+
+const isProductDealArray = (v: unknown): v is ProductDeal[] =>
+  Array.isArray(v) && v.every(isProductDeal);
 
 /** 서버에서 데이터 받아오기 + ProductDeal 형태로 매핑 */
 async function fetchMyProducts(args: {
   orderDate: string;
-  type: string;
   q: string;
 }): Promise<ProductDeal[]> {
   const p = new URLSearchParams();
   if (args.orderDate) p.set("orderDate", args.orderDate);
   if (args.q) p.set("q", args.q);
-  if (args.type && args.type !== "전체") p.set("type", args.type);
 
   const res = await fetch(`/api/mypage/myproducts?${p.toString()}`, {
     cache: "no-store",
   });
   if (!res.ok) throw new Error("fetch failed");
 
-  const data = await res.json();
+  const data: unknown = await res.json();
 
-  // 이미 ProductDeal 형태이면 그대로 반환
-  if (Array.isArray(data) && data.length > 0 && "datetime" in data[0]) {
-    return data as ProductDeal[];
-  }
+  // 이미 ProductDeal[]
+  if (isProductDealArray(data)) return data;
 
-  // 서버가 다른 필드(approvedAt/total/totalCents/documentUrl 등)를 내려줄 수 있으니 안전하게 매핑
-  return (Array.isArray(data) ? data : []).map((r: any): ProductDeal => {
-    const id = String(r.id ?? r.orderId ?? "");
+  // 안전 매핑
+  const arr: unknown[] = Array.isArray(data) ? data : [];
+  return arr.map<ProductDeal>((r) => {
+    const o = isObj(r) ? r : {};
+
+    const id = asStr(o.id) ?? asStr(o.orderId) ?? "";
+
     const datetime =
-      r.datetime ?? r.approvedAt ?? r.createdAt ?? new Date().toISOString();
-    // 금액 필드 탐색(total, totalCents, amount)
-    let rawAmount = r.amount ?? r.total ?? r.totalCents ?? 0;
-    if (typeof rawAmount === "string") rawAmount = Number(rawAmount) || 0;
-    // heuristic: 일부 API는 센트(또는 100배)로 내려줄 수 있으니 너무 커보이면 /100 처리
-    const amount =
-      typeof rawAmount === "number" && rawAmount > 1_000_000_000
-        ? rawAmount / 100
-        : rawAmount;
-    const product =
-      r.product ??
-      r.productName ??
-      r.items?.[0]?.productNameSnapshot ??
-      "(상품 없음)";
-    const type = (
-      r.type === "출금" || r.type === "입금" ? r.type : "입금"
-    ) as DealType;
-    const balance = r.balance ?? 0;
-    const status = (r.status ?? "완료") as ProductDeal["status"];
+      asStr(o.datetime) ??
+      asStr(o.approvedAt) ??
+      asStr(o.createdAt) ??
+      new Date().toISOString();
 
-    return {
-      id,
-      datetime,
-      type,
-      product,
-      amount,
-      balance,
-      status,
-    };
+    const product = asStr(o.product) ?? firstItemName(o.items) ?? "(상품 없음)";
+
+    // 금액: totalCents > total > amount
+    const totalCents = asNum(o.totalCents);
+    const total = asNum(o.total);
+    const amountRaw = asNum(o.amount);
+    const amount =
+      totalCents !== undefined
+        ? totalCents / 100
+        : total !== undefined
+        ? total
+        : amountRaw ?? 0;
+
+    const documentUrl = asStr(o.documentUrl) ?? firstDocUrl(o.documents) ?? "#";
+
+    return { id, datetime, product, amount, documentUrl };
   });
 }
 
 export default function MyProductsClient() {
   const [orderDate, setOrderDate] = useState<string>("");
-  const [type, setType] = useState<FilterStatus>("전체");
   const [q, setQ] = useState<string>("");
 
   const [rows, setRows] = useState<ProductDeal[]>([]);
@@ -83,12 +108,15 @@ export default function MyProductsClient() {
       setLoading(true);
       setError(null);
       try {
-        const data = await fetchMyProducts({ orderDate, type, q });
-        if (!ignore) setRows(data);
-      } catch (e) {
+        const data = await fetchMyProducts({ orderDate, q });
         if (!ignore) {
-          setRows(FALLBACK);
-          setError("실제 API 호출에 실패하여 로컬 샘플을 사용합니다.");
+          setRows(data); // 빈 배열이면 빈 상태 렌더
+          if (data.length === 0) setError(null);
+        }
+      } catch {
+        if (!ignore) {
+          setRows([]);
+          setError("데이터를 불러오지 못했습니다.");
         }
       } finally {
         if (!ignore) setLoading(false);
@@ -97,11 +125,10 @@ export default function MyProductsClient() {
     return () => {
       ignore = true;
     };
-  }, [orderDate, type, q]);
+  }, [orderDate, q]);
 
   const reset = () => {
     setOrderDate("");
-    setType("전체");
     setQ("");
   };
 
@@ -153,7 +180,7 @@ export default function MyProductsClient() {
       {/* 표 카드 */}
       <div className="mt-4 overflow-hidden rounded-2xl border bg-white shadow-sm">
         <div className="w-full overflow-x-auto">
-          <table className="min-w-[960px] w-full">
+          <table className="min-w-[500px] w-full">
             <thead>
               <tr className="border-b bg-gray-50 text-left text-sm text-gray-600">
                 <Th>가입일시</Th>
@@ -186,11 +213,8 @@ export default function MyProductsClient() {
                 filtered.map((row) => (
                   <tr key={row.id} className="border-b text-sm last:border-0">
                     <Td>
-                      <div className="text-sm text-gray-700">
+                      <div className="text-sm text-gray-700 whitespace-pre-line">
                         {formatDateTime(row.datetime)}
-                      </div>
-                      <div className="text-xs text-gray-400 mt-1">
-                        <TypeBadge type={row.type} />
                       </div>
                     </Td>
 

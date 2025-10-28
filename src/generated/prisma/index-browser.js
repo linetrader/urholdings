@@ -151,6 +151,7 @@ exports.Prisma.HistoryScalarFieldEnum = {
   updatedAt: 'updatedAt',
   userId: 'userId',
   productId: 'productId',
+  positionId: 'positionId',
   kind: 'kind',
   status: 'status',
   amount: 'amount',
@@ -217,14 +218,8 @@ exports.Prisma.OrderScalarFieldEnum = {
   status: 'status',
   totalCents: 'totalCents',
   paidAt: 'paidAt',
-  paidBy: 'paidBy',
   paymentDueAt: 'paymentDueAt',
-  approvedAt: 'approvedAt',
-  approvedBy: 'approvedBy',
-  rejectReason: 'rejectReason',
-  cancelYn: 'cancelYn',
-  cancelAt: 'cancelAt',
-  cancelBy: 'cancelBy',
+  idempotencyKey: 'idempotencyKey',
   contractNo: 'contractNo',
   contractDate: 'contractDate',
   completedAt: 'completedAt',
@@ -235,7 +230,13 @@ exports.Prisma.OrderScalarFieldEnum = {
   addressSnapshot: 'addressSnapshot',
   signatureSvg: 'signatureSvg',
   signatureHash: 'signatureHash',
-  idempotencyKey: 'idempotencyKey'
+  approvedAt: 'approvedAt',
+  approvedBy: 'approvedBy',
+  paidBy: 'paidBy',
+  rejectReason: 'rejectReason',
+  cancelAt: 'cancelAt',
+  cancelBy: 'cancelBy',
+  cancelYn: 'cancelYn'
 };
 
 exports.Prisma.OrderItemScalarFieldEnum = {
@@ -267,9 +268,15 @@ exports.Prisma.ProductScalarFieldEnum = {
   name: 'name',
   description: 'description',
   isActive: 'isActive',
+  canWithdraw: 'canWithdraw',
+  unit: 'unit',
   displayOrder: 'displayOrder',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  stoppedAt: 'stoppedAt',
+  termDays: 'termDays',
+  openAt: 'openAt',
+  closeAt: 'closeAt'
 };
 
 exports.Prisma.ProductMetricDailyScalarFieldEnum = {
@@ -280,6 +287,29 @@ exports.Prisma.ProductMetricDailyScalarFieldEnum = {
   roi: 'roi',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ProductPublicScalarFieldEnum = {
+  productId: 'productId',
+  shortDesc: 'shortDesc',
+  longDesc: 'longDesc',
+  aprBps: 'aprBps',
+  minAmount: 'minAmount',
+  saleStartAt: 'saleStartAt',
+  saleEndAt: 'saleEndAt',
+  thumbnailUrl: 'thumbnailUrl',
+  targetAmount: 'targetAmount',
+  raisedAmount: 'raisedAmount',
+  displayOrder: 'displayOrder',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ProductYieldTierScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  minDays: 'minDays',
+  aprBps: 'aprBps',
+  priority: 'priority'
 };
 
 exports.Prisma.SupportInquiryScalarFieldEnum = {
@@ -340,7 +370,46 @@ exports.Prisma.UserPositionScalarFieldEnum = {
   userId: 'userId',
   productId: 'productId',
   quantity: 'quantity',
-  amount: 'amount'
+  amount: 'amount',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  status: 'status',
+  haltedAt: 'haltedAt',
+  closedAt: 'closedAt',
+  accruedKrw: 'accruedKrw',
+  availableKrw: 'availableKrw',
+  lastAccruedAt: 'lastAccruedAt'
+};
+
+exports.Prisma.WithdrawDailyStatScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  yyyymmdd: 'yyyymmdd',
+  count: 'count',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.WithdrawRequestScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  productId: 'productId',
+  positionId: 'positionId',
+  unit: 'unit',
+  amount: 'amount',
+  fee: 'fee',
+  receive: 'receive',
+  bank: 'bank',
+  account: 'account',
+  holder: 'holder',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  approvedAt: 'approvedAt',
+  rejectedAt: 'rejectedAt',
+  canceledAt: 'canceledAt',
+  completedAt: 'completedAt',
+  beforeAmount: 'beforeAmount',
+  afterAmount: 'afterAmount'
 };
 
 exports.Prisma.SortOrder = {
@@ -437,6 +506,21 @@ exports.OrderStatus = exports.$Enums.OrderStatus = {
   CANCELED: 'CANCELED'
 };
 
+exports.PositionStatus = exports.$Enums.PositionStatus = {
+  ACTIVE: 'ACTIVE',
+  CONTRACT_EXPIRED: 'CONTRACT_EXPIRED',
+  STOPPED: 'STOPPED',
+  CLOSED: 'CLOSED'
+};
+
+exports.WithdrawStatus = exports.$Enums.WithdrawStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELED: 'CANCELED',
+  COMPLETED: 'COMPLETED'
+};
+
 exports.Prisma.ModelName = {
   BankAccount: 'BankAccount',
   History: 'History',
@@ -448,10 +532,14 @@ exports.Prisma.ModelName = {
   OrderDocument: 'OrderDocument',
   Product: 'Product',
   ProductMetricDaily: 'ProductMetricDaily',
+  ProductPublic: 'ProductPublic',
+  ProductYieldTier: 'ProductYieldTier',
   SupportInquiry: 'SupportInquiry',
   SupportFile: 'SupportFile',
   User: 'User',
-  UserPosition: 'UserPosition'
+  UserPosition: 'UserPosition',
+  WithdrawDailyStat: 'WithdrawDailyStat',
+  WithdrawRequest: 'WithdrawRequest'
 };
 
 /**

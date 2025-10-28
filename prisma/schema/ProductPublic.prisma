@@ -1,0 +1,19 @@
+model ProductPublic {
+  productId    String   @id @db.Uuid
+  shortDesc    String   @db.VarChar(255)
+  longDesc     String
+  aprBps       Int
+  minAmount    Int
+  saleStartAt  DateTime
+  saleEndAt    DateTime
+  thumbnailUrl String
+  targetAmount Int      @default(0)
+  raisedAmount Int      @default(0)
+  displayOrder Int      @default(0)
+  updatedAt    DateTime @updatedAt
+
+  product Product @relation("Product_ProductPublic", fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([saleStartAt, saleEndAt])
+  @@index([displayOrder])
+}

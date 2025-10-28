@@ -5,8 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/lib/auth";
 import { OrderStatus } from "@/generated/prisma";
-
-type Ctx = { params: Promise<{ slug: string }> };
+import type { Prisma } from "@/generated/prisma";
 
 function parseKRW(v: FormDataEntryValue | null) {
   const s = String(v ?? "0").replace(/[^\d]/g, "");
@@ -18,9 +17,10 @@ const toDateOrNull = (s: string) => {
   const d = new Date(s);
   return Number.isNaN(d.getTime()) ? null : d;
 };
-
+type Ctx = { params: Promise<{ slug: string }> };
 export async function POST(request: NextRequest, { params }: Ctx) {
   const { slug } = await params;
+
   const userId = await requireUserId(request);
   const fd = await request.formData();
 
@@ -40,28 +40,36 @@ export async function POST(request: NextRequest, { params }: Ctx) {
     parseKRW(fd.get("total")) ||
     parseKRW(fd.get("price")) ||
     parseKRW(fd.get("totalCents"));
-  if (!amount)
+  if (!amount) {
     return NextResponse.json(
       { ok: false, code: "INVALID_AMOUNT" },
       { status: 400 }
     );
+  }
 
-  // 상품
-  const product = await prisma.product.findUnique({
-    where: { slug },
-    select: { id: true, name: true },
-  });
-  if (!product)
-    return NextResponse.json(
-      { ok: false, code: "PRODUCT_NOT_FOUND" },
-      { status: 404 }
-    );
-
-  // 표시명(폼 우선)
-  const productNameOverride = String(
+  // 상품 표시명 및 설명(없으면 기본값 채움)
+  const productNameFromForm = String(
     fd.get("productName") ?? fd.get("productLabel") ?? fd.get("product") ?? ""
   ).trim();
-  const productDisplay = productNameOverride || product.name;
+  const productDescFromForm = String(
+    fd.get("productDescription") ?? fd.get("description") ?? ""
+  ).trim();
+
+  // 상품 없으면 생성(upsert). description은 필수이므로 기본값 보장
+  const product = await prisma.product.upsert({
+    where: { slug },
+    update: {},
+    create: {
+      slug,
+      name: productNameFromForm || slug,
+      description: productDescFromForm || productNameFromForm || slug,
+      // ※ 스키마에 다른 필수 필드가 있다면 여기에서 기본값 추가
+    } satisfies Prisma.ProductCreateInput,
+    select: { id: true, name: true },
+  });
+
+  // 최종 표시명
+  const productDisplay = productNameFromForm || product.name;
 
   // 프로필 업데이트
   await prisma.user.update({
@@ -90,7 +98,7 @@ export async function POST(request: NextRequest, { params }: Ctx) {
       data: {
         userId,
         status: OrderStatus.PENDING,
-        totalCents: amount,
+        totalCents: amount, // 원 단위 합계. 스키마가 cents면 그대로 사용
         paidAt: null,
         paymentDueAt: due,
         contractNo: contractNumber,

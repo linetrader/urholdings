@@ -1,32 +1,23 @@
-//prisma/schema/ProductMetricDaily.prisma
-
 /// 상품 일별 스냅샷(리포팅/대시보드 � �용 테이블)
 /// - 1일 1� �코드 � �책: @@unique([productId, date])
 /// - date 기준은 "해당 집계가 대표하는 하루의 시작 시각"
-///   * 권장: UTC 00:00:00 (타임존 불일치 방지)
-///   * 만약 KST � � �이면: KST 자� �으로 일괄 � �장(서버에서 변환)
+/// * 권장: UTC 00:00:00 (타임존 불일치 방지)
+/// * 만약 KST � � �이면: KST 자� �으로 일괄 � �장(서버에서 변환)
 model ProductMetricDaily {
-  id String @id @default(uuid()) @db.Uuid
-
+  id           String   @id @default(uuid()) @db.Uuid
   /// 대상 상품
-  productId String  @db.Uuid
-  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
-
+  productId    String   @db.Uuid
   /// 스냅샷 � 짜(자� � 기준)
-  date DateTime // 예: 2025-10-01T00:00:00Z (UTC 자� �)
-
+  date         DateTime
   /// 집계 지표
-  totalBalance Decimal @db.Decimal(20, 2) // 총 운용잔액(표시용)
-  roi          Decimal @db.Decimal(9, 6) // 누� � 수익� (소수 6자리)
-
+  totalBalance Decimal  @db.Decimal(20, 2)
+  roi          Decimal  @db.Decimal(9, 6)
   /// 생성/갱�  시각(옵션이지만 권장)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  product      Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
 
-  /// 1일 1� �코드 보장
   @@unique([productId, date])
-  /// � 짜 역순 조회 최� �화
   @@index([date])
-  /// 자주 쓰는 패턴: 최근 N일 특� � 상품 조회
   @@index([productId, date])
 }

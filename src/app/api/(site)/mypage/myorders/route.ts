@@ -1,3 +1,4 @@
+//src/app/api/(site)/mypage/myorders/route.ts
 export const runtime = "nodejs";
 
 import { NextResponse } from "next/server";
@@ -114,10 +115,13 @@ export async function GET(req: Request) {
       id: o.id,
       datetime: o.createdAt.toISOString(), // 기존 포맷 유지
       product: o.items[0]?.productNameSnapshot ?? "(상품 없음)",
-      total: o.totalCents,
+      total: o.totalCents ?? 0,
       status: statusText,
       paymentDue: due.toISOString(), // 정확한 +48h
-      paidAt: o.paidAt ? o.paidAt.toISOString() : null,
+      // ✅ 승인=입금완료
+      approvedAt: o.approvedAt ? o.approvedAt.toISOString() : null,
+      // ✅ 구 UI 호환(입금완료 칸이 paidAt을 보던 경우)
+      paidAt: o.approvedAt ? o.approvedAt.toISOString() : null,
       memo: null as string | null,
       canCancel, // 👈 프론트에서 버튼 표시 용도
     };

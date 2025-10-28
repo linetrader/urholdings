@@ -37,6 +37,7 @@ export default async function CompletePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+
   const data = await load(slug);
 
   const contractNumber = data.contractNo ?? "-";

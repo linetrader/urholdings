@@ -1,0 +1,427 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/* ===== Enums ===== */
+enum BankAccountPurpose { USER_PAYOUT COMPANY_INTAKE ESCROW VIRTUAL }
+enum VerificationStatus { UNVERIFIED PENDING VERIFIED REJECTED }
+enum HistoryKind { DEPOSIT WITHDRAW PURCHASE }
+enum HistoryStatus { PENDING COMPLETED REJECTED }
+enum InquiryType { GENERAL BILLING TECH WITHDRAW DEPOSIT PRODUCT OTHER }
+enum InquiryStatus { OPEN IN_PROGRESS RESOLVED REJECTED }
+enum AttachmentStatus { ACTIVE SOFT_DELETED }
+enum ScanStatus { PENDING PASSED FAILED }
+enum MarketingChannel { EMAIL SMS PUSH TELEMARKETING OTHER }
+enum OrderStatus { PENDING APPROVED REJECTED CANCELED }
+enum WithdrawStatus { PENDING APPROVED REJECTED CANCELED COMPLETED }
+enum PositionStatus { ACTIVE CONTRACT_EXPIRED STOPPED CLOSED }
+
+/* ===== Models ===== */
+
+model BankAccount {
+  id                 String             @id @default(uuid()) @db.Uuid
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  userId             String?            @db.Uuid
+  ownerType          String             @default("USER")
+  purpose            BankAccountPurpose @default(USER_PAYOUT)
+  bankName           String
+  bankCode           String?
+  accountNumber      String
+  holderName         String
+  maskedNumber       String?
+  last4              String?
+  country            String             @default("KR")
+  currency           String             @default("KRW")
+  isDefault          Boolean            @default(false)
+  isActive           Boolean            @default(true)
+  deletedAt          DateTime?
+  verificationStatus VerificationStatus @default(UNVERIFIED)
+  verifiedAt         DateTime?
+  verifiedBy         String?
+  verificationRef    String?
+  metadata           Json?
+  user               User?              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, accountNumber])
+  @@index([userId, isDefault])
+  @@index([bankCode, accountNumber])
+}
+
+model History {
+  id           String        @id @default(uuid()) @db.Uuid
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  userId       String        @db.Uuid
+  productId    String?       @db.Uuid
+  kind         HistoryKind
+  status       HistoryStatus @default(PENDING)
+  amount       Decimal       @db.Decimal(20, 2)
+  quantity     Decimal?      @db.Decimal(38, 18)
+  currency     String?
+  assetSymbol  String?
+  externalRef  String?
+  memo         String?
+  rejectReason String?
+  requestedAt  DateTime      @default(now())
+  processedAt  DateTime?
+  product      Product?      @relation(fields: [productId], references: [id])
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([productId, createdAt])
+  @@index([externalRef])
+}
+
+model Inquiry {
+  id          String        @id @default(uuid()) @db.Uuid
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  userId      String?       @db.Uuid
+  type        InquiryType
+  status      InquiryStatus @default(OPEN)
+  authorName  String
+  phone       String
+  title       String
+  body        String
+  assigneeId  String?       @db.Uuid
+  user        User?         @relation(fields: [userId], references: [id])
+  attachments InquiryAttachment[]
+
+  @@index([userId, createdAt])
+}
+
+model InquiryAttachment {
+  id             String           @id @default(uuid()) @db.Uuid
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  inquiryId      String           @db.Uuid
+  fileName       String
+  fileUrl        String
+  fileSize       Int?
+  mimeType       String?
+  checksumSHA256 String?
+  status         AttachmentStatus @default(ACTIVE)
+  isInline       Boolean          @default(false)
+  scanStatus     ScanStatus       @default(PENDING)
+  scannedAt      DateTime?
+  uploaderUserId String?          @db.Uuid
+  inquiry        Inquiry          @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  uploader       User?            @relation(fields: [uploaderUserId], references: [id])
+
+  @@index([inquiryId])
+}
+
+model MarketingConsent {
+  id            String    @id @default(uuid()) @db.Uuid
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  userId        String    @db.Uuid
+  policyVersion String
+  channel       MarketingChannel?
+  consented     Boolean
+  consentedAt   DateTime  @default(now())
+  ipAddress     String?
+  userAgent     String?
+  locale        String?
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, policyVersion, channel])
+  @@index([userId, policyVersion])
+  @@index([createdAt])
+}
+
+model Order {
+  id              String      @id @default(uuid()) @db.Uuid
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  userId          String      @db.Uuid
+  status          OrderStatus @default(PENDING)
+  totalCents      Int
+  paidAt          DateTime?
+  paymentDueAt    DateTime    @default(dbgenerated("(now() + '48:00:00'::interval)"))
+  idempotencyKey  String?     @unique
+  contractNo      String      @unique
+  contractDate    DateTime
+  completedAt     DateTime?
+  nameSnapshot    String
+  birthSnapshot   DateTime
+  emailSnapshot   String
+  phoneSnapshot   String
+  addressSnapshot String
+  signatureSvg    String?
+  signatureHash   String?
+  approvedAt      DateTime?
+  approvedBy      String?
+  paidBy          String?
+  rejectReason    String?
+  cancelAt        DateTime?
+  cancelBy        String?
+  cancelYn        Boolean     @default(false)
+  user            User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  documents       OrderDocument[]
+  items           OrderItem[]
+
+  @@index([userId, createdAt])
+  @@index([approvedAt])
+  @@index([contractDate])
+  @@index([contractNo])
+}
+
+model OrderItem {
+  id                  String   @id @default(uuid()) @db.Uuid
+  createdAt           DateTime @default(now())
+  orderId             String   @db.Uuid
+  productId           String   @db.Uuid
+  productNameSnapshot String
+  quantity            Int
+  unitPriceCents      Int
+  order               Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product             Product  @relation(fields: [productId], references: [id])
+
+  @@unique([orderId, productId])
+  @@index([orderId])
+  @@index([productId])
+}
+
+model OrderDocument {
+  id           String   @id @default(uuid()) @db.Uuid
+  createdAt    DateTime @default(now())
+  orderId      String   @db.Uuid
+  fileUrl      String
+  storageKey   String?
+  mimeType     String   @default("application/pdf")
+  fileSize     Int?
+  sha256       String?
+  versionLabel String?
+  signedAt     DateTime?
+  order        Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, createdAt])
+}
+
+model Product {
+  id           String   @id @default(uuid()) @db.Uuid
+  slug         String   @unique @db.VarChar(64)
+  name         String   @unique
+  description  String
+  isActive     Boolean  @default(true)
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  canWithdraw  Boolean  @default(true)
+  unit         String   @default("KRW") @db.VarChar(8)
+
+  histories        History[]
+  OrderItem        OrderItem[]
+  metrics          ProductMetricDaily[]
+  yieldTiers       ProductYieldTier[]
+  positions        UserPosition[]
+  withdrawRequests WithdrawRequest[] @relation("ProductWithdrawRequests")
+
+  public ProductPublic? @relation("Product_ProductPublic")
+
+  @@index([isActive, displayOrder])
+  @@index([createdAt])
+}
+
+model ProductMetricDaily {
+  id           String   @id @default(uuid()) @db.Uuid
+  productId    String   @db.Uuid
+  date         DateTime
+  totalBalance Decimal  @db.Decimal(20, 2)
+  roi          Decimal  @db.Decimal(9, 6)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  product      Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, date])
+  @@index([date])
+  @@index([productId, date])
+}
+
+model ProductPublic {
+  productId    String   @id @db.Uuid
+  shortDesc    String   @db.VarChar(255)
+  longDesc     String
+  aprBps       Int
+  minAmount    Int
+  saleStartAt  DateTime
+  saleEndAt    DateTime
+  thumbnailUrl String
+  targetAmount Int      @default(0)
+  raisedAmount Int      @default(0)
+  displayOrder Int      @default(0)
+  updatedAt    DateTime @updatedAt
+
+  product Product @relation("Product_ProductPublic", fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([saleStartAt, saleEndAt])
+  @@index([displayOrder])
+}
+
+model ProductYieldTier {
+  id        String  @id @default(uuid()) @db.Uuid
+  productId String  @db.Uuid
+  minDays   Int
+  aprBps    Int
+  priority  Int     @default(0)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, minDays])
+  @@index([productId, minDays, priority])
+}
+
+model SupportInquiry {
+  id        String        @id @default(uuid()) @db.Uuid
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  userId    String        @db.Uuid
+  type      InquiryType
+  status    InquiryStatus @default(OPEN)
+  phone     String
+  email     String
+  writer    String
+  title     String
+  content   String
+  ipAddress String?
+  userAgent String?
+  files     SupportFile[]
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model SupportFile {
+  id             String         @id @default(uuid()) @db.Uuid
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  inquiryId      String         @db.Uuid
+  path           String
+  name           String
+  mime           String
+  size           Int
+  scanStatus     ScanStatus     @default(PENDING)
+  scannedAt      DateTime?
+  checksumSHA256 String?
+  inquiry        SupportInquiry @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+
+  @@index([inquiryId])
+}
+
+model User {
+  id                 String              @id @default(uuid()) @db.Uuid
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  email              String              @unique
+  role               String              @default("user")
+  passwordHash       String
+  name               String
+  phone              String              @unique
+  marketingOptIn     Boolean             @default(false)
+  emailVerifiedAt    DateTime?
+  phoneVerifiedAt    DateTime?
+  dob                DateTime?           @db.Date
+  address            String?
+  addressDetail      String?
+  postcode           String?
+  referralCode       String              @unique
+  referrerId         String?             @db.Uuid
+  deletedAt          DateTime?
+  bankAccounts       BankAccount[]
+  histories          History[]
+  inquiries          Inquiry[]
+  InquiryAttachment  InquiryAttachment[]
+  marketingConsents  MarketingConsent[]
+  Order              Order[]
+  SupportInquiry     SupportInquiry[]
+  referrer           User?               @relation("UserReferrals", fields: [referrerId], references: [id])
+  referees           User[]              @relation("UserReferrals")
+  positions          UserPosition[]
+  withdrawDailyStats WithdrawDailyStat[] @relation("UserWithdrawDailyStats")
+  withdrawRequests   WithdrawRequest[]   @relation("UserWithdrawRequests")
+
+  @@index([createdAt])
+  @@index([phone])
+  @@index([dob])
+}
+
+model UserPosition {
+  id            String        @id @default(uuid()) @db.Uuid
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  userId        String        @db.Uuid
+  productId     String        @db.Uuid
+  quantity      Decimal       @db.Decimal(38, 18)
+  amount        Decimal       @db.Decimal(20, 2)
+  startDate     DateTime
+  endDate       DateTime
+  status        PositionStatus @default(ACTIVE)
+  haltedAt      DateTime?
+  closedAt      DateTime?
+  accruedKrw    Int           @default(0)
+  availableKrw  Int           @default(0)
+  lastAccruedAt DateTime      @default(now())
+  product       Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  withdrawRequests WithdrawRequest[]
+
+  @@unique([userId, productId])
+  @@index([userId])
+  @@index([productId])
+  @@index([endDate])
+}
+
+model WithdrawDailyStat {
+  id        String   @id
+  userId    String   @db.Uuid
+  yyyymmdd  String
+  count     Int      @default(0)
+  updatedAt DateTime @updatedAt
+  user      User     @relation("UserWithdrawDailyStats", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, yyyymmdd])
+  @@index([userId])
+}
+
+model WithdrawRequest {
+  id         String         @id @default(uuid())
+  userId     String         @db.Uuid
+  productId  String         @db.Uuid
+  positionId String         @db.Uuid
+
+  unit       String
+  amount     Int
+  fee        Int
+  receive    Int
+  bank       String
+  account    String
+  holder     String
+
+  status     WithdrawStatus @default(PENDING)
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+  approvedAt DateTime?
+  rejectedAt DateTime?
+  canceledAt DateTime?
+  completedAt DateTime?
+
+  beforeAmount Decimal? @db.Decimal(20, 2)
+  afterAmount  Decimal? @db.Decimal(20, 2)
+
+  product   Product      @relation("ProductWithdrawRequests", fields: [productId], references: [id])
+  user      User         @relation("UserWithdrawRequests", fields: [userId], references: [id], onDelete: Cascade)
+  position  UserPosition @relation(fields: [positionId], references: [id])
+
+  @@index([userId, createdAt])
+  @@index([productId, status])
+  @@index([approvedAt])
+  @@index([completedAt])
+  @@index([positionId, status])
+}

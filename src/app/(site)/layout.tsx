@@ -1,3 +1,6 @@
+// src/app/(site)/layout.tsx
+"use client";
+
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -7,7 +10,7 @@ import CalcButton from "@/components/CalcButton";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import ClientChatMount from "@/components/ClientChatMount";
 
-export default async function SiteLayout({
+export default function SiteLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -26,7 +29,13 @@ export default async function SiteLayout({
 
       {/* 전역 모달/포탈 마운트 및 확인 다이얼로그 */}
       <ClientChatMount />
-      <ConfirmDialog />
+      <ConfirmDialog
+        open={false}
+        title=""
+        message=""
+        onCancel={() => {}}
+        onConfirm={() => {}}
+      />
     </>
   );
 }

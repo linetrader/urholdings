@@ -1,0 +1,11 @@
+model WithdrawDailyStat {
+  id        String   @id
+  userId    String   @db.Uuid
+  yyyymmdd  String
+  count     Int      @default(0)
+  updatedAt DateTime @updatedAt
+  user      User     @relation("UserWithdrawDailyStats", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, yyyymmdd])
+  @@index([userId])
+}

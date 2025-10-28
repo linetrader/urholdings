@@ -4,14 +4,9 @@ export const runtime = "nodejs";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/lib/auth";
-import {
-  PDFDocument,
-  StandardFonts,
-  rgb,
-  PDFFont,
-  Page,
-  PageSizes,
-} from "pdf-lib";
+import { PDFDocument, StandardFonts, rgb, PDFFont, PageSizes } from "pdf-lib";
+import path from "path";
+import type { PDFPage } from "pdf-lib"; // ← 추가
 import fontkit from "@pdf-lib/fontkit";
 import fs from "fs/promises";
 import sharp from "sharp";
@@ -74,8 +69,9 @@ function wrapByWidth(
 
 export async function GET(
   req: Request,
-  _ctx: { params: Promise<{ orderId: string }> } // 쿼리 사용
+  _ctx: { params: Promise<{ orderId: string }> }
 ) {
+  void _ctx; // 사용 처리
   // 1) 인증
   const userId = await requireUserId(req);
 
@@ -106,14 +102,22 @@ export async function GET(
   const pdf = await PDFDocument.create();
   pdf.registerFontkit(fontkit);
 
-  // 4-1) 폰트 로딩 (NotoSansKR 실패 시 Helvetica)
+  // 4-1) 폰트 로딩
+  // 4-1) 폰트 로딩: 정적 TTF 사용, 실패해도 다운로드는 되게 처리
   let font: PDFFont;
   try {
-    const bytes = await fs.readFile(
-      "public/fonts/NotoSansKR-VariableFont_wght.ttf"
+    const fontPath = path.join(
+      process.cwd(),
+      "public",
+      "fonts",
+      "NotoSansKR-Regular.ttf"
     );
-    font = await pdf.embedFont(bytes, { subset: true });
-  } catch {
+    await fs.access(fontPath); // 존재 확인
+    const bytes = await fs.readFile(fontPath);
+    font = await pdf.embedFont(bytes, { subset: false }); // ← CJK는 false가 안정적
+  } catch (e) {
+    console.error("[PDF] font load/embed error:", e);
+    // 임시 폴백(한글 렌더는 틀어질 수 있으나 다운로드는 보장)
     font = await pdf.embedFont(StandardFonts.Helvetica);
   }
 
@@ -129,10 +133,14 @@ export async function GET(
 
   // 6) 본문 원문
   const contractText = `
-본 계약은 투자자(이하 "조합원")와 김명한(이하 "업무집행자")이 상호 신뢰와 협력을 바탕으로 「벤처투자 촉진에 관한 법률」 제19조 및 관련 법령에 의거하여 49인 이하의 사적 투자조합(이하 "조합")을 설립하고, 공동 출자에 따른 투자활동 및 권리·의무의 사항을 규정함을 목적으로 다음과 같이 체결한다.
+본 계약은 투자자(이하 "조합원")와 김명한(이하 "업무집행자")이 상호 신뢰와 협력을 바탕으로 
+「벤처투자 촉진에 관한 법률」 제19조 및 관련 법령에 의거하여 
+49인 이하의 사적 투자조합(이하 "조합")을 설립하고, 
+공동 출자에 따른 투자활동 및 권리·의무의 사항을 규정함을 목적으로 다음과 같이 체결한다.
 
 제1조 (목적)
-본 계약은 조합원과 업무집행자 간의 권리와 의무를 명확히 하고, 투자조합 활동을 규정함을 목적으로 한다.
+본 계약은 조합원과 업무집행자 간의 권리와 의무를 명확히 하고, 
+투자조합 활동을 규정함을 목적으로 한다.
 
 제2조 (투자금)
 조합원은 최소 100만원 이상을 투자하며, 최대 한도는 없다.
@@ -158,7 +166,7 @@ export async function GET(
 상품: ${o.items[0]?.productNameSnapshot ?? "(상품 없음)"}`.trim();
 
   // 7) 페이지 시작
-  let page: Page = pdf.addPage(A4);
+  let page: PDFPage = pdf.addPage(A4);
   let { width, height } = page.getSize();
   let cursorY = height - margin;
 
@@ -206,10 +214,22 @@ export async function GET(
     cursorY -= lineHeight;
   }
 
-  // 9) 마지막 페이지 서명 영역
+  // 9) 마지막 페이지 서명 영역 ★여기부터 교체
   const sigW = 160;
   const sigH = 60;
-  const sigY = Math.max(margin + 90, cursorY - 30);
+  const sigCaptionH = 16; // 캡션 텍스트 높이
+  const sigPadding = 24; // 이미지-캡션 간격
+  const sigBlockHeight = sigH + sigPadding + sigCaptionH;
+
+  // 남은 공간이 서명 블록보다 작으면 새 페이지로 이동
+  if (cursorY - sigBlockHeight < margin + 40) {
+    page = pdf.addPage(A4);
+    ({ width, height } = page.getSize());
+    cursorY = height - margin;
+  }
+
+  // 서명 Y를 하단에 고정해 본문과 확실히 분리
+  const sigY = margin + 110; // 더 내리고 싶으면 수치만 줄이세요(예: +90)
 
   // 대표 서명(선택)
   try {
@@ -229,7 +249,7 @@ export async function GET(
       color: BLACK,
     });
   } catch {
-    // optional
+    /* optional */
   }
 
   // 사용자 서명
@@ -248,7 +268,7 @@ export async function GET(
       } else {
         page.drawText("서명: 지원하지 않는 형식", {
           x: margin,
-          y: sigY + 10,
+          y: sigY + sigH + 6,
           size: 10,
           font,
           color: BLACK,
@@ -257,7 +277,7 @@ export async function GET(
     } catch {
       page.drawText("서명 이미지 처리 오류", {
         x: margin,
-        y: sigY + 10,
+        y: sigY + sigH + 6,
         size: 10,
         font,
         color: BLACK,
@@ -266,14 +286,14 @@ export async function GET(
   } else {
     page.drawText("서명: (등록된 서명이 없습니다)", {
       x: margin,
-      y: sigY + 10,
+      y: sigY + sigH + 6,
       size: 10,
       font,
       color: BLACK,
     });
   }
 
-  // 서명 캡션
+  // 서명 캡션(좌측: 조합원, 우측: 대표)
   page.drawText(`조합원: ${o.nameSnapshot ?? "(성명)"}`, {
     x: margin,
     y: sigY - 14,

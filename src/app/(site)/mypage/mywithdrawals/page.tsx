@@ -1,6 +1,6 @@
-// 서버 컴포넌트 (껍데기)
-import MyProductsClient from "./MyProductsClient";
+// src/app/(site)/mypage/mywithdrawals/page.tsx
+import Mywithdrawals from "./Mywithdrawals";
 
 export default function Page() {
-  return <MyProductsClient />;
+  return <Mywithdrawals />;
 }

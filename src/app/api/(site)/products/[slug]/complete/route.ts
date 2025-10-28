@@ -1,60 +1,81 @@
+// src/app/api/products/[slug]/complete/route.ts
 export const runtime = "nodejs";
 
-import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
+import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireUserId } from "@/lib/auth";
 
-type Ctx = { params: Promise<{ slug: string }> };
+type CookiePayload = {
+  orderId?: string;
+  contractNumber?: string;
+  product?: string;
+  amount?: number;
+  completedAt?: string;
+};
 
-export async function GET(_req: Request, { params }: Ctx) {
+type HasApprovedAt = { approvedAt?: Date | null };
+
+function hasApprovedAt(v: unknown): v is HasApprovedAt {
+  return typeof v === "object" && v !== null && "approvedAt" in v;
+}
+
+export async function GET(
+  req: NextRequest,
+  { params }: { params: Promise<{ slug: string }> }
+) {
   const { slug } = await params;
-  const userId = await requireUserId();
 
-  // 1) 쿠키 우선
-  const jar = await cookies();
-  const raw = jar.get(`last_complete_${slug}`)?.value;
-  if (raw) {
-    try {
-      const v = JSON.parse(raw);
-      return NextResponse.json({
-        ok: true,
-        contractNo: v.contractNumber,
-        product: v.product,
-        amount: v.amount,
-        completedAt: v.completedAt,
-      });
-    } catch {}
+  const raw = req.cookies.get(`last_complete_${slug}`)?.value ?? "";
+  let fromCookie: CookiePayload | null = null;
+  try {
+    fromCookie = raw ? (JSON.parse(raw) as CookiePayload) : null;
+  } catch {
+    fromCookie = null;
   }
 
-  // 2) DB 폴백
-  const product = await prisma.product.findUnique({
-    where: { slug },
-    select: { id: true, name: true },
-  });
-  if (!product)
-    return NextResponse.json(
-      { ok: false, code: "PRODUCT_NOT_FOUND" },
-      { status: 404 }
-    );
+  let completedAtIso: string | undefined;
+  let contractNo: string | undefined;
+  let productName: string | undefined;
+  let amount: number | undefined;
 
-  const item = await prisma.orderItem.findFirst({
-    where: { productId: product.id, order: { userId } },
-    orderBy: { createdAt: "desc" },
-    include: { order: true },
-  });
-  if (!item)
-    return NextResponse.json(
-      { ok: false, code: "ORDER_NOT_FOUND" },
-      { status: 404 }
-    );
+  if (fromCookie?.orderId) {
+    const o = await prisma.order.findFirst({
+      where: { id: fromCookie.orderId },
+      include: { items: { include: { product: true } } },
+    });
+
+    if (o) {
+      const approvedAt = hasApprovedAt(o) ? o.approvedAt ?? null : null;
+      const ts = o.completedAt ?? approvedAt ?? o.contractDate ?? o.createdAt;
+      completedAtIso = ts ? ts.toISOString() : undefined;
+
+      contractNo = o.contractNo ?? fromCookie.contractNumber;
+
+      const firstItem = o.items?.[0];
+      productName =
+        firstItem?.productNameSnapshot ??
+        firstItem?.product?.name ??
+        fromCookie.product;
+
+      const unitPrice =
+        typeof firstItem?.unitPriceCents === "number"
+          ? firstItem.unitPriceCents
+          : undefined;
+      amount =
+        unitPrice ??
+        (typeof o.totalCents === "number" ? o.totalCents : fromCookie.amount);
+    }
+  }
+
+  contractNo = contractNo ?? fromCookie?.contractNumber;
+  productName = productName ?? fromCookie?.product;
+  amount = amount ?? fromCookie?.amount;
+  completedAtIso = completedAtIso ?? fromCookie?.completedAt;
 
   return NextResponse.json({
     ok: true,
-    contractNo: item.order.contractNo,
-    product: item.productNameSnapshot ?? product.name,
-    amount: item.order.totalCents,
-    completedAt:
-      (item.order.completedAt ?? item.order.createdAt).toISOString() ?? null,
+    contractNo: contractNo ?? null,
+    product: productName ?? null,
+    amount: amount ?? null,
+    completedAt: completedAtIso ?? null,
   });
 }

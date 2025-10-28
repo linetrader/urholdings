@@ -1,37 +1,96 @@
-// prisma/schema/base.prisma
-// Prisma 스키마 기본 파일입니다.
-// 각 블록의 의미를 한 줄씩 주석으로 설명했습니다.
-
-/// ----- Prisma Client 생성 설� � -----
-/// 이 블록은 `prisma generate` 시 코드로 쓰일 클라이언트를 어떤 방식으로 만들지 지� �합니다.
 generator client {
-  provider = "prisma-client-js" // 어떤 클라이언트를 생성� 지: JS/TS에서 쓰는 Prisma Client
-  output   = "../../src/generated/prisma" // 생성된 클라이언트가 � �장�  경로(프로� �트 구조에 맞게 변경 가능)
+  provider = "prisma-client-js"
+  output   = "../../src/generated/prisma"
 }
 
-/// ----- 데이터소스(실� � DB 연결) 설� � -----
-/// Prisma가 연결�  실� � 데이터� 이스를 � �의합니다.
 datasource db {
-  provider = "postgresql" // 사용하는 DB 엔진: 여기서는 PostgreSQL
-  url      = env("DATABASE_URL") // .env에 있는 연결 문자열을 사용
-  // 예시(.env):
-  // DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DBNAME?schema=public"
-  //
-  // 참� :
-  // - 로컬 개발:        postgresql://postgres:postgres@localhost:5432/mydb?schema=public
-  // - 클라우드(예: RDS): postgresql://user:pass@my-rds.ap-northeast-2.rds.amazonaws.com:5432/mydb?schema=public
-  // - 커넥션 풀링 필요 시(예: pgbouncer) 해당 엔드포인트로 교체
-  //
-  // 마이그� �이션 시 Shadow DB가 필요하면 다음처럼 설� �(.env):
-  // SHADOW_DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/SHADOW_DB?schema=public"
-  // 그리�  migrate 명� �에 --schema 또는 환경변수로 지� � 가능
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
-/// ----- 성능 관� � 참� (� 택) -----
-/// Prisma Accelerate는 서버리스/엣지 환경에서 연결 관리 최� �화에 도움.
-/// CLI: npx prisma accelerate init
-/// 사용하지 않아도 기본 동작에는 문� � 없음.
+/**
+ * ===== Enums =====
+ */
+enum BankAccountPurpose {
+  USER_PAYOUT
+  COMPANY_INTAKE
+  ESCROW
+  VIRTUAL
+}
 
-// 여기 아래부터 enum과 model을 추가해 나가시면 됩니다.
-// enum Example { A B }
-// model Example { id String @id @default(uuid()) }
+enum VerificationStatus {
+  UNVERIFIED
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum HistoryKind {
+  DEPOSIT
+  WITHDRAW
+  PURCHASE
+}
+
+enum HistoryStatus {
+  PENDING
+  COMPLETED
+  REJECTED
+}
+
+enum InquiryType {
+  GENERAL
+  BILLING
+  TECH
+  WITHDRAW
+  DEPOSIT
+  PRODUCT
+  OTHER
+}
+
+enum InquiryStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  REJECTED
+}
+
+enum AttachmentStatus {
+  ACTIVE
+  SOFT_DELETED
+}
+
+enum ScanStatus {
+  PENDING
+  PASSED
+  FAILED
+}
+
+enum MarketingChannel {
+  EMAIL
+  SMS
+  PUSH
+  TELEMARKETING
+  OTHER
+}
+
+enum OrderStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELED
+}
+
+enum WithdrawStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELED
+  COMPLETED
+}
+
+enum PositionStatus {
+  ACTIVE
+  CONTRACT_EXPIRED
+  STOPPED
+  CLOSED
+}

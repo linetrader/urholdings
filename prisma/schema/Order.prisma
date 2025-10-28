@@ -1,55 +1,34 @@
-// prisma/schema/Order.prisma
-
 model Order {
-  id          String   @id @default(uuid()) @db.Uuid
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  // 소유자
-  userId      String   @db.Uuid
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  // 상태/금액/기한
-  status       OrderStatus @default(PENDING)
-  totalCents   Int
-  paidAt       DateTime?
-  paidBy       String?                                // 입금확인 처리자
-  paymentDueAt DateTime    @default(dbgenerated("(now() + interval '48 hours')"))
-
-  // 승인/반려 메타
-  approvedAt   DateTime?
-  approvedBy   String?
-  rejectReason String?
-
-
-  //  취소 관련 필드 (신규 추가)
-  cancelYn     Boolean   @default(false)              // 취소 여부
-  cancelAt     DateTime?                             // 취소 시각
-  cancelBy     String?                               // 취소 처리자 ID (관리자 or 사용자)
-
-  // 계약 스냅샷
-  contractNo    String   @unique
-  contractDate  DateTime
-  completedAt   DateTime?
-
+  id              String          @id @default(uuid()) @db.Uuid
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  userId          String          @db.Uuid
+  status          OrderStatus     @default(PENDING)
+  totalCents      Int
+  paidAt          DateTime?
+  paymentDueAt    DateTime        @default(dbgenerated("(now() + '48:00:00'::interval)"))
+  idempotencyKey  String?         @unique
+  contractNo      String          @unique
+  contractDate    DateTime
+  completedAt     DateTime?
   nameSnapshot    String
   birthSnapshot   DateTime
   emailSnapshot   String
   phoneSnapshot   String
   addressSnapshot String
+  signatureSvg    String?
+  signatureHash   String?
+  approvedAt      DateTime?
+  approvedBy      String?
+  paidBy          String?
+  rejectReason    String?
+  cancelAt        DateTime?
+  cancelBy        String?
+  cancelYn        Boolean         @default(false)
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  documents       OrderDocument[]
+  items           OrderItem[]
 
-  // 서명
-  signatureSvg   String?
-  signatureHash  String?
-
-  // 중복 방지
-  idempotencyKey String? @unique
-
-  // 관계
-  items      OrderItem[]
-  documents  OrderDocument[]
-
-  // 인덱스
   @@index([status, paymentDueAt])
   @@index([userId, createdAt])
   @@index([approvedAt])
@@ -57,17 +36,16 @@ model Order {
   @@index([contractNo])
 }
 
-
 model OrderItem {
   id                  String   @id @default(uuid()) @db.Uuid
   createdAt           DateTime @default(now())
   orderId             String   @db.Uuid
-  order               Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
   productId           String   @db.Uuid
-  product             Product  @relation(fields: [productId], references: [id])
   productNameSnapshot String
   quantity            Int
   unitPriceCents      Int
+  order               Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product             Product  @relation(fields: [productId], references: [id])
 
   @@unique([orderId, productId])
   @@index([orderId])
@@ -75,18 +53,17 @@ model OrderItem {
 }
 
 model OrderDocument {
-  id          String   @id @default(uuid()) @db.Uuid
-  createdAt   DateTime @default(now())
-  orderId     String   @db.Uuid
-  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  fileUrl     String
-  storageKey  String?
-  mimeType    String   @default("application/pdf")
-  fileSize    Int?
-  sha256      String?
+  id           String    @id @default(uuid()) @db.Uuid
+  createdAt    DateTime  @default(now())
+  orderId      String    @db.Uuid
+  fileUrl      String
+  storageKey   String?
+  mimeType     String    @default("application/pdf")
+  fileSize     Int?
+  sha256       String?
   versionLabel String?
-  signedAt    DateTime?
+  signedAt     DateTime?
+  order        Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
 
   @@index([orderId, createdAt])
 }
-

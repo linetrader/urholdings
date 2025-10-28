@@ -1,41 +1,42 @@
-import type { DealStatus, DealType } from "./types";
+// /src/app/(site)/mypage/mywithdrawals/utils.ts
 
-export const STATUS_ALL = ["완료", "진행중", "취소"] as const;
-export const TYPE_ALL = ["입금", "출금"] as const;
-
-export function isStatus(x: string): x is DealStatus {
-  return (STATUS_ALL as readonly string[]).includes(x);
+/** 1234567 → "1,234,567원" */
+export function formatKRW(n: number | string | null | undefined): string {
+  const v =
+    typeof n === "number"
+      ? n
+      : typeof n === "string"
+      ? Number(n.replace?.(/[,_ ]/g, "") ?? n)
+      : 0;
+  const safe = Number.isFinite(v) ? v : 0;
+  return `${safe.toLocaleString("ko-KR")}원`;
 }
-export function isType(x: string): x is DealType {
-  return (TYPE_ALL as readonly string[]).includes(x);
-}
+/** 날짜 + 시간 포맷 (예: 2025.10.10.\n오전 11:51:35) */
+export function formatDateTime(input?: string | Date) {
+  if (!input) return "";
+  const raw =
+    input instanceof Date
+      ? input.toISOString()
+      : String(input).trim().replace(" ", "T");
+  const hasTZ = /[zZ]$|[+-]\d{2}:\d{2}$/.test(raw);
+  const d = new Date(hasTZ ? raw : `${raw}Z`);
+  if (Number.isNaN(d.getTime())) return "";
 
-export function formatKRW(n: number) {
-  const sign = n < 0 ? "-" : "";
-  const v = Math.abs(n);
-  return `${sign}₩${v.toLocaleString("ko-KR")}`;
-}
+  const parts = new Intl.DateTimeFormat("ko-KR", {
+    timeZone: "Asia/Seoul",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+  }).formatToParts(d);
 
-function pad(n: number) {
-  return n.toString().padStart(2, "0");
-}
-
-function toAmPm(h24: number) {
-  const ampm = h24 >= 12 ? "오후" : "오전";
-  const h12 = ((h24 + 11) % 12) + 1;
-  return { ampm, h12 };
-}
-
-export function formatDateTime(s: string) {
-  const [date, time = "00:00:00"] = s.replace("T", " ").split(" ");
-  const [Y, M, D] = date.split("-");
-  const [rawH, mm, ss] = time.split(":").map(Number);
-  const { ampm, h12 } = toAmPm(rawH);
-  return `${Y}. ${M}. ${D}. ${ampm} ${pad(h12)}:${pad(mm)}:${pad(ss)}`;
-}
-
-/** datetime-local 종료일 끝까지 포함 */
-export function addEndOfDay(dtLocal: string) {
-  if (dtLocal.includes("T")) return dtLocal;
-  return `${dtLocal}T23:59`;
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
+  const date = `${get("year")}.${get("month")}.${get("day")}.`;
+  const time = `${get("dayPeriod")} ${get("hour")}:${get("minute")}:${get(
+    "second"
+  )}`;
+  return `${date}\n${time}`;
 }

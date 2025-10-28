@@ -68,6 +68,16 @@ export type Product = $Result.DefaultSelection<Prisma.$ProductPayload>
  */
 export type ProductMetricDaily = $Result.DefaultSelection<Prisma.$ProductMetricDailyPayload>
 /**
+ * Model ProductPublic
+ * 
+ */
+export type ProductPublic = $Result.DefaultSelection<Prisma.$ProductPublicPayload>
+/**
+ * Model ProductYieldTier
+ * 
+ */
+export type ProductYieldTier = $Result.DefaultSelection<Prisma.$ProductYieldTierPayload>
+/**
  * Model SupportInquiry
  * � 객센터 문의
  */
@@ -84,9 +94,19 @@ export type SupportFile = $Result.DefaultSelection<Prisma.$SupportFilePayload>
 export type User = $Result.DefaultSelection<Prisma.$UserPayload>
 /**
  * Model UserPosition
- * 사용자별 상품 보�  잔� (� � �-상품 1행 집계 테이블)
+ * 
  */
 export type UserPosition = $Result.DefaultSelection<Prisma.$UserPositionPayload>
+/**
+ * Model WithdrawDailyStat
+ * 
+ */
+export type WithdrawDailyStat = $Result.DefaultSelection<Prisma.$WithdrawDailyStatPayload>
+/**
+ * Model WithdrawRequest
+ * 
+ */
+export type WithdrawRequest = $Result.DefaultSelection<Prisma.$WithdrawRequestPayload>
 
 /**
  * Enums
@@ -190,6 +210,27 @@ export const OrderStatus: {
 
 export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
 
+
+export const WithdrawStatus: {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELED: 'CANCELED',
+  COMPLETED: 'COMPLETED'
+};
+
+export type WithdrawStatus = (typeof WithdrawStatus)[keyof typeof WithdrawStatus]
+
+
+export const PositionStatus: {
+  ACTIVE: 'ACTIVE',
+  CONTRACT_EXPIRED: 'CONTRACT_EXPIRED',
+  STOPPED: 'STOPPED',
+  CLOSED: 'CLOSED'
+};
+
+export type PositionStatus = (typeof PositionStatus)[keyof typeof PositionStatus]
+
 }
 
 export type BankAccountPurpose = $Enums.BankAccountPurpose
@@ -231,6 +272,14 @@ export const MarketingChannel: typeof $Enums.MarketingChannel
 export type OrderStatus = $Enums.OrderStatus
 
 export const OrderStatus: typeof $Enums.OrderStatus
+
+export type WithdrawStatus = $Enums.WithdrawStatus
+
+export const WithdrawStatus: typeof $Enums.WithdrawStatus
+
+export type PositionStatus = $Enums.PositionStatus
+
+export const PositionStatus: typeof $Enums.PositionStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -451,6 +500,26 @@ export class PrismaClient<
   get productMetricDaily(): Prisma.ProductMetricDailyDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.productPublic`: Exposes CRUD operations for the **ProductPublic** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProductPublics
+    * const productPublics = await prisma.productPublic.findMany()
+    * ```
+    */
+  get productPublic(): Prisma.ProductPublicDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.productYieldTier`: Exposes CRUD operations for the **ProductYieldTier** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProductYieldTiers
+    * const productYieldTiers = await prisma.productYieldTier.findMany()
+    * ```
+    */
+  get productYieldTier(): Prisma.ProductYieldTierDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.supportInquiry`: Exposes CRUD operations for the **SupportInquiry** model.
     * Example usage:
     * ```ts
@@ -489,6 +558,26 @@ export class PrismaClient<
     * ```
     */
   get userPosition(): Prisma.UserPositionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.withdrawDailyStat`: Exposes CRUD operations for the **WithdrawDailyStat** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more WithdrawDailyStats
+    * const withdrawDailyStats = await prisma.withdrawDailyStat.findMany()
+    * ```
+    */
+  get withdrawDailyStat(): Prisma.WithdrawDailyStatDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.withdrawRequest`: Exposes CRUD operations for the **WithdrawRequest** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more WithdrawRequests
+    * const withdrawRequests = await prisma.withdrawRequest.findMany()
+    * ```
+    */
+  get withdrawRequest(): Prisma.WithdrawRequestDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -939,10 +1028,14 @@ export namespace Prisma {
     OrderDocument: 'OrderDocument',
     Product: 'Product',
     ProductMetricDaily: 'ProductMetricDaily',
+    ProductPublic: 'ProductPublic',
+    ProductYieldTier: 'ProductYieldTier',
     SupportInquiry: 'SupportInquiry',
     SupportFile: 'SupportFile',
     User: 'User',
-    UserPosition: 'UserPosition'
+    UserPosition: 'UserPosition',
+    WithdrawDailyStat: 'WithdrawDailyStat',
+    WithdrawRequest: 'WithdrawRequest'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -961,7 +1054,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "bankAccount" | "history" | "inquiry" | "inquiryAttachment" | "marketingConsent" | "order" | "orderItem" | "orderDocument" | "product" | "productMetricDaily" | "supportInquiry" | "supportFile" | "user" | "userPosition"
+      modelProps: "bankAccount" | "history" | "inquiry" | "inquiryAttachment" | "marketingConsent" | "order" | "orderItem" | "orderDocument" | "product" | "productMetricDaily" | "productPublic" | "productYieldTier" | "supportInquiry" | "supportFile" | "user" | "userPosition" | "withdrawDailyStat" | "withdrawRequest"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1705,6 +1798,154 @@ export namespace Prisma {
           }
         }
       }
+      ProductPublic: {
+        payload: Prisma.$ProductPublicPayload<ExtArgs>
+        fields: Prisma.ProductPublicFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProductPublicFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPublicPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProductPublicFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPublicPayload>
+          }
+          findFirst: {
+            args: Prisma.ProductPublicFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPublicPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProductPublicFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPublicPayload>
+          }
+          findMany: {
+            args: Prisma.ProductPublicFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPublicPayload>[]
+          }
+          create: {
+            args: Prisma.ProductPublicCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPublicPayload>
+          }
+          createMany: {
+            args: Prisma.ProductPublicCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProductPublicCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPublicPayload>[]
+          }
+          delete: {
+            args: Prisma.ProductPublicDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPublicPayload>
+          }
+          update: {
+            args: Prisma.ProductPublicUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPublicPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProductPublicDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProductPublicUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProductPublicUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPublicPayload>[]
+          }
+          upsert: {
+            args: Prisma.ProductPublicUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductPublicPayload>
+          }
+          aggregate: {
+            args: Prisma.ProductPublicAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProductPublic>
+          }
+          groupBy: {
+            args: Prisma.ProductPublicGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProductPublicGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProductPublicCountArgs<ExtArgs>
+            result: $Utils.Optional<ProductPublicCountAggregateOutputType> | number
+          }
+        }
+      }
+      ProductYieldTier: {
+        payload: Prisma.$ProductYieldTierPayload<ExtArgs>
+        fields: Prisma.ProductYieldTierFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProductYieldTierFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductYieldTierPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProductYieldTierFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductYieldTierPayload>
+          }
+          findFirst: {
+            args: Prisma.ProductYieldTierFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductYieldTierPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProductYieldTierFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductYieldTierPayload>
+          }
+          findMany: {
+            args: Prisma.ProductYieldTierFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductYieldTierPayload>[]
+          }
+          create: {
+            args: Prisma.ProductYieldTierCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductYieldTierPayload>
+          }
+          createMany: {
+            args: Prisma.ProductYieldTierCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProductYieldTierCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductYieldTierPayload>[]
+          }
+          delete: {
+            args: Prisma.ProductYieldTierDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductYieldTierPayload>
+          }
+          update: {
+            args: Prisma.ProductYieldTierUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductYieldTierPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProductYieldTierDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProductYieldTierUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProductYieldTierUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductYieldTierPayload>[]
+          }
+          upsert: {
+            args: Prisma.ProductYieldTierUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductYieldTierPayload>
+          }
+          aggregate: {
+            args: Prisma.ProductYieldTierAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProductYieldTier>
+          }
+          groupBy: {
+            args: Prisma.ProductYieldTierGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProductYieldTierGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProductYieldTierCountArgs<ExtArgs>
+            result: $Utils.Optional<ProductYieldTierCountAggregateOutputType> | number
+          }
+        }
+      }
       SupportInquiry: {
         payload: Prisma.$SupportInquiryPayload<ExtArgs>
         fields: Prisma.SupportInquiryFieldRefs
@@ -2001,6 +2242,154 @@ export namespace Prisma {
           }
         }
       }
+      WithdrawDailyStat: {
+        payload: Prisma.$WithdrawDailyStatPayload<ExtArgs>
+        fields: Prisma.WithdrawDailyStatFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.WithdrawDailyStatFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawDailyStatPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.WithdrawDailyStatFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawDailyStatPayload>
+          }
+          findFirst: {
+            args: Prisma.WithdrawDailyStatFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawDailyStatPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.WithdrawDailyStatFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawDailyStatPayload>
+          }
+          findMany: {
+            args: Prisma.WithdrawDailyStatFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawDailyStatPayload>[]
+          }
+          create: {
+            args: Prisma.WithdrawDailyStatCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawDailyStatPayload>
+          }
+          createMany: {
+            args: Prisma.WithdrawDailyStatCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.WithdrawDailyStatCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawDailyStatPayload>[]
+          }
+          delete: {
+            args: Prisma.WithdrawDailyStatDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawDailyStatPayload>
+          }
+          update: {
+            args: Prisma.WithdrawDailyStatUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawDailyStatPayload>
+          }
+          deleteMany: {
+            args: Prisma.WithdrawDailyStatDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.WithdrawDailyStatUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.WithdrawDailyStatUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawDailyStatPayload>[]
+          }
+          upsert: {
+            args: Prisma.WithdrawDailyStatUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawDailyStatPayload>
+          }
+          aggregate: {
+            args: Prisma.WithdrawDailyStatAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateWithdrawDailyStat>
+          }
+          groupBy: {
+            args: Prisma.WithdrawDailyStatGroupByArgs<ExtArgs>
+            result: $Utils.Optional<WithdrawDailyStatGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.WithdrawDailyStatCountArgs<ExtArgs>
+            result: $Utils.Optional<WithdrawDailyStatCountAggregateOutputType> | number
+          }
+        }
+      }
+      WithdrawRequest: {
+        payload: Prisma.$WithdrawRequestPayload<ExtArgs>
+        fields: Prisma.WithdrawRequestFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.WithdrawRequestFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawRequestPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.WithdrawRequestFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawRequestPayload>
+          }
+          findFirst: {
+            args: Prisma.WithdrawRequestFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawRequestPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.WithdrawRequestFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawRequestPayload>
+          }
+          findMany: {
+            args: Prisma.WithdrawRequestFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawRequestPayload>[]
+          }
+          create: {
+            args: Prisma.WithdrawRequestCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawRequestPayload>
+          }
+          createMany: {
+            args: Prisma.WithdrawRequestCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.WithdrawRequestCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawRequestPayload>[]
+          }
+          delete: {
+            args: Prisma.WithdrawRequestDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawRequestPayload>
+          }
+          update: {
+            args: Prisma.WithdrawRequestUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawRequestPayload>
+          }
+          deleteMany: {
+            args: Prisma.WithdrawRequestDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.WithdrawRequestUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.WithdrawRequestUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawRequestPayload>[]
+          }
+          upsert: {
+            args: Prisma.WithdrawRequestUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WithdrawRequestPayload>
+          }
+          aggregate: {
+            args: Prisma.WithdrawRequestAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateWithdrawRequest>
+          }
+          groupBy: {
+            args: Prisma.WithdrawRequestGroupByArgs<ExtArgs>
+            result: $Utils.Optional<WithdrawRequestGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.WithdrawRequestCountArgs<ExtArgs>
+            result: $Utils.Optional<WithdrawRequestCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -2107,10 +2496,14 @@ export namespace Prisma {
     orderDocument?: OrderDocumentOmit
     product?: ProductOmit
     productMetricDaily?: ProductMetricDailyOmit
+    productPublic?: ProductPublicOmit
+    productYieldTier?: ProductYieldTierOmit
     supportInquiry?: SupportInquiryOmit
     supportFile?: SupportFileOmit
     user?: UserOmit
     userPosition?: UserPositionOmit
+    withdrawDailyStat?: WithdrawDailyStatOmit
+    withdrawRequest?: WithdrawRequestOmit
   }
 
   /* Types for Logging */
@@ -2222,13 +2615,13 @@ export namespace Prisma {
    */
 
   export type OrderCountOutputType = {
-    items: number
     documents: number
+    items: number
   }
 
   export type OrderCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    items?: boolean | OrderCountOutputTypeCountItemsArgs
     documents?: boolean | OrderCountOutputTypeCountDocumentsArgs
+    items?: boolean | OrderCountOutputTypeCountItemsArgs
   }
 
   // Custom InputTypes
@@ -2245,15 +2638,15 @@ export namespace Prisma {
   /**
    * OrderCountOutputType without action
    */
-  export type OrderCountOutputTypeCountItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: OrderItemWhereInput
+  export type OrderCountOutputTypeCountDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrderDocumentWhereInput
   }
 
   /**
    * OrderCountOutputType without action
    */
-  export type OrderCountOutputTypeCountDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: OrderDocumentWhereInput
+  export type OrderCountOutputTypeCountItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrderItemWhereInput
   }
 
 
@@ -2262,17 +2655,21 @@ export namespace Prisma {
    */
 
   export type ProductCountOutputType = {
-    metrics: number
-    positions: number
     histories: number
     OrderItem: number
+    metrics: number
+    yieldTiers: number
+    positions: number
+    withdrawRequests: number
   }
 
   export type ProductCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    metrics?: boolean | ProductCountOutputTypeCountMetricsArgs
-    positions?: boolean | ProductCountOutputTypeCountPositionsArgs
     histories?: boolean | ProductCountOutputTypeCountHistoriesArgs
     OrderItem?: boolean | ProductCountOutputTypeCountOrderItemArgs
+    metrics?: boolean | ProductCountOutputTypeCountMetricsArgs
+    yieldTiers?: boolean | ProductCountOutputTypeCountYieldTiersArgs
+    positions?: boolean | ProductCountOutputTypeCountPositionsArgs
+    withdrawRequests?: boolean | ProductCountOutputTypeCountWithdrawRequestsArgs
   }
 
   // Custom InputTypes
@@ -2289,8 +2686,29 @@ export namespace Prisma {
   /**
    * ProductCountOutputType without action
    */
+  export type ProductCountOutputTypeCountHistoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HistoryWhereInput
+  }
+
+  /**
+   * ProductCountOutputType without action
+   */
+  export type ProductCountOutputTypeCountOrderItemArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrderItemWhereInput
+  }
+
+  /**
+   * ProductCountOutputType without action
+   */
   export type ProductCountOutputTypeCountMetricsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ProductMetricDailyWhereInput
+  }
+
+  /**
+   * ProductCountOutputType without action
+   */
+  export type ProductCountOutputTypeCountYieldTiersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductYieldTierWhereInput
   }
 
   /**
@@ -2303,15 +2721,8 @@ export namespace Prisma {
   /**
    * ProductCountOutputType without action
    */
-  export type ProductCountOutputTypeCountHistoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: HistoryWhereInput
-  }
-
-  /**
-   * ProductCountOutputType without action
-   */
-  export type ProductCountOutputTypeCountOrderItemArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: OrderItemWhereInput
+  export type ProductCountOutputTypeCountWithdrawRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WithdrawRequestWhereInput
   }
 
 
@@ -2351,27 +2762,31 @@ export namespace Prisma {
    */
 
   export type UserCountOutputType = {
-    referees: number
     bankAccounts: number
-    positions: number
     histories: number
     inquiries: number
-    marketingConsents: number
-    SupportInquiry: number
     InquiryAttachment: number
+    marketingConsents: number
     Order: number
+    SupportInquiry: number
+    referees: number
+    positions: number
+    withdrawDailyStats: number
+    withdrawRequests: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    referees?: boolean | UserCountOutputTypeCountRefereesArgs
     bankAccounts?: boolean | UserCountOutputTypeCountBankAccountsArgs
-    positions?: boolean | UserCountOutputTypeCountPositionsArgs
     histories?: boolean | UserCountOutputTypeCountHistoriesArgs
     inquiries?: boolean | UserCountOutputTypeCountInquiriesArgs
-    marketingConsents?: boolean | UserCountOutputTypeCountMarketingConsentsArgs
-    SupportInquiry?: boolean | UserCountOutputTypeCountSupportInquiryArgs
     InquiryAttachment?: boolean | UserCountOutputTypeCountInquiryAttachmentArgs
+    marketingConsents?: boolean | UserCountOutputTypeCountMarketingConsentsArgs
     Order?: boolean | UserCountOutputTypeCountOrderArgs
+    SupportInquiry?: boolean | UserCountOutputTypeCountSupportInquiryArgs
+    referees?: boolean | UserCountOutputTypeCountRefereesArgs
+    positions?: boolean | UserCountOutputTypeCountPositionsArgs
+    withdrawDailyStats?: boolean | UserCountOutputTypeCountWithdrawDailyStatsArgs
+    withdrawRequests?: boolean | UserCountOutputTypeCountWithdrawRequestsArgs
   }
 
   // Custom InputTypes
@@ -2388,22 +2803,8 @@ export namespace Prisma {
   /**
    * UserCountOutputType without action
    */
-  export type UserCountOutputTypeCountRefereesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: UserWhereInput
-  }
-
-  /**
-   * UserCountOutputType without action
-   */
   export type UserCountOutputTypeCountBankAccountsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: BankAccountWhereInput
-  }
-
-  /**
-   * UserCountOutputType without action
-   */
-  export type UserCountOutputTypeCountPositionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: UserPositionWhereInput
   }
 
   /**
@@ -2423,8 +2824,22 @@ export namespace Prisma {
   /**
    * UserCountOutputType without action
    */
+  export type UserCountOutputTypeCountInquiryAttachmentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InquiryAttachmentWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
   export type UserCountOutputTypeCountMarketingConsentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: MarketingConsentWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountOrderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrderWhereInput
   }
 
   /**
@@ -2437,15 +2852,69 @@ export namespace Prisma {
   /**
    * UserCountOutputType without action
    */
-  export type UserCountOutputTypeCountInquiryAttachmentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: InquiryAttachmentWhereInput
+  export type UserCountOutputTypeCountRefereesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserWhereInput
   }
 
   /**
    * UserCountOutputType without action
    */
-  export type UserCountOutputTypeCountOrderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: OrderWhereInput
+  export type UserCountOutputTypeCountPositionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserPositionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountWithdrawDailyStatsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WithdrawDailyStatWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountWithdrawRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WithdrawRequestWhereInput
+  }
+
+
+  /**
+   * Count Type UserPositionCountOutputType
+   */
+
+  export type UserPositionCountOutputType = {
+    withdrawRequests: number
+    histories: number
+  }
+
+  export type UserPositionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    withdrawRequests?: boolean | UserPositionCountOutputTypeCountWithdrawRequestsArgs
+    histories?: boolean | UserPositionCountOutputTypeCountHistoriesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * UserPositionCountOutputType without action
+   */
+  export type UserPositionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserPositionCountOutputType
+     */
+    select?: UserPositionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * UserPositionCountOutputType without action
+   */
+  export type UserPositionCountOutputTypeCountWithdrawRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WithdrawRequestWhereInput
+  }
+
+  /**
+   * UserPositionCountOutputType without action
+   */
+  export type UserPositionCountOutputTypeCountHistoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HistoryWhereInput
   }
 
 
@@ -3775,6 +4244,7 @@ export namespace Prisma {
     updatedAt: Date | null
     userId: string | null
     productId: string | null
+    positionId: string | null
     kind: $Enums.HistoryKind | null
     status: $Enums.HistoryStatus | null
     amount: Decimal | null
@@ -3794,6 +4264,7 @@ export namespace Prisma {
     updatedAt: Date | null
     userId: string | null
     productId: string | null
+    positionId: string | null
     kind: $Enums.HistoryKind | null
     status: $Enums.HistoryStatus | null
     amount: Decimal | null
@@ -3813,6 +4284,7 @@ export namespace Prisma {
     updatedAt: number
     userId: number
     productId: number
+    positionId: number
     kind: number
     status: number
     amount: number
@@ -3844,6 +4316,7 @@ export namespace Prisma {
     updatedAt?: true
     userId?: true
     productId?: true
+    positionId?: true
     kind?: true
     status?: true
     amount?: true
@@ -3863,6 +4336,7 @@ export namespace Prisma {
     updatedAt?: true
     userId?: true
     productId?: true
+    positionId?: true
     kind?: true
     status?: true
     amount?: true
@@ -3882,6 +4356,7 @@ export namespace Prisma {
     updatedAt?: true
     userId?: true
     productId?: true
+    positionId?: true
     kind?: true
     status?: true
     amount?: true
@@ -3988,6 +4463,7 @@ export namespace Prisma {
     updatedAt: Date
     userId: string
     productId: string | null
+    positionId: string | null
     kind: $Enums.HistoryKind
     status: $Enums.HistoryStatus
     amount: Decimal
@@ -4026,6 +4502,7 @@ export namespace Prisma {
     updatedAt?: boolean
     userId?: boolean
     productId?: boolean
+    positionId?: boolean
     kind?: boolean
     status?: boolean
     amount?: boolean
@@ -4037,8 +4514,9 @@ export namespace Prisma {
     rejectReason?: boolean
     requestedAt?: boolean
     processedAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
     product?: boolean | History$productArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    position?: boolean | History$positionArgs<ExtArgs>
   }, ExtArgs["result"]["history"]>
 
   export type HistorySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -4047,6 +4525,7 @@ export namespace Prisma {
     updatedAt?: boolean
     userId?: boolean
     productId?: boolean
+    positionId?: boolean
     kind?: boolean
     status?: boolean
     amount?: boolean
@@ -4058,8 +4537,9 @@ export namespace Prisma {
     rejectReason?: boolean
     requestedAt?: boolean
     processedAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
     product?: boolean | History$productArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    position?: boolean | History$positionArgs<ExtArgs>
   }, ExtArgs["result"]["history"]>
 
   export type HistorySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -4068,6 +4548,7 @@ export namespace Prisma {
     updatedAt?: boolean
     userId?: boolean
     productId?: boolean
+    positionId?: boolean
     kind?: boolean
     status?: boolean
     amount?: boolean
@@ -4079,8 +4560,9 @@ export namespace Prisma {
     rejectReason?: boolean
     requestedAt?: boolean
     processedAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
     product?: boolean | History$productArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    position?: boolean | History$positionArgs<ExtArgs>
   }, ExtArgs["result"]["history"]>
 
   export type HistorySelectScalar = {
@@ -4089,6 +4571,7 @@ export namespace Prisma {
     updatedAt?: boolean
     userId?: boolean
     productId?: boolean
+    positionId?: boolean
     kind?: boolean
     status?: boolean
     amount?: boolean
@@ -4102,25 +4585,29 @@ export namespace Prisma {
     processedAt?: boolean
   }
 
-  export type HistoryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "userId" | "productId" | "kind" | "status" | "amount" | "quantity" | "currency" | "assetSymbol" | "externalRef" | "memo" | "rejectReason" | "requestedAt" | "processedAt", ExtArgs["result"]["history"]>
+  export type HistoryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "userId" | "productId" | "positionId" | "kind" | "status" | "amount" | "quantity" | "currency" | "assetSymbol" | "externalRef" | "memo" | "rejectReason" | "requestedAt" | "processedAt", ExtArgs["result"]["history"]>
   export type HistoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
     product?: boolean | History$productArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    position?: boolean | History$positionArgs<ExtArgs>
   }
   export type HistoryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
     product?: boolean | History$productArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    position?: boolean | History$positionArgs<ExtArgs>
   }
   export type HistoryIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
     product?: boolean | History$productArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    position?: boolean | History$positionArgs<ExtArgs>
   }
 
   export type $HistoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "History"
     objects: {
-      user: Prisma.$UserPayload<ExtArgs>
       product: Prisma.$ProductPayload<ExtArgs> | null
+      user: Prisma.$UserPayload<ExtArgs>
+      position: Prisma.$UserPositionPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -4131,6 +4618,7 @@ export namespace Prisma {
        */
       userId: string
       productId: string | null
+      positionId: string | null
       /**
        * 분류
        */
@@ -4142,7 +4630,7 @@ export namespace Prisma {
       amount: Prisma.Decimal
       quantity: Prisma.Decimal | null
       /**
-       * 통화/자산 메타(� 택) — 다중 자산/다중 통화 지원 시 권장
+       * 통화/자산 메타(옵션)
        */
       currency: string | null
       assetSymbol: string | null
@@ -4551,8 +5039,9 @@ export namespace Prisma {
    */
   export interface Prisma__HistoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     product<T extends History$productArgs<ExtArgs> = {}>(args?: Subset<T, History$productArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    position<T extends History$positionArgs<ExtArgs> = {}>(args?: Subset<T, History$positionArgs<ExtArgs>>): Prisma__UserPositionClient<$Result.GetResult<Prisma.$UserPositionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4587,6 +5076,7 @@ export namespace Prisma {
     readonly updatedAt: FieldRef<"History", 'DateTime'>
     readonly userId: FieldRef<"History", 'String'>
     readonly productId: FieldRef<"History", 'String'>
+    readonly positionId: FieldRef<"History", 'String'>
     readonly kind: FieldRef<"History", 'HistoryKind'>
     readonly status: FieldRef<"History", 'HistoryStatus'>
     readonly amount: FieldRef<"History", 'Decimal'>
@@ -5013,6 +5503,25 @@ export namespace Prisma {
   }
 
   /**
+   * History.position
+   */
+  export type History$positionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserPosition
+     */
+    select?: UserPositionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserPosition
+     */
+    omit?: UserPositionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserPositionInclude<ExtArgs> | null
+    where?: UserPositionWhereInput
+  }
+
+  /**
    * History without action
    */
   export type HistoryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5243,8 +5752,8 @@ export namespace Prisma {
     title?: boolean
     body?: boolean
     assigneeId?: boolean
-    attachments?: boolean | Inquiry$attachmentsArgs<ExtArgs>
     user?: boolean | Inquiry$userArgs<ExtArgs>
+    attachments?: boolean | Inquiry$attachmentsArgs<ExtArgs>
     _count?: boolean | InquiryCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["inquiry"]>
 
@@ -5294,8 +5803,8 @@ export namespace Prisma {
 
   export type InquiryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "userId" | "type" | "status" | "authorName" | "phone" | "title" | "body" | "assigneeId", ExtArgs["result"]["inquiry"]>
   export type InquiryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    attachments?: boolean | Inquiry$attachmentsArgs<ExtArgs>
     user?: boolean | Inquiry$userArgs<ExtArgs>
+    attachments?: boolean | Inquiry$attachmentsArgs<ExtArgs>
     _count?: boolean | InquiryCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type InquiryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5308,8 +5817,8 @@ export namespace Prisma {
   export type $InquiryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Inquiry"
     objects: {
-      attachments: Prisma.$InquiryAttachmentPayload<ExtArgs>[]
       user: Prisma.$UserPayload<ExtArgs> | null
+      attachments: Prisma.$InquiryAttachmentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5717,8 +6226,8 @@ export namespace Prisma {
    */
   export interface Prisma__InquiryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    attachments<T extends Inquiry$attachmentsArgs<ExtArgs> = {}>(args?: Subset<T, Inquiry$attachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InquiryAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     user<T extends Inquiry$userArgs<ExtArgs> = {}>(args?: Subset<T, Inquiry$userArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    attachments<T extends Inquiry$attachmentsArgs<ExtArgs> = {}>(args?: Subset<T, Inquiry$attachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InquiryAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6155,6 +6664,25 @@ export namespace Prisma {
   }
 
   /**
+   * Inquiry.user
+   */
+  export type Inquiry$userArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
    * Inquiry.attachments
    */
   export type Inquiry$attachmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6176,25 +6704,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: InquiryAttachmentScalarFieldEnum | InquiryAttachmentScalarFieldEnum[]
-  }
-
-  /**
-   * Inquiry.user
-   */
-  export type Inquiry$userArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the User
-     */
-    select?: UserSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the User
-     */
-    omit?: UserOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UserInclude<ExtArgs> | null
-    where?: UserWhereInput
   }
 
   /**
@@ -8631,14 +9140,8 @@ export namespace Prisma {
     status: $Enums.OrderStatus | null
     totalCents: number | null
     paidAt: Date | null
-    paidBy: string | null
     paymentDueAt: Date | null
-    approvedAt: Date | null
-    approvedBy: string | null
-    rejectReason: string | null
-    cancelYn: boolean | null
-    cancelAt: Date | null
-    cancelBy: string | null
+    idempotencyKey: string | null
     contractNo: string | null
     contractDate: Date | null
     completedAt: Date | null
@@ -8649,7 +9152,13 @@ export namespace Prisma {
     addressSnapshot: string | null
     signatureSvg: string | null
     signatureHash: string | null
-    idempotencyKey: string | null
+    approvedAt: Date | null
+    approvedBy: string | null
+    paidBy: string | null
+    rejectReason: string | null
+    cancelAt: Date | null
+    cancelBy: string | null
+    cancelYn: boolean | null
   }
 
   export type OrderMaxAggregateOutputType = {
@@ -8660,14 +9169,8 @@ export namespace Prisma {
     status: $Enums.OrderStatus | null
     totalCents: number | null
     paidAt: Date | null
-    paidBy: string | null
     paymentDueAt: Date | null
-    approvedAt: Date | null
-    approvedBy: string | null
-    rejectReason: string | null
-    cancelYn: boolean | null
-    cancelAt: Date | null
-    cancelBy: string | null
+    idempotencyKey: string | null
     contractNo: string | null
     contractDate: Date | null
     completedAt: Date | null
@@ -8678,7 +9181,13 @@ export namespace Prisma {
     addressSnapshot: string | null
     signatureSvg: string | null
     signatureHash: string | null
-    idempotencyKey: string | null
+    approvedAt: Date | null
+    approvedBy: string | null
+    paidBy: string | null
+    rejectReason: string | null
+    cancelAt: Date | null
+    cancelBy: string | null
+    cancelYn: boolean | null
   }
 
   export type OrderCountAggregateOutputType = {
@@ -8689,14 +9198,8 @@ export namespace Prisma {
     status: number
     totalCents: number
     paidAt: number
-    paidBy: number
     paymentDueAt: number
-    approvedAt: number
-    approvedBy: number
-    rejectReason: number
-    cancelYn: number
-    cancelAt: number
-    cancelBy: number
+    idempotencyKey: number
     contractNo: number
     contractDate: number
     completedAt: number
@@ -8707,7 +9210,13 @@ export namespace Prisma {
     addressSnapshot: number
     signatureSvg: number
     signatureHash: number
-    idempotencyKey: number
+    approvedAt: number
+    approvedBy: number
+    paidBy: number
+    rejectReason: number
+    cancelAt: number
+    cancelBy: number
+    cancelYn: number
     _all: number
   }
 
@@ -8728,14 +9237,8 @@ export namespace Prisma {
     status?: true
     totalCents?: true
     paidAt?: true
-    paidBy?: true
     paymentDueAt?: true
-    approvedAt?: true
-    approvedBy?: true
-    rejectReason?: true
-    cancelYn?: true
-    cancelAt?: true
-    cancelBy?: true
+    idempotencyKey?: true
     contractNo?: true
     contractDate?: true
     completedAt?: true
@@ -8746,7 +9249,13 @@ export namespace Prisma {
     addressSnapshot?: true
     signatureSvg?: true
     signatureHash?: true
-    idempotencyKey?: true
+    approvedAt?: true
+    approvedBy?: true
+    paidBy?: true
+    rejectReason?: true
+    cancelAt?: true
+    cancelBy?: true
+    cancelYn?: true
   }
 
   export type OrderMaxAggregateInputType = {
@@ -8757,14 +9266,8 @@ export namespace Prisma {
     status?: true
     totalCents?: true
     paidAt?: true
-    paidBy?: true
     paymentDueAt?: true
-    approvedAt?: true
-    approvedBy?: true
-    rejectReason?: true
-    cancelYn?: true
-    cancelAt?: true
-    cancelBy?: true
+    idempotencyKey?: true
     contractNo?: true
     contractDate?: true
     completedAt?: true
@@ -8775,7 +9278,13 @@ export namespace Prisma {
     addressSnapshot?: true
     signatureSvg?: true
     signatureHash?: true
-    idempotencyKey?: true
+    approvedAt?: true
+    approvedBy?: true
+    paidBy?: true
+    rejectReason?: true
+    cancelAt?: true
+    cancelBy?: true
+    cancelYn?: true
   }
 
   export type OrderCountAggregateInputType = {
@@ -8786,14 +9295,8 @@ export namespace Prisma {
     status?: true
     totalCents?: true
     paidAt?: true
-    paidBy?: true
     paymentDueAt?: true
-    approvedAt?: true
-    approvedBy?: true
-    rejectReason?: true
-    cancelYn?: true
-    cancelAt?: true
-    cancelBy?: true
+    idempotencyKey?: true
     contractNo?: true
     contractDate?: true
     completedAt?: true
@@ -8804,7 +9307,13 @@ export namespace Prisma {
     addressSnapshot?: true
     signatureSvg?: true
     signatureHash?: true
-    idempotencyKey?: true
+    approvedAt?: true
+    approvedBy?: true
+    paidBy?: true
+    rejectReason?: true
+    cancelAt?: true
+    cancelBy?: true
+    cancelYn?: true
     _all?: true
   }
 
@@ -8902,14 +9411,8 @@ export namespace Prisma {
     status: $Enums.OrderStatus
     totalCents: number
     paidAt: Date | null
-    paidBy: string | null
     paymentDueAt: Date
-    approvedAt: Date | null
-    approvedBy: string | null
-    rejectReason: string | null
-    cancelYn: boolean
-    cancelAt: Date | null
-    cancelBy: string | null
+    idempotencyKey: string | null
     contractNo: string
     contractDate: Date
     completedAt: Date | null
@@ -8920,7 +9423,13 @@ export namespace Prisma {
     addressSnapshot: string
     signatureSvg: string | null
     signatureHash: string | null
-    idempotencyKey: string | null
+    approvedAt: Date | null
+    approvedBy: string | null
+    paidBy: string | null
+    rejectReason: string | null
+    cancelAt: Date | null
+    cancelBy: string | null
+    cancelYn: boolean
     _count: OrderCountAggregateOutputType | null
     _avg: OrderAvgAggregateOutputType | null
     _sum: OrderSumAggregateOutputType | null
@@ -8950,14 +9459,8 @@ export namespace Prisma {
     status?: boolean
     totalCents?: boolean
     paidAt?: boolean
-    paidBy?: boolean
     paymentDueAt?: boolean
-    approvedAt?: boolean
-    approvedBy?: boolean
-    rejectReason?: boolean
-    cancelYn?: boolean
-    cancelAt?: boolean
-    cancelBy?: boolean
+    idempotencyKey?: boolean
     contractNo?: boolean
     contractDate?: boolean
     completedAt?: boolean
@@ -8968,10 +9471,16 @@ export namespace Prisma {
     addressSnapshot?: boolean
     signatureSvg?: boolean
     signatureHash?: boolean
-    idempotencyKey?: boolean
+    approvedAt?: boolean
+    approvedBy?: boolean
+    paidBy?: boolean
+    rejectReason?: boolean
+    cancelAt?: boolean
+    cancelBy?: boolean
+    cancelYn?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
-    items?: boolean | Order$itemsArgs<ExtArgs>
     documents?: boolean | Order$documentsArgs<ExtArgs>
+    items?: boolean | Order$itemsArgs<ExtArgs>
     _count?: boolean | OrderCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["order"]>
 
@@ -8983,14 +9492,8 @@ export namespace Prisma {
     status?: boolean
     totalCents?: boolean
     paidAt?: boolean
-    paidBy?: boolean
     paymentDueAt?: boolean
-    approvedAt?: boolean
-    approvedBy?: boolean
-    rejectReason?: boolean
-    cancelYn?: boolean
-    cancelAt?: boolean
-    cancelBy?: boolean
+    idempotencyKey?: boolean
     contractNo?: boolean
     contractDate?: boolean
     completedAt?: boolean
@@ -9001,7 +9504,13 @@ export namespace Prisma {
     addressSnapshot?: boolean
     signatureSvg?: boolean
     signatureHash?: boolean
-    idempotencyKey?: boolean
+    approvedAt?: boolean
+    approvedBy?: boolean
+    paidBy?: boolean
+    rejectReason?: boolean
+    cancelAt?: boolean
+    cancelBy?: boolean
+    cancelYn?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["order"]>
 
@@ -9013,14 +9522,8 @@ export namespace Prisma {
     status?: boolean
     totalCents?: boolean
     paidAt?: boolean
-    paidBy?: boolean
     paymentDueAt?: boolean
-    approvedAt?: boolean
-    approvedBy?: boolean
-    rejectReason?: boolean
-    cancelYn?: boolean
-    cancelAt?: boolean
-    cancelBy?: boolean
+    idempotencyKey?: boolean
     contractNo?: boolean
     contractDate?: boolean
     completedAt?: boolean
@@ -9031,7 +9534,13 @@ export namespace Prisma {
     addressSnapshot?: boolean
     signatureSvg?: boolean
     signatureHash?: boolean
-    idempotencyKey?: boolean
+    approvedAt?: boolean
+    approvedBy?: boolean
+    paidBy?: boolean
+    rejectReason?: boolean
+    cancelAt?: boolean
+    cancelBy?: boolean
+    cancelYn?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["order"]>
 
@@ -9043,14 +9552,8 @@ export namespace Prisma {
     status?: boolean
     totalCents?: boolean
     paidAt?: boolean
-    paidBy?: boolean
     paymentDueAt?: boolean
-    approvedAt?: boolean
-    approvedBy?: boolean
-    rejectReason?: boolean
-    cancelYn?: boolean
-    cancelAt?: boolean
-    cancelBy?: boolean
+    idempotencyKey?: boolean
     contractNo?: boolean
     contractDate?: boolean
     completedAt?: boolean
@@ -9061,14 +9564,20 @@ export namespace Prisma {
     addressSnapshot?: boolean
     signatureSvg?: boolean
     signatureHash?: boolean
-    idempotencyKey?: boolean
+    approvedAt?: boolean
+    approvedBy?: boolean
+    paidBy?: boolean
+    rejectReason?: boolean
+    cancelAt?: boolean
+    cancelBy?: boolean
+    cancelYn?: boolean
   }
 
-  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "userId" | "status" | "totalCents" | "paidAt" | "paidBy" | "paymentDueAt" | "approvedAt" | "approvedBy" | "rejectReason" | "cancelYn" | "cancelAt" | "cancelBy" | "contractNo" | "contractDate" | "completedAt" | "nameSnapshot" | "birthSnapshot" | "emailSnapshot" | "phoneSnapshot" | "addressSnapshot" | "signatureSvg" | "signatureHash" | "idempotencyKey", ExtArgs["result"]["order"]>
+  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "userId" | "status" | "totalCents" | "paidAt" | "paymentDueAt" | "idempotencyKey" | "contractNo" | "contractDate" | "completedAt" | "nameSnapshot" | "birthSnapshot" | "emailSnapshot" | "phoneSnapshot" | "addressSnapshot" | "signatureSvg" | "signatureHash" | "approvedAt" | "approvedBy" | "paidBy" | "rejectReason" | "cancelAt" | "cancelBy" | "cancelYn", ExtArgs["result"]["order"]>
   export type OrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
-    items?: boolean | Order$itemsArgs<ExtArgs>
     documents?: boolean | Order$documentsArgs<ExtArgs>
+    items?: boolean | Order$itemsArgs<ExtArgs>
     _count?: boolean | OrderCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type OrderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9082,8 +9591,8 @@ export namespace Prisma {
     name: "Order"
     objects: {
       user: Prisma.$UserPayload<ExtArgs>
-      items: Prisma.$OrderItemPayload<ExtArgs>[]
       documents: Prisma.$OrderDocumentPayload<ExtArgs>[]
+      items: Prisma.$OrderItemPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -9093,14 +9602,8 @@ export namespace Prisma {
       status: $Enums.OrderStatus
       totalCents: number
       paidAt: Date | null
-      paidBy: string | null
       paymentDueAt: Date
-      approvedAt: Date | null
-      approvedBy: string | null
-      rejectReason: string | null
-      cancelYn: boolean
-      cancelAt: Date | null
-      cancelBy: string | null
+      idempotencyKey: string | null
       contractNo: string
       contractDate: Date
       completedAt: Date | null
@@ -9111,7 +9614,13 @@ export namespace Prisma {
       addressSnapshot: string
       signatureSvg: string | null
       signatureHash: string | null
-      idempotencyKey: string | null
+      approvedAt: Date | null
+      approvedBy: string | null
+      paidBy: string | null
+      rejectReason: string | null
+      cancelAt: Date | null
+      cancelBy: string | null
+      cancelYn: boolean
     }, ExtArgs["result"]["order"]>
     composites: {}
   }
@@ -9507,8 +10016,8 @@ export namespace Prisma {
   export interface Prisma__OrderClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    items<T extends Order$itemsArgs<ExtArgs> = {}>(args?: Subset<T, Order$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     documents<T extends Order$documentsArgs<ExtArgs> = {}>(args?: Subset<T, Order$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    items<T extends Order$itemsArgs<ExtArgs> = {}>(args?: Subset<T, Order$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9545,14 +10054,8 @@ export namespace Prisma {
     readonly status: FieldRef<"Order", 'OrderStatus'>
     readonly totalCents: FieldRef<"Order", 'Int'>
     readonly paidAt: FieldRef<"Order", 'DateTime'>
-    readonly paidBy: FieldRef<"Order", 'String'>
     readonly paymentDueAt: FieldRef<"Order", 'DateTime'>
-    readonly approvedAt: FieldRef<"Order", 'DateTime'>
-    readonly approvedBy: FieldRef<"Order", 'String'>
-    readonly rejectReason: FieldRef<"Order", 'String'>
-    readonly cancelYn: FieldRef<"Order", 'Boolean'>
-    readonly cancelAt: FieldRef<"Order", 'DateTime'>
-    readonly cancelBy: FieldRef<"Order", 'String'>
+    readonly idempotencyKey: FieldRef<"Order", 'String'>
     readonly contractNo: FieldRef<"Order", 'String'>
     readonly contractDate: FieldRef<"Order", 'DateTime'>
     readonly completedAt: FieldRef<"Order", 'DateTime'>
@@ -9563,7 +10066,13 @@ export namespace Prisma {
     readonly addressSnapshot: FieldRef<"Order", 'String'>
     readonly signatureSvg: FieldRef<"Order", 'String'>
     readonly signatureHash: FieldRef<"Order", 'String'>
-    readonly idempotencyKey: FieldRef<"Order", 'String'>
+    readonly approvedAt: FieldRef<"Order", 'DateTime'>
+    readonly approvedBy: FieldRef<"Order", 'String'>
+    readonly paidBy: FieldRef<"Order", 'String'>
+    readonly rejectReason: FieldRef<"Order", 'String'>
+    readonly cancelAt: FieldRef<"Order", 'DateTime'>
+    readonly cancelBy: FieldRef<"Order", 'String'>
+    readonly cancelYn: FieldRef<"Order", 'Boolean'>
   }
     
 
@@ -9960,30 +10469,6 @@ export namespace Prisma {
   }
 
   /**
-   * Order.items
-   */
-  export type Order$itemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the OrderItem
-     */
-    select?: OrderItemSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the OrderItem
-     */
-    omit?: OrderItemOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: OrderItemInclude<ExtArgs> | null
-    where?: OrderItemWhereInput
-    orderBy?: OrderItemOrderByWithRelationInput | OrderItemOrderByWithRelationInput[]
-    cursor?: OrderItemWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: OrderItemScalarFieldEnum | OrderItemScalarFieldEnum[]
-  }
-
-  /**
    * Order.documents
    */
   export type Order$documentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -10005,6 +10490,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: OrderDocumentScalarFieldEnum | OrderDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * Order.items
+   */
+  export type Order$itemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderItem
+     */
+    select?: OrderItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrderItem
+     */
+    omit?: OrderItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderItemInclude<ExtArgs> | null
+    where?: OrderItemWhereInput
+    orderBy?: OrderItemOrderByWithRelationInput | OrderItemOrderByWithRelationInput[]
+    cursor?: OrderItemWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrderItemScalarFieldEnum | OrderItemScalarFieldEnum[]
   }
 
   /**
@@ -12327,10 +12836,12 @@ export namespace Prisma {
 
   export type ProductAvgAggregateOutputType = {
     displayOrder: number | null
+    termDays: number | null
   }
 
   export type ProductSumAggregateOutputType = {
     displayOrder: number | null
+    termDays: number | null
   }
 
   export type ProductMinAggregateOutputType = {
@@ -12339,9 +12850,15 @@ export namespace Prisma {
     name: string | null
     description: string | null
     isActive: boolean | null
+    canWithdraw: boolean | null
+    unit: string | null
     displayOrder: number | null
     createdAt: Date | null
     updatedAt: Date | null
+    stoppedAt: Date | null
+    termDays: number | null
+    openAt: Date | null
+    closeAt: Date | null
   }
 
   export type ProductMaxAggregateOutputType = {
@@ -12350,9 +12867,15 @@ export namespace Prisma {
     name: string | null
     description: string | null
     isActive: boolean | null
+    canWithdraw: boolean | null
+    unit: string | null
     displayOrder: number | null
     createdAt: Date | null
     updatedAt: Date | null
+    stoppedAt: Date | null
+    termDays: number | null
+    openAt: Date | null
+    closeAt: Date | null
   }
 
   export type ProductCountAggregateOutputType = {
@@ -12361,19 +12884,27 @@ export namespace Prisma {
     name: number
     description: number
     isActive: number
+    canWithdraw: number
+    unit: number
     displayOrder: number
     createdAt: number
     updatedAt: number
+    stoppedAt: number
+    termDays: number
+    openAt: number
+    closeAt: number
     _all: number
   }
 
 
   export type ProductAvgAggregateInputType = {
     displayOrder?: true
+    termDays?: true
   }
 
   export type ProductSumAggregateInputType = {
     displayOrder?: true
+    termDays?: true
   }
 
   export type ProductMinAggregateInputType = {
@@ -12382,9 +12913,15 @@ export namespace Prisma {
     name?: true
     description?: true
     isActive?: true
+    canWithdraw?: true
+    unit?: true
     displayOrder?: true
     createdAt?: true
     updatedAt?: true
+    stoppedAt?: true
+    termDays?: true
+    openAt?: true
+    closeAt?: true
   }
 
   export type ProductMaxAggregateInputType = {
@@ -12393,9 +12930,15 @@ export namespace Prisma {
     name?: true
     description?: true
     isActive?: true
+    canWithdraw?: true
+    unit?: true
     displayOrder?: true
     createdAt?: true
     updatedAt?: true
+    stoppedAt?: true
+    termDays?: true
+    openAt?: true
+    closeAt?: true
   }
 
   export type ProductCountAggregateInputType = {
@@ -12404,9 +12947,15 @@ export namespace Prisma {
     name?: true
     description?: true
     isActive?: true
+    canWithdraw?: true
+    unit?: true
     displayOrder?: true
     createdAt?: true
     updatedAt?: true
+    stoppedAt?: true
+    termDays?: true
+    openAt?: true
+    closeAt?: true
     _all?: true
   }
 
@@ -12502,9 +13051,15 @@ export namespace Prisma {
     name: string
     description: string
     isActive: boolean
+    canWithdraw: boolean
+    unit: string
     displayOrder: number
     createdAt: Date
     updatedAt: Date
+    stoppedAt: Date | null
+    termDays: number | null
+    openAt: Date | null
+    closeAt: Date | null
     _count: ProductCountAggregateOutputType | null
     _avg: ProductAvgAggregateOutputType | null
     _sum: ProductSumAggregateOutputType | null
@@ -12532,13 +13087,22 @@ export namespace Prisma {
     name?: boolean
     description?: boolean
     isActive?: boolean
+    canWithdraw?: boolean
+    unit?: boolean
     displayOrder?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    metrics?: boolean | Product$metricsArgs<ExtArgs>
-    positions?: boolean | Product$positionsArgs<ExtArgs>
+    stoppedAt?: boolean
+    termDays?: boolean
+    openAt?: boolean
+    closeAt?: boolean
     histories?: boolean | Product$historiesArgs<ExtArgs>
     OrderItem?: boolean | Product$OrderItemArgs<ExtArgs>
+    metrics?: boolean | Product$metricsArgs<ExtArgs>
+    yieldTiers?: boolean | Product$yieldTiersArgs<ExtArgs>
+    positions?: boolean | Product$positionsArgs<ExtArgs>
+    withdrawRequests?: boolean | Product$withdrawRequestsArgs<ExtArgs>
+    public?: boolean | Product$publicArgs<ExtArgs>
     _count?: boolean | ProductCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["product"]>
 
@@ -12548,9 +13112,15 @@ export namespace Prisma {
     name?: boolean
     description?: boolean
     isActive?: boolean
+    canWithdraw?: boolean
+    unit?: boolean
     displayOrder?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    stoppedAt?: boolean
+    termDays?: boolean
+    openAt?: boolean
+    closeAt?: boolean
   }, ExtArgs["result"]["product"]>
 
   export type ProductSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -12559,9 +13129,15 @@ export namespace Prisma {
     name?: boolean
     description?: boolean
     isActive?: boolean
+    canWithdraw?: boolean
+    unit?: boolean
     displayOrder?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    stoppedAt?: boolean
+    termDays?: boolean
+    openAt?: boolean
+    closeAt?: boolean
   }, ExtArgs["result"]["product"]>
 
   export type ProductSelectScalar = {
@@ -12570,17 +13146,26 @@ export namespace Prisma {
     name?: boolean
     description?: boolean
     isActive?: boolean
+    canWithdraw?: boolean
+    unit?: boolean
     displayOrder?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    stoppedAt?: boolean
+    termDays?: boolean
+    openAt?: boolean
+    closeAt?: boolean
   }
 
-  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "name" | "description" | "isActive" | "displayOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "name" | "description" | "isActive" | "canWithdraw" | "unit" | "displayOrder" | "createdAt" | "updatedAt" | "stoppedAt" | "termDays" | "openAt" | "closeAt", ExtArgs["result"]["product"]>
   export type ProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    metrics?: boolean | Product$metricsArgs<ExtArgs>
-    positions?: boolean | Product$positionsArgs<ExtArgs>
     histories?: boolean | Product$historiesArgs<ExtArgs>
     OrderItem?: boolean | Product$OrderItemArgs<ExtArgs>
+    metrics?: boolean | Product$metricsArgs<ExtArgs>
+    yieldTiers?: boolean | Product$yieldTiersArgs<ExtArgs>
+    positions?: boolean | Product$positionsArgs<ExtArgs>
+    withdrawRequests?: boolean | Product$withdrawRequestsArgs<ExtArgs>
+    public?: boolean | Product$publicArgs<ExtArgs>
     _count?: boolean | ProductCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ProductIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -12589,10 +13174,13 @@ export namespace Prisma {
   export type $ProductPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Product"
     objects: {
-      metrics: Prisma.$ProductMetricDailyPayload<ExtArgs>[]
-      positions: Prisma.$UserPositionPayload<ExtArgs>[]
       histories: Prisma.$HistoryPayload<ExtArgs>[]
       OrderItem: Prisma.$OrderItemPayload<ExtArgs>[]
+      metrics: Prisma.$ProductMetricDailyPayload<ExtArgs>[]
+      yieldTiers: Prisma.$ProductYieldTierPayload<ExtArgs>[]
+      positions: Prisma.$UserPositionPayload<ExtArgs>[]
+      withdrawRequests: Prisma.$WithdrawRequestPayload<ExtArgs>[]
+      public: Prisma.$ProductPublicPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -12600,9 +13188,15 @@ export namespace Prisma {
       name: string
       description: string
       isActive: boolean
+      canWithdraw: boolean
+      unit: string
       displayOrder: number
       createdAt: Date
       updatedAt: Date
+      stoppedAt: Date | null
+      termDays: number | null
+      openAt: Date | null
+      closeAt: Date | null
     }, ExtArgs["result"]["product"]>
     composites: {}
   }
@@ -12997,10 +13591,13 @@ export namespace Prisma {
    */
   export interface Prisma__ProductClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    metrics<T extends Product$metricsArgs<ExtArgs> = {}>(args?: Subset<T, Product$metricsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductMetricDailyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    positions<T extends Product$positionsArgs<ExtArgs> = {}>(args?: Subset<T, Product$positionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPositionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     histories<T extends Product$historiesArgs<ExtArgs> = {}>(args?: Subset<T, Product$historiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     OrderItem<T extends Product$OrderItemArgs<ExtArgs> = {}>(args?: Subset<T, Product$OrderItemArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    metrics<T extends Product$metricsArgs<ExtArgs> = {}>(args?: Subset<T, Product$metricsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductMetricDailyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    yieldTiers<T extends Product$yieldTiersArgs<ExtArgs> = {}>(args?: Subset<T, Product$yieldTiersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductYieldTierPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    positions<T extends Product$positionsArgs<ExtArgs> = {}>(args?: Subset<T, Product$positionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPositionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    withdrawRequests<T extends Product$withdrawRequestsArgs<ExtArgs> = {}>(args?: Subset<T, Product$withdrawRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WithdrawRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    public<T extends Product$publicArgs<ExtArgs> = {}>(args?: Subset<T, Product$publicArgs<ExtArgs>>): Prisma__ProductPublicClient<$Result.GetResult<Prisma.$ProductPublicPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -13035,9 +13632,15 @@ export namespace Prisma {
     readonly name: FieldRef<"Product", 'String'>
     readonly description: FieldRef<"Product", 'String'>
     readonly isActive: FieldRef<"Product", 'Boolean'>
+    readonly canWithdraw: FieldRef<"Product", 'Boolean'>
+    readonly unit: FieldRef<"Product", 'String'>
     readonly displayOrder: FieldRef<"Product", 'Int'>
     readonly createdAt: FieldRef<"Product", 'DateTime'>
     readonly updatedAt: FieldRef<"Product", 'DateTime'>
+    readonly stoppedAt: FieldRef<"Product", 'DateTime'>
+    readonly termDays: FieldRef<"Product", 'Int'>
+    readonly openAt: FieldRef<"Product", 'DateTime'>
+    readonly closeAt: FieldRef<"Product", 'DateTime'>
   }
     
 
@@ -13426,54 +14029,6 @@ export namespace Prisma {
   }
 
   /**
-   * Product.metrics
-   */
-  export type Product$metricsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ProductMetricDaily
-     */
-    select?: ProductMetricDailySelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the ProductMetricDaily
-     */
-    omit?: ProductMetricDailyOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ProductMetricDailyInclude<ExtArgs> | null
-    where?: ProductMetricDailyWhereInput
-    orderBy?: ProductMetricDailyOrderByWithRelationInput | ProductMetricDailyOrderByWithRelationInput[]
-    cursor?: ProductMetricDailyWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: ProductMetricDailyScalarFieldEnum | ProductMetricDailyScalarFieldEnum[]
-  }
-
-  /**
-   * Product.positions
-   */
-  export type Product$positionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the UserPosition
-     */
-    select?: UserPositionSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the UserPosition
-     */
-    omit?: UserPositionOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UserPositionInclude<ExtArgs> | null
-    where?: UserPositionWhereInput
-    orderBy?: UserPositionOrderByWithRelationInput | UserPositionOrderByWithRelationInput[]
-    cursor?: UserPositionWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: UserPositionScalarFieldEnum | UserPositionScalarFieldEnum[]
-  }
-
-  /**
    * Product.histories
    */
   export type Product$historiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -13519,6 +14074,121 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: OrderItemScalarFieldEnum | OrderItemScalarFieldEnum[]
+  }
+
+  /**
+   * Product.metrics
+   */
+  export type Product$metricsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductMetricDaily
+     */
+    select?: ProductMetricDailySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductMetricDaily
+     */
+    omit?: ProductMetricDailyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductMetricDailyInclude<ExtArgs> | null
+    where?: ProductMetricDailyWhereInput
+    orderBy?: ProductMetricDailyOrderByWithRelationInput | ProductMetricDailyOrderByWithRelationInput[]
+    cursor?: ProductMetricDailyWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductMetricDailyScalarFieldEnum | ProductMetricDailyScalarFieldEnum[]
+  }
+
+  /**
+   * Product.yieldTiers
+   */
+  export type Product$yieldTiersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductYieldTier
+     */
+    select?: ProductYieldTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductYieldTier
+     */
+    omit?: ProductYieldTierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductYieldTierInclude<ExtArgs> | null
+    where?: ProductYieldTierWhereInput
+    orderBy?: ProductYieldTierOrderByWithRelationInput | ProductYieldTierOrderByWithRelationInput[]
+    cursor?: ProductYieldTierWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductYieldTierScalarFieldEnum | ProductYieldTierScalarFieldEnum[]
+  }
+
+  /**
+   * Product.positions
+   */
+  export type Product$positionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserPosition
+     */
+    select?: UserPositionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserPosition
+     */
+    omit?: UserPositionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserPositionInclude<ExtArgs> | null
+    where?: UserPositionWhereInput
+    orderBy?: UserPositionOrderByWithRelationInput | UserPositionOrderByWithRelationInput[]
+    cursor?: UserPositionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UserPositionScalarFieldEnum | UserPositionScalarFieldEnum[]
+  }
+
+  /**
+   * Product.withdrawRequests
+   */
+  export type Product$withdrawRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawRequest
+     */
+    select?: WithdrawRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawRequest
+     */
+    omit?: WithdrawRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawRequestInclude<ExtArgs> | null
+    where?: WithdrawRequestWhereInput
+    orderBy?: WithdrawRequestOrderByWithRelationInput | WithdrawRequestOrderByWithRelationInput[]
+    cursor?: WithdrawRequestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WithdrawRequestScalarFieldEnum | WithdrawRequestScalarFieldEnum[]
+  }
+
+  /**
+   * Product.public
+   */
+  export type Product$publicArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPublic
+     */
+    select?: ProductPublicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPublic
+     */
+    omit?: ProductPublicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPublicInclude<ExtArgs> | null
+    where?: ProductPublicWhereInput
   }
 
   /**
@@ -14675,6 +15345,2305 @@ export namespace Prisma {
 
 
   /**
+   * Model ProductPublic
+   */
+
+  export type AggregateProductPublic = {
+    _count: ProductPublicCountAggregateOutputType | null
+    _avg: ProductPublicAvgAggregateOutputType | null
+    _sum: ProductPublicSumAggregateOutputType | null
+    _min: ProductPublicMinAggregateOutputType | null
+    _max: ProductPublicMaxAggregateOutputType | null
+  }
+
+  export type ProductPublicAvgAggregateOutputType = {
+    aprBps: number | null
+    minAmount: number | null
+    targetAmount: number | null
+    raisedAmount: number | null
+    displayOrder: number | null
+  }
+
+  export type ProductPublicSumAggregateOutputType = {
+    aprBps: number | null
+    minAmount: number | null
+    targetAmount: number | null
+    raisedAmount: number | null
+    displayOrder: number | null
+  }
+
+  export type ProductPublicMinAggregateOutputType = {
+    productId: string | null
+    shortDesc: string | null
+    longDesc: string | null
+    aprBps: number | null
+    minAmount: number | null
+    saleStartAt: Date | null
+    saleEndAt: Date | null
+    thumbnailUrl: string | null
+    targetAmount: number | null
+    raisedAmount: number | null
+    displayOrder: number | null
+    updatedAt: Date | null
+  }
+
+  export type ProductPublicMaxAggregateOutputType = {
+    productId: string | null
+    shortDesc: string | null
+    longDesc: string | null
+    aprBps: number | null
+    minAmount: number | null
+    saleStartAt: Date | null
+    saleEndAt: Date | null
+    thumbnailUrl: string | null
+    targetAmount: number | null
+    raisedAmount: number | null
+    displayOrder: number | null
+    updatedAt: Date | null
+  }
+
+  export type ProductPublicCountAggregateOutputType = {
+    productId: number
+    shortDesc: number
+    longDesc: number
+    aprBps: number
+    minAmount: number
+    saleStartAt: number
+    saleEndAt: number
+    thumbnailUrl: number
+    targetAmount: number
+    raisedAmount: number
+    displayOrder: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ProductPublicAvgAggregateInputType = {
+    aprBps?: true
+    minAmount?: true
+    targetAmount?: true
+    raisedAmount?: true
+    displayOrder?: true
+  }
+
+  export type ProductPublicSumAggregateInputType = {
+    aprBps?: true
+    minAmount?: true
+    targetAmount?: true
+    raisedAmount?: true
+    displayOrder?: true
+  }
+
+  export type ProductPublicMinAggregateInputType = {
+    productId?: true
+    shortDesc?: true
+    longDesc?: true
+    aprBps?: true
+    minAmount?: true
+    saleStartAt?: true
+    saleEndAt?: true
+    thumbnailUrl?: true
+    targetAmount?: true
+    raisedAmount?: true
+    displayOrder?: true
+    updatedAt?: true
+  }
+
+  export type ProductPublicMaxAggregateInputType = {
+    productId?: true
+    shortDesc?: true
+    longDesc?: true
+    aprBps?: true
+    minAmount?: true
+    saleStartAt?: true
+    saleEndAt?: true
+    thumbnailUrl?: true
+    targetAmount?: true
+    raisedAmount?: true
+    displayOrder?: true
+    updatedAt?: true
+  }
+
+  export type ProductPublicCountAggregateInputType = {
+    productId?: true
+    shortDesc?: true
+    longDesc?: true
+    aprBps?: true
+    minAmount?: true
+    saleStartAt?: true
+    saleEndAt?: true
+    thumbnailUrl?: true
+    targetAmount?: true
+    raisedAmount?: true
+    displayOrder?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ProductPublicAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductPublic to aggregate.
+     */
+    where?: ProductPublicWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductPublics to fetch.
+     */
+    orderBy?: ProductPublicOrderByWithRelationInput | ProductPublicOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProductPublicWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductPublics from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductPublics.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProductPublics
+    **/
+    _count?: true | ProductPublicCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ProductPublicAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProductPublicSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProductPublicMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProductPublicMaxAggregateInputType
+  }
+
+  export type GetProductPublicAggregateType<T extends ProductPublicAggregateArgs> = {
+        [P in keyof T & keyof AggregateProductPublic]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProductPublic[P]>
+      : GetScalarType<T[P], AggregateProductPublic[P]>
+  }
+
+
+
+
+  export type ProductPublicGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductPublicWhereInput
+    orderBy?: ProductPublicOrderByWithAggregationInput | ProductPublicOrderByWithAggregationInput[]
+    by: ProductPublicScalarFieldEnum[] | ProductPublicScalarFieldEnum
+    having?: ProductPublicScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProductPublicCountAggregateInputType | true
+    _avg?: ProductPublicAvgAggregateInputType
+    _sum?: ProductPublicSumAggregateInputType
+    _min?: ProductPublicMinAggregateInputType
+    _max?: ProductPublicMaxAggregateInputType
+  }
+
+  export type ProductPublicGroupByOutputType = {
+    productId: string
+    shortDesc: string
+    longDesc: string
+    aprBps: number
+    minAmount: number
+    saleStartAt: Date
+    saleEndAt: Date
+    thumbnailUrl: string
+    targetAmount: number
+    raisedAmount: number
+    displayOrder: number
+    updatedAt: Date
+    _count: ProductPublicCountAggregateOutputType | null
+    _avg: ProductPublicAvgAggregateOutputType | null
+    _sum: ProductPublicSumAggregateOutputType | null
+    _min: ProductPublicMinAggregateOutputType | null
+    _max: ProductPublicMaxAggregateOutputType | null
+  }
+
+  type GetProductPublicGroupByPayload<T extends ProductPublicGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProductPublicGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProductPublicGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProductPublicGroupByOutputType[P]>
+            : GetScalarType<T[P], ProductPublicGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProductPublicSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    productId?: boolean
+    shortDesc?: boolean
+    longDesc?: boolean
+    aprBps?: boolean
+    minAmount?: boolean
+    saleStartAt?: boolean
+    saleEndAt?: boolean
+    thumbnailUrl?: boolean
+    targetAmount?: boolean
+    raisedAmount?: boolean
+    displayOrder?: boolean
+    updatedAt?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productPublic"]>
+
+  export type ProductPublicSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    productId?: boolean
+    shortDesc?: boolean
+    longDesc?: boolean
+    aprBps?: boolean
+    minAmount?: boolean
+    saleStartAt?: boolean
+    saleEndAt?: boolean
+    thumbnailUrl?: boolean
+    targetAmount?: boolean
+    raisedAmount?: boolean
+    displayOrder?: boolean
+    updatedAt?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productPublic"]>
+
+  export type ProductPublicSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    productId?: boolean
+    shortDesc?: boolean
+    longDesc?: boolean
+    aprBps?: boolean
+    minAmount?: boolean
+    saleStartAt?: boolean
+    saleEndAt?: boolean
+    thumbnailUrl?: boolean
+    targetAmount?: boolean
+    raisedAmount?: boolean
+    displayOrder?: boolean
+    updatedAt?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productPublic"]>
+
+  export type ProductPublicSelectScalar = {
+    productId?: boolean
+    shortDesc?: boolean
+    longDesc?: boolean
+    aprBps?: boolean
+    minAmount?: boolean
+    saleStartAt?: boolean
+    saleEndAt?: boolean
+    thumbnailUrl?: boolean
+    targetAmount?: boolean
+    raisedAmount?: boolean
+    displayOrder?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ProductPublicOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"productId" | "shortDesc" | "longDesc" | "aprBps" | "minAmount" | "saleStartAt" | "saleEndAt" | "thumbnailUrl" | "targetAmount" | "raisedAmount" | "displayOrder" | "updatedAt", ExtArgs["result"]["productPublic"]>
+  export type ProductPublicInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }
+  export type ProductPublicIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }
+  export type ProductPublicIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }
+
+  export type $ProductPublicPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProductPublic"
+    objects: {
+      product: Prisma.$ProductPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      productId: string
+      shortDesc: string
+      longDesc: string
+      aprBps: number
+      minAmount: number
+      saleStartAt: Date
+      saleEndAt: Date
+      thumbnailUrl: string
+      targetAmount: number
+      raisedAmount: number
+      displayOrder: number
+      updatedAt: Date
+    }, ExtArgs["result"]["productPublic"]>
+    composites: {}
+  }
+
+  type ProductPublicGetPayload<S extends boolean | null | undefined | ProductPublicDefaultArgs> = $Result.GetResult<Prisma.$ProductPublicPayload, S>
+
+  type ProductPublicCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProductPublicFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProductPublicCountAggregateInputType | true
+    }
+
+  export interface ProductPublicDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProductPublic'], meta: { name: 'ProductPublic' } }
+    /**
+     * Find zero or one ProductPublic that matches the filter.
+     * @param {ProductPublicFindUniqueArgs} args - Arguments to find a ProductPublic
+     * @example
+     * // Get one ProductPublic
+     * const productPublic = await prisma.productPublic.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProductPublicFindUniqueArgs>(args: SelectSubset<T, ProductPublicFindUniqueArgs<ExtArgs>>): Prisma__ProductPublicClient<$Result.GetResult<Prisma.$ProductPublicPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProductPublic that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProductPublicFindUniqueOrThrowArgs} args - Arguments to find a ProductPublic
+     * @example
+     * // Get one ProductPublic
+     * const productPublic = await prisma.productPublic.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProductPublicFindUniqueOrThrowArgs>(args: SelectSubset<T, ProductPublicFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProductPublicClient<$Result.GetResult<Prisma.$ProductPublicPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductPublic that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPublicFindFirstArgs} args - Arguments to find a ProductPublic
+     * @example
+     * // Get one ProductPublic
+     * const productPublic = await prisma.productPublic.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProductPublicFindFirstArgs>(args?: SelectSubset<T, ProductPublicFindFirstArgs<ExtArgs>>): Prisma__ProductPublicClient<$Result.GetResult<Prisma.$ProductPublicPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductPublic that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPublicFindFirstOrThrowArgs} args - Arguments to find a ProductPublic
+     * @example
+     * // Get one ProductPublic
+     * const productPublic = await prisma.productPublic.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProductPublicFindFirstOrThrowArgs>(args?: SelectSubset<T, ProductPublicFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProductPublicClient<$Result.GetResult<Prisma.$ProductPublicPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProductPublics that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPublicFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProductPublics
+     * const productPublics = await prisma.productPublic.findMany()
+     * 
+     * // Get first 10 ProductPublics
+     * const productPublics = await prisma.productPublic.findMany({ take: 10 })
+     * 
+     * // Only select the `productId`
+     * const productPublicWithProductIdOnly = await prisma.productPublic.findMany({ select: { productId: true } })
+     * 
+     */
+    findMany<T extends ProductPublicFindManyArgs>(args?: SelectSubset<T, ProductPublicFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPublicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProductPublic.
+     * @param {ProductPublicCreateArgs} args - Arguments to create a ProductPublic.
+     * @example
+     * // Create one ProductPublic
+     * const ProductPublic = await prisma.productPublic.create({
+     *   data: {
+     *     // ... data to create a ProductPublic
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProductPublicCreateArgs>(args: SelectSubset<T, ProductPublicCreateArgs<ExtArgs>>): Prisma__ProductPublicClient<$Result.GetResult<Prisma.$ProductPublicPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProductPublics.
+     * @param {ProductPublicCreateManyArgs} args - Arguments to create many ProductPublics.
+     * @example
+     * // Create many ProductPublics
+     * const productPublic = await prisma.productPublic.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProductPublicCreateManyArgs>(args?: SelectSubset<T, ProductPublicCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProductPublics and returns the data saved in the database.
+     * @param {ProductPublicCreateManyAndReturnArgs} args - Arguments to create many ProductPublics.
+     * @example
+     * // Create many ProductPublics
+     * const productPublic = await prisma.productPublic.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ProductPublics and only return the `productId`
+     * const productPublicWithProductIdOnly = await prisma.productPublic.createManyAndReturn({
+     *   select: { productId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProductPublicCreateManyAndReturnArgs>(args?: SelectSubset<T, ProductPublicCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPublicPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProductPublic.
+     * @param {ProductPublicDeleteArgs} args - Arguments to delete one ProductPublic.
+     * @example
+     * // Delete one ProductPublic
+     * const ProductPublic = await prisma.productPublic.delete({
+     *   where: {
+     *     // ... filter to delete one ProductPublic
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProductPublicDeleteArgs>(args: SelectSubset<T, ProductPublicDeleteArgs<ExtArgs>>): Prisma__ProductPublicClient<$Result.GetResult<Prisma.$ProductPublicPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProductPublic.
+     * @param {ProductPublicUpdateArgs} args - Arguments to update one ProductPublic.
+     * @example
+     * // Update one ProductPublic
+     * const productPublic = await prisma.productPublic.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProductPublicUpdateArgs>(args: SelectSubset<T, ProductPublicUpdateArgs<ExtArgs>>): Prisma__ProductPublicClient<$Result.GetResult<Prisma.$ProductPublicPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProductPublics.
+     * @param {ProductPublicDeleteManyArgs} args - Arguments to filter ProductPublics to delete.
+     * @example
+     * // Delete a few ProductPublics
+     * const { count } = await prisma.productPublic.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProductPublicDeleteManyArgs>(args?: SelectSubset<T, ProductPublicDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductPublics.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPublicUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProductPublics
+     * const productPublic = await prisma.productPublic.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProductPublicUpdateManyArgs>(args: SelectSubset<T, ProductPublicUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductPublics and returns the data updated in the database.
+     * @param {ProductPublicUpdateManyAndReturnArgs} args - Arguments to update many ProductPublics.
+     * @example
+     * // Update many ProductPublics
+     * const productPublic = await prisma.productPublic.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ProductPublics and only return the `productId`
+     * const productPublicWithProductIdOnly = await prisma.productPublic.updateManyAndReturn({
+     *   select: { productId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProductPublicUpdateManyAndReturnArgs>(args: SelectSubset<T, ProductPublicUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPublicPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProductPublic.
+     * @param {ProductPublicUpsertArgs} args - Arguments to update or create a ProductPublic.
+     * @example
+     * // Update or create a ProductPublic
+     * const productPublic = await prisma.productPublic.upsert({
+     *   create: {
+     *     // ... data to create a ProductPublic
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProductPublic we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProductPublicUpsertArgs>(args: SelectSubset<T, ProductPublicUpsertArgs<ExtArgs>>): Prisma__ProductPublicClient<$Result.GetResult<Prisma.$ProductPublicPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProductPublics.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPublicCountArgs} args - Arguments to filter ProductPublics to count.
+     * @example
+     * // Count the number of ProductPublics
+     * const count = await prisma.productPublic.count({
+     *   where: {
+     *     // ... the filter for the ProductPublics we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProductPublicCountArgs>(
+      args?: Subset<T, ProductPublicCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProductPublicCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProductPublic.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPublicAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProductPublicAggregateArgs>(args: Subset<T, ProductPublicAggregateArgs>): Prisma.PrismaPromise<GetProductPublicAggregateType<T>>
+
+    /**
+     * Group by ProductPublic.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductPublicGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProductPublicGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProductPublicGroupByArgs['orderBy'] }
+        : { orderBy?: ProductPublicGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProductPublicGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProductPublicGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProductPublic model
+   */
+  readonly fields: ProductPublicFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProductPublic.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProductPublicClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    product<T extends ProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductDefaultArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProductPublic model
+   */
+  interface ProductPublicFieldRefs {
+    readonly productId: FieldRef<"ProductPublic", 'String'>
+    readonly shortDesc: FieldRef<"ProductPublic", 'String'>
+    readonly longDesc: FieldRef<"ProductPublic", 'String'>
+    readonly aprBps: FieldRef<"ProductPublic", 'Int'>
+    readonly minAmount: FieldRef<"ProductPublic", 'Int'>
+    readonly saleStartAt: FieldRef<"ProductPublic", 'DateTime'>
+    readonly saleEndAt: FieldRef<"ProductPublic", 'DateTime'>
+    readonly thumbnailUrl: FieldRef<"ProductPublic", 'String'>
+    readonly targetAmount: FieldRef<"ProductPublic", 'Int'>
+    readonly raisedAmount: FieldRef<"ProductPublic", 'Int'>
+    readonly displayOrder: FieldRef<"ProductPublic", 'Int'>
+    readonly updatedAt: FieldRef<"ProductPublic", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProductPublic findUnique
+   */
+  export type ProductPublicFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPublic
+     */
+    select?: ProductPublicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPublic
+     */
+    omit?: ProductPublicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPublicInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductPublic to fetch.
+     */
+    where: ProductPublicWhereUniqueInput
+  }
+
+  /**
+   * ProductPublic findUniqueOrThrow
+   */
+  export type ProductPublicFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPublic
+     */
+    select?: ProductPublicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPublic
+     */
+    omit?: ProductPublicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPublicInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductPublic to fetch.
+     */
+    where: ProductPublicWhereUniqueInput
+  }
+
+  /**
+   * ProductPublic findFirst
+   */
+  export type ProductPublicFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPublic
+     */
+    select?: ProductPublicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPublic
+     */
+    omit?: ProductPublicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPublicInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductPublic to fetch.
+     */
+    where?: ProductPublicWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductPublics to fetch.
+     */
+    orderBy?: ProductPublicOrderByWithRelationInput | ProductPublicOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductPublics.
+     */
+    cursor?: ProductPublicWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductPublics from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductPublics.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductPublics.
+     */
+    distinct?: ProductPublicScalarFieldEnum | ProductPublicScalarFieldEnum[]
+  }
+
+  /**
+   * ProductPublic findFirstOrThrow
+   */
+  export type ProductPublicFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPublic
+     */
+    select?: ProductPublicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPublic
+     */
+    omit?: ProductPublicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPublicInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductPublic to fetch.
+     */
+    where?: ProductPublicWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductPublics to fetch.
+     */
+    orderBy?: ProductPublicOrderByWithRelationInput | ProductPublicOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductPublics.
+     */
+    cursor?: ProductPublicWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductPublics from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductPublics.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductPublics.
+     */
+    distinct?: ProductPublicScalarFieldEnum | ProductPublicScalarFieldEnum[]
+  }
+
+  /**
+   * ProductPublic findMany
+   */
+  export type ProductPublicFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPublic
+     */
+    select?: ProductPublicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPublic
+     */
+    omit?: ProductPublicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPublicInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductPublics to fetch.
+     */
+    where?: ProductPublicWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductPublics to fetch.
+     */
+    orderBy?: ProductPublicOrderByWithRelationInput | ProductPublicOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProductPublics.
+     */
+    cursor?: ProductPublicWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductPublics from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductPublics.
+     */
+    skip?: number
+    distinct?: ProductPublicScalarFieldEnum | ProductPublicScalarFieldEnum[]
+  }
+
+  /**
+   * ProductPublic create
+   */
+  export type ProductPublicCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPublic
+     */
+    select?: ProductPublicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPublic
+     */
+    omit?: ProductPublicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPublicInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProductPublic.
+     */
+    data: XOR<ProductPublicCreateInput, ProductPublicUncheckedCreateInput>
+  }
+
+  /**
+   * ProductPublic createMany
+   */
+  export type ProductPublicCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProductPublics.
+     */
+    data: ProductPublicCreateManyInput | ProductPublicCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProductPublic createManyAndReturn
+   */
+  export type ProductPublicCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPublic
+     */
+    select?: ProductPublicSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPublic
+     */
+    omit?: ProductPublicOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProductPublics.
+     */
+    data: ProductPublicCreateManyInput | ProductPublicCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPublicIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductPublic update
+   */
+  export type ProductPublicUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPublic
+     */
+    select?: ProductPublicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPublic
+     */
+    omit?: ProductPublicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPublicInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProductPublic.
+     */
+    data: XOR<ProductPublicUpdateInput, ProductPublicUncheckedUpdateInput>
+    /**
+     * Choose, which ProductPublic to update.
+     */
+    where: ProductPublicWhereUniqueInput
+  }
+
+  /**
+   * ProductPublic updateMany
+   */
+  export type ProductPublicUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProductPublics.
+     */
+    data: XOR<ProductPublicUpdateManyMutationInput, ProductPublicUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductPublics to update
+     */
+    where?: ProductPublicWhereInput
+    /**
+     * Limit how many ProductPublics to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductPublic updateManyAndReturn
+   */
+  export type ProductPublicUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPublic
+     */
+    select?: ProductPublicSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPublic
+     */
+    omit?: ProductPublicOmit<ExtArgs> | null
+    /**
+     * The data used to update ProductPublics.
+     */
+    data: XOR<ProductPublicUpdateManyMutationInput, ProductPublicUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductPublics to update
+     */
+    where?: ProductPublicWhereInput
+    /**
+     * Limit how many ProductPublics to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPublicIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductPublic upsert
+   */
+  export type ProductPublicUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPublic
+     */
+    select?: ProductPublicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPublic
+     */
+    omit?: ProductPublicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPublicInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProductPublic to update in case it exists.
+     */
+    where: ProductPublicWhereUniqueInput
+    /**
+     * In case the ProductPublic found by the `where` argument doesn't exist, create a new ProductPublic with this data.
+     */
+    create: XOR<ProductPublicCreateInput, ProductPublicUncheckedCreateInput>
+    /**
+     * In case the ProductPublic was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProductPublicUpdateInput, ProductPublicUncheckedUpdateInput>
+  }
+
+  /**
+   * ProductPublic delete
+   */
+  export type ProductPublicDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPublic
+     */
+    select?: ProductPublicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPublic
+     */
+    omit?: ProductPublicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPublicInclude<ExtArgs> | null
+    /**
+     * Filter which ProductPublic to delete.
+     */
+    where: ProductPublicWhereUniqueInput
+  }
+
+  /**
+   * ProductPublic deleteMany
+   */
+  export type ProductPublicDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductPublics to delete
+     */
+    where?: ProductPublicWhereInput
+    /**
+     * Limit how many ProductPublics to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductPublic without action
+   */
+  export type ProductPublicDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductPublic
+     */
+    select?: ProductPublicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductPublic
+     */
+    omit?: ProductPublicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductPublicInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ProductYieldTier
+   */
+
+  export type AggregateProductYieldTier = {
+    _count: ProductYieldTierCountAggregateOutputType | null
+    _avg: ProductYieldTierAvgAggregateOutputType | null
+    _sum: ProductYieldTierSumAggregateOutputType | null
+    _min: ProductYieldTierMinAggregateOutputType | null
+    _max: ProductYieldTierMaxAggregateOutputType | null
+  }
+
+  export type ProductYieldTierAvgAggregateOutputType = {
+    minDays: number | null
+    aprBps: number | null
+    priority: number | null
+  }
+
+  export type ProductYieldTierSumAggregateOutputType = {
+    minDays: number | null
+    aprBps: number | null
+    priority: number | null
+  }
+
+  export type ProductYieldTierMinAggregateOutputType = {
+    id: string | null
+    productId: string | null
+    minDays: number | null
+    aprBps: number | null
+    priority: number | null
+  }
+
+  export type ProductYieldTierMaxAggregateOutputType = {
+    id: string | null
+    productId: string | null
+    minDays: number | null
+    aprBps: number | null
+    priority: number | null
+  }
+
+  export type ProductYieldTierCountAggregateOutputType = {
+    id: number
+    productId: number
+    minDays: number
+    aprBps: number
+    priority: number
+    _all: number
+  }
+
+
+  export type ProductYieldTierAvgAggregateInputType = {
+    minDays?: true
+    aprBps?: true
+    priority?: true
+  }
+
+  export type ProductYieldTierSumAggregateInputType = {
+    minDays?: true
+    aprBps?: true
+    priority?: true
+  }
+
+  export type ProductYieldTierMinAggregateInputType = {
+    id?: true
+    productId?: true
+    minDays?: true
+    aprBps?: true
+    priority?: true
+  }
+
+  export type ProductYieldTierMaxAggregateInputType = {
+    id?: true
+    productId?: true
+    minDays?: true
+    aprBps?: true
+    priority?: true
+  }
+
+  export type ProductYieldTierCountAggregateInputType = {
+    id?: true
+    productId?: true
+    minDays?: true
+    aprBps?: true
+    priority?: true
+    _all?: true
+  }
+
+  export type ProductYieldTierAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductYieldTier to aggregate.
+     */
+    where?: ProductYieldTierWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductYieldTiers to fetch.
+     */
+    orderBy?: ProductYieldTierOrderByWithRelationInput | ProductYieldTierOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProductYieldTierWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductYieldTiers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductYieldTiers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProductYieldTiers
+    **/
+    _count?: true | ProductYieldTierCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ProductYieldTierAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProductYieldTierSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProductYieldTierMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProductYieldTierMaxAggregateInputType
+  }
+
+  export type GetProductYieldTierAggregateType<T extends ProductYieldTierAggregateArgs> = {
+        [P in keyof T & keyof AggregateProductYieldTier]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProductYieldTier[P]>
+      : GetScalarType<T[P], AggregateProductYieldTier[P]>
+  }
+
+
+
+
+  export type ProductYieldTierGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductYieldTierWhereInput
+    orderBy?: ProductYieldTierOrderByWithAggregationInput | ProductYieldTierOrderByWithAggregationInput[]
+    by: ProductYieldTierScalarFieldEnum[] | ProductYieldTierScalarFieldEnum
+    having?: ProductYieldTierScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProductYieldTierCountAggregateInputType | true
+    _avg?: ProductYieldTierAvgAggregateInputType
+    _sum?: ProductYieldTierSumAggregateInputType
+    _min?: ProductYieldTierMinAggregateInputType
+    _max?: ProductYieldTierMaxAggregateInputType
+  }
+
+  export type ProductYieldTierGroupByOutputType = {
+    id: string
+    productId: string
+    minDays: number
+    aprBps: number
+    priority: number
+    _count: ProductYieldTierCountAggregateOutputType | null
+    _avg: ProductYieldTierAvgAggregateOutputType | null
+    _sum: ProductYieldTierSumAggregateOutputType | null
+    _min: ProductYieldTierMinAggregateOutputType | null
+    _max: ProductYieldTierMaxAggregateOutputType | null
+  }
+
+  type GetProductYieldTierGroupByPayload<T extends ProductYieldTierGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProductYieldTierGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProductYieldTierGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProductYieldTierGroupByOutputType[P]>
+            : GetScalarType<T[P], ProductYieldTierGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProductYieldTierSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    productId?: boolean
+    minDays?: boolean
+    aprBps?: boolean
+    priority?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productYieldTier"]>
+
+  export type ProductYieldTierSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    productId?: boolean
+    minDays?: boolean
+    aprBps?: boolean
+    priority?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productYieldTier"]>
+
+  export type ProductYieldTierSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    productId?: boolean
+    minDays?: boolean
+    aprBps?: boolean
+    priority?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productYieldTier"]>
+
+  export type ProductYieldTierSelectScalar = {
+    id?: boolean
+    productId?: boolean
+    minDays?: boolean
+    aprBps?: boolean
+    priority?: boolean
+  }
+
+  export type ProductYieldTierOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "productId" | "minDays" | "aprBps" | "priority", ExtArgs["result"]["productYieldTier"]>
+  export type ProductYieldTierInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }
+  export type ProductYieldTierIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }
+  export type ProductYieldTierIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }
+
+  export type $ProductYieldTierPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProductYieldTier"
+    objects: {
+      product: Prisma.$ProductPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      productId: string
+      minDays: number
+      aprBps: number
+      priority: number
+    }, ExtArgs["result"]["productYieldTier"]>
+    composites: {}
+  }
+
+  type ProductYieldTierGetPayload<S extends boolean | null | undefined | ProductYieldTierDefaultArgs> = $Result.GetResult<Prisma.$ProductYieldTierPayload, S>
+
+  type ProductYieldTierCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProductYieldTierFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProductYieldTierCountAggregateInputType | true
+    }
+
+  export interface ProductYieldTierDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProductYieldTier'], meta: { name: 'ProductYieldTier' } }
+    /**
+     * Find zero or one ProductYieldTier that matches the filter.
+     * @param {ProductYieldTierFindUniqueArgs} args - Arguments to find a ProductYieldTier
+     * @example
+     * // Get one ProductYieldTier
+     * const productYieldTier = await prisma.productYieldTier.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProductYieldTierFindUniqueArgs>(args: SelectSubset<T, ProductYieldTierFindUniqueArgs<ExtArgs>>): Prisma__ProductYieldTierClient<$Result.GetResult<Prisma.$ProductYieldTierPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProductYieldTier that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProductYieldTierFindUniqueOrThrowArgs} args - Arguments to find a ProductYieldTier
+     * @example
+     * // Get one ProductYieldTier
+     * const productYieldTier = await prisma.productYieldTier.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProductYieldTierFindUniqueOrThrowArgs>(args: SelectSubset<T, ProductYieldTierFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProductYieldTierClient<$Result.GetResult<Prisma.$ProductYieldTierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductYieldTier that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductYieldTierFindFirstArgs} args - Arguments to find a ProductYieldTier
+     * @example
+     * // Get one ProductYieldTier
+     * const productYieldTier = await prisma.productYieldTier.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProductYieldTierFindFirstArgs>(args?: SelectSubset<T, ProductYieldTierFindFirstArgs<ExtArgs>>): Prisma__ProductYieldTierClient<$Result.GetResult<Prisma.$ProductYieldTierPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductYieldTier that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductYieldTierFindFirstOrThrowArgs} args - Arguments to find a ProductYieldTier
+     * @example
+     * // Get one ProductYieldTier
+     * const productYieldTier = await prisma.productYieldTier.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProductYieldTierFindFirstOrThrowArgs>(args?: SelectSubset<T, ProductYieldTierFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProductYieldTierClient<$Result.GetResult<Prisma.$ProductYieldTierPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProductYieldTiers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductYieldTierFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProductYieldTiers
+     * const productYieldTiers = await prisma.productYieldTier.findMany()
+     * 
+     * // Get first 10 ProductYieldTiers
+     * const productYieldTiers = await prisma.productYieldTier.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const productYieldTierWithIdOnly = await prisma.productYieldTier.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProductYieldTierFindManyArgs>(args?: SelectSubset<T, ProductYieldTierFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductYieldTierPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProductYieldTier.
+     * @param {ProductYieldTierCreateArgs} args - Arguments to create a ProductYieldTier.
+     * @example
+     * // Create one ProductYieldTier
+     * const ProductYieldTier = await prisma.productYieldTier.create({
+     *   data: {
+     *     // ... data to create a ProductYieldTier
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProductYieldTierCreateArgs>(args: SelectSubset<T, ProductYieldTierCreateArgs<ExtArgs>>): Prisma__ProductYieldTierClient<$Result.GetResult<Prisma.$ProductYieldTierPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProductYieldTiers.
+     * @param {ProductYieldTierCreateManyArgs} args - Arguments to create many ProductYieldTiers.
+     * @example
+     * // Create many ProductYieldTiers
+     * const productYieldTier = await prisma.productYieldTier.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProductYieldTierCreateManyArgs>(args?: SelectSubset<T, ProductYieldTierCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProductYieldTiers and returns the data saved in the database.
+     * @param {ProductYieldTierCreateManyAndReturnArgs} args - Arguments to create many ProductYieldTiers.
+     * @example
+     * // Create many ProductYieldTiers
+     * const productYieldTier = await prisma.productYieldTier.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ProductYieldTiers and only return the `id`
+     * const productYieldTierWithIdOnly = await prisma.productYieldTier.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProductYieldTierCreateManyAndReturnArgs>(args?: SelectSubset<T, ProductYieldTierCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductYieldTierPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProductYieldTier.
+     * @param {ProductYieldTierDeleteArgs} args - Arguments to delete one ProductYieldTier.
+     * @example
+     * // Delete one ProductYieldTier
+     * const ProductYieldTier = await prisma.productYieldTier.delete({
+     *   where: {
+     *     // ... filter to delete one ProductYieldTier
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProductYieldTierDeleteArgs>(args: SelectSubset<T, ProductYieldTierDeleteArgs<ExtArgs>>): Prisma__ProductYieldTierClient<$Result.GetResult<Prisma.$ProductYieldTierPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProductYieldTier.
+     * @param {ProductYieldTierUpdateArgs} args - Arguments to update one ProductYieldTier.
+     * @example
+     * // Update one ProductYieldTier
+     * const productYieldTier = await prisma.productYieldTier.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProductYieldTierUpdateArgs>(args: SelectSubset<T, ProductYieldTierUpdateArgs<ExtArgs>>): Prisma__ProductYieldTierClient<$Result.GetResult<Prisma.$ProductYieldTierPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProductYieldTiers.
+     * @param {ProductYieldTierDeleteManyArgs} args - Arguments to filter ProductYieldTiers to delete.
+     * @example
+     * // Delete a few ProductYieldTiers
+     * const { count } = await prisma.productYieldTier.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProductYieldTierDeleteManyArgs>(args?: SelectSubset<T, ProductYieldTierDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductYieldTiers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductYieldTierUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProductYieldTiers
+     * const productYieldTier = await prisma.productYieldTier.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProductYieldTierUpdateManyArgs>(args: SelectSubset<T, ProductYieldTierUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductYieldTiers and returns the data updated in the database.
+     * @param {ProductYieldTierUpdateManyAndReturnArgs} args - Arguments to update many ProductYieldTiers.
+     * @example
+     * // Update many ProductYieldTiers
+     * const productYieldTier = await prisma.productYieldTier.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ProductYieldTiers and only return the `id`
+     * const productYieldTierWithIdOnly = await prisma.productYieldTier.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProductYieldTierUpdateManyAndReturnArgs>(args: SelectSubset<T, ProductYieldTierUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductYieldTierPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProductYieldTier.
+     * @param {ProductYieldTierUpsertArgs} args - Arguments to update or create a ProductYieldTier.
+     * @example
+     * // Update or create a ProductYieldTier
+     * const productYieldTier = await prisma.productYieldTier.upsert({
+     *   create: {
+     *     // ... data to create a ProductYieldTier
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProductYieldTier we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProductYieldTierUpsertArgs>(args: SelectSubset<T, ProductYieldTierUpsertArgs<ExtArgs>>): Prisma__ProductYieldTierClient<$Result.GetResult<Prisma.$ProductYieldTierPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProductYieldTiers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductYieldTierCountArgs} args - Arguments to filter ProductYieldTiers to count.
+     * @example
+     * // Count the number of ProductYieldTiers
+     * const count = await prisma.productYieldTier.count({
+     *   where: {
+     *     // ... the filter for the ProductYieldTiers we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProductYieldTierCountArgs>(
+      args?: Subset<T, ProductYieldTierCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProductYieldTierCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProductYieldTier.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductYieldTierAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProductYieldTierAggregateArgs>(args: Subset<T, ProductYieldTierAggregateArgs>): Prisma.PrismaPromise<GetProductYieldTierAggregateType<T>>
+
+    /**
+     * Group by ProductYieldTier.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductYieldTierGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProductYieldTierGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProductYieldTierGroupByArgs['orderBy'] }
+        : { orderBy?: ProductYieldTierGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProductYieldTierGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProductYieldTierGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProductYieldTier model
+   */
+  readonly fields: ProductYieldTierFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProductYieldTier.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProductYieldTierClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    product<T extends ProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductDefaultArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProductYieldTier model
+   */
+  interface ProductYieldTierFieldRefs {
+    readonly id: FieldRef<"ProductYieldTier", 'String'>
+    readonly productId: FieldRef<"ProductYieldTier", 'String'>
+    readonly minDays: FieldRef<"ProductYieldTier", 'Int'>
+    readonly aprBps: FieldRef<"ProductYieldTier", 'Int'>
+    readonly priority: FieldRef<"ProductYieldTier", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProductYieldTier findUnique
+   */
+  export type ProductYieldTierFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductYieldTier
+     */
+    select?: ProductYieldTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductYieldTier
+     */
+    omit?: ProductYieldTierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductYieldTierInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductYieldTier to fetch.
+     */
+    where: ProductYieldTierWhereUniqueInput
+  }
+
+  /**
+   * ProductYieldTier findUniqueOrThrow
+   */
+  export type ProductYieldTierFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductYieldTier
+     */
+    select?: ProductYieldTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductYieldTier
+     */
+    omit?: ProductYieldTierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductYieldTierInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductYieldTier to fetch.
+     */
+    where: ProductYieldTierWhereUniqueInput
+  }
+
+  /**
+   * ProductYieldTier findFirst
+   */
+  export type ProductYieldTierFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductYieldTier
+     */
+    select?: ProductYieldTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductYieldTier
+     */
+    omit?: ProductYieldTierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductYieldTierInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductYieldTier to fetch.
+     */
+    where?: ProductYieldTierWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductYieldTiers to fetch.
+     */
+    orderBy?: ProductYieldTierOrderByWithRelationInput | ProductYieldTierOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductYieldTiers.
+     */
+    cursor?: ProductYieldTierWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductYieldTiers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductYieldTiers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductYieldTiers.
+     */
+    distinct?: ProductYieldTierScalarFieldEnum | ProductYieldTierScalarFieldEnum[]
+  }
+
+  /**
+   * ProductYieldTier findFirstOrThrow
+   */
+  export type ProductYieldTierFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductYieldTier
+     */
+    select?: ProductYieldTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductYieldTier
+     */
+    omit?: ProductYieldTierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductYieldTierInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductYieldTier to fetch.
+     */
+    where?: ProductYieldTierWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductYieldTiers to fetch.
+     */
+    orderBy?: ProductYieldTierOrderByWithRelationInput | ProductYieldTierOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductYieldTiers.
+     */
+    cursor?: ProductYieldTierWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductYieldTiers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductYieldTiers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductYieldTiers.
+     */
+    distinct?: ProductYieldTierScalarFieldEnum | ProductYieldTierScalarFieldEnum[]
+  }
+
+  /**
+   * ProductYieldTier findMany
+   */
+  export type ProductYieldTierFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductYieldTier
+     */
+    select?: ProductYieldTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductYieldTier
+     */
+    omit?: ProductYieldTierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductYieldTierInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductYieldTiers to fetch.
+     */
+    where?: ProductYieldTierWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductYieldTiers to fetch.
+     */
+    orderBy?: ProductYieldTierOrderByWithRelationInput | ProductYieldTierOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProductYieldTiers.
+     */
+    cursor?: ProductYieldTierWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductYieldTiers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductYieldTiers.
+     */
+    skip?: number
+    distinct?: ProductYieldTierScalarFieldEnum | ProductYieldTierScalarFieldEnum[]
+  }
+
+  /**
+   * ProductYieldTier create
+   */
+  export type ProductYieldTierCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductYieldTier
+     */
+    select?: ProductYieldTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductYieldTier
+     */
+    omit?: ProductYieldTierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductYieldTierInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProductYieldTier.
+     */
+    data: XOR<ProductYieldTierCreateInput, ProductYieldTierUncheckedCreateInput>
+  }
+
+  /**
+   * ProductYieldTier createMany
+   */
+  export type ProductYieldTierCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProductYieldTiers.
+     */
+    data: ProductYieldTierCreateManyInput | ProductYieldTierCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProductYieldTier createManyAndReturn
+   */
+  export type ProductYieldTierCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductYieldTier
+     */
+    select?: ProductYieldTierSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductYieldTier
+     */
+    omit?: ProductYieldTierOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProductYieldTiers.
+     */
+    data: ProductYieldTierCreateManyInput | ProductYieldTierCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductYieldTierIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductYieldTier update
+   */
+  export type ProductYieldTierUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductYieldTier
+     */
+    select?: ProductYieldTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductYieldTier
+     */
+    omit?: ProductYieldTierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductYieldTierInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProductYieldTier.
+     */
+    data: XOR<ProductYieldTierUpdateInput, ProductYieldTierUncheckedUpdateInput>
+    /**
+     * Choose, which ProductYieldTier to update.
+     */
+    where: ProductYieldTierWhereUniqueInput
+  }
+
+  /**
+   * ProductYieldTier updateMany
+   */
+  export type ProductYieldTierUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProductYieldTiers.
+     */
+    data: XOR<ProductYieldTierUpdateManyMutationInput, ProductYieldTierUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductYieldTiers to update
+     */
+    where?: ProductYieldTierWhereInput
+    /**
+     * Limit how many ProductYieldTiers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductYieldTier updateManyAndReturn
+   */
+  export type ProductYieldTierUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductYieldTier
+     */
+    select?: ProductYieldTierSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductYieldTier
+     */
+    omit?: ProductYieldTierOmit<ExtArgs> | null
+    /**
+     * The data used to update ProductYieldTiers.
+     */
+    data: XOR<ProductYieldTierUpdateManyMutationInput, ProductYieldTierUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductYieldTiers to update
+     */
+    where?: ProductYieldTierWhereInput
+    /**
+     * Limit how many ProductYieldTiers to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductYieldTierIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductYieldTier upsert
+   */
+  export type ProductYieldTierUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductYieldTier
+     */
+    select?: ProductYieldTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductYieldTier
+     */
+    omit?: ProductYieldTierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductYieldTierInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProductYieldTier to update in case it exists.
+     */
+    where: ProductYieldTierWhereUniqueInput
+    /**
+     * In case the ProductYieldTier found by the `where` argument doesn't exist, create a new ProductYieldTier with this data.
+     */
+    create: XOR<ProductYieldTierCreateInput, ProductYieldTierUncheckedCreateInput>
+    /**
+     * In case the ProductYieldTier was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProductYieldTierUpdateInput, ProductYieldTierUncheckedUpdateInput>
+  }
+
+  /**
+   * ProductYieldTier delete
+   */
+  export type ProductYieldTierDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductYieldTier
+     */
+    select?: ProductYieldTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductYieldTier
+     */
+    omit?: ProductYieldTierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductYieldTierInclude<ExtArgs> | null
+    /**
+     * Filter which ProductYieldTier to delete.
+     */
+    where: ProductYieldTierWhereUniqueInput
+  }
+
+  /**
+   * ProductYieldTier deleteMany
+   */
+  export type ProductYieldTierDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductYieldTiers to delete
+     */
+    where?: ProductYieldTierWhereInput
+    /**
+     * Limit how many ProductYieldTiers to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductYieldTier without action
+   */
+  export type ProductYieldTierDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductYieldTier
+     */
+    select?: ProductYieldTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductYieldTier
+     */
+    omit?: ProductYieldTierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductYieldTierInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model SupportInquiry
    */
 
@@ -14902,8 +17871,8 @@ export namespace Prisma {
     content?: boolean
     ipAddress?: boolean
     userAgent?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
     files?: boolean | SupportInquiry$filesArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
     _count?: boolean | SupportInquiryCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["supportInquiry"]>
 
@@ -14959,8 +17928,8 @@ export namespace Prisma {
 
   export type SupportInquiryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "userId" | "type" | "status" | "phone" | "email" | "writer" | "title" | "content" | "ipAddress" | "userAgent", ExtArgs["result"]["supportInquiry"]>
   export type SupportInquiryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
     files?: boolean | SupportInquiry$filesArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
     _count?: boolean | SupportInquiryCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type SupportInquiryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -14973,8 +17942,8 @@ export namespace Prisma {
   export type $SupportInquiryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "SupportInquiry"
     objects: {
-      user: Prisma.$UserPayload<ExtArgs>
       files: Prisma.$SupportFilePayload<ExtArgs>[]
+      user: Prisma.$UserPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -15384,8 +18353,8 @@ export namespace Prisma {
    */
   export interface Prisma__SupportInquiryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     files<T extends SupportInquiry$filesArgs<ExtArgs> = {}>(args?: Subset<T, SupportInquiry$filesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupportFilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -17304,16 +20273,18 @@ export namespace Prisma {
     referralCode?: boolean
     referrerId?: boolean
     deletedAt?: boolean
-    referrer?: boolean | User$referrerArgs<ExtArgs>
-    referees?: boolean | User$refereesArgs<ExtArgs>
     bankAccounts?: boolean | User$bankAccountsArgs<ExtArgs>
-    positions?: boolean | User$positionsArgs<ExtArgs>
     histories?: boolean | User$historiesArgs<ExtArgs>
     inquiries?: boolean | User$inquiriesArgs<ExtArgs>
-    marketingConsents?: boolean | User$marketingConsentsArgs<ExtArgs>
-    SupportInquiry?: boolean | User$SupportInquiryArgs<ExtArgs>
     InquiryAttachment?: boolean | User$InquiryAttachmentArgs<ExtArgs>
+    marketingConsents?: boolean | User$marketingConsentsArgs<ExtArgs>
     Order?: boolean | User$OrderArgs<ExtArgs>
+    SupportInquiry?: boolean | User$SupportInquiryArgs<ExtArgs>
+    referrer?: boolean | User$referrerArgs<ExtArgs>
+    referees?: boolean | User$refereesArgs<ExtArgs>
+    positions?: boolean | User$positionsArgs<ExtArgs>
+    withdrawDailyStats?: boolean | User$withdrawDailyStatsArgs<ExtArgs>
+    withdrawRequests?: boolean | User$withdrawRequestsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -17384,16 +20355,18 @@ export namespace Prisma {
 
   export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "email" | "role" | "passwordHash" | "name" | "phone" | "marketingOptIn" | "emailVerifiedAt" | "phoneVerifiedAt" | "dob" | "address" | "addressDetail" | "postcode" | "referralCode" | "referrerId" | "deletedAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    referrer?: boolean | User$referrerArgs<ExtArgs>
-    referees?: boolean | User$refereesArgs<ExtArgs>
     bankAccounts?: boolean | User$bankAccountsArgs<ExtArgs>
-    positions?: boolean | User$positionsArgs<ExtArgs>
     histories?: boolean | User$historiesArgs<ExtArgs>
     inquiries?: boolean | User$inquiriesArgs<ExtArgs>
-    marketingConsents?: boolean | User$marketingConsentsArgs<ExtArgs>
-    SupportInquiry?: boolean | User$SupportInquiryArgs<ExtArgs>
     InquiryAttachment?: boolean | User$InquiryAttachmentArgs<ExtArgs>
+    marketingConsents?: boolean | User$marketingConsentsArgs<ExtArgs>
     Order?: boolean | User$OrderArgs<ExtArgs>
+    SupportInquiry?: boolean | User$SupportInquiryArgs<ExtArgs>
+    referrer?: boolean | User$referrerArgs<ExtArgs>
+    referees?: boolean | User$refereesArgs<ExtArgs>
+    positions?: boolean | User$positionsArgs<ExtArgs>
+    withdrawDailyStats?: boolean | User$withdrawDailyStatsArgs<ExtArgs>
+    withdrawRequests?: boolean | User$withdrawRequestsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -17406,16 +20379,18 @@ export namespace Prisma {
   export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "User"
     objects: {
-      referrer: Prisma.$UserPayload<ExtArgs> | null
-      referees: Prisma.$UserPayload<ExtArgs>[]
       bankAccounts: Prisma.$BankAccountPayload<ExtArgs>[]
-      positions: Prisma.$UserPositionPayload<ExtArgs>[]
       histories: Prisma.$HistoryPayload<ExtArgs>[]
       inquiries: Prisma.$InquiryPayload<ExtArgs>[]
-      marketingConsents: Prisma.$MarketingConsentPayload<ExtArgs>[]
-      SupportInquiry: Prisma.$SupportInquiryPayload<ExtArgs>[]
       InquiryAttachment: Prisma.$InquiryAttachmentPayload<ExtArgs>[]
+      marketingConsents: Prisma.$MarketingConsentPayload<ExtArgs>[]
       Order: Prisma.$OrderPayload<ExtArgs>[]
+      SupportInquiry: Prisma.$SupportInquiryPayload<ExtArgs>[]
+      referrer: Prisma.$UserPayload<ExtArgs> | null
+      referees: Prisma.$UserPayload<ExtArgs>[]
+      positions: Prisma.$UserPositionPayload<ExtArgs>[]
+      withdrawDailyStats: Prisma.$WithdrawDailyStatPayload<ExtArgs>[]
+      withdrawRequests: Prisma.$WithdrawRequestPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -17830,16 +20805,18 @@ export namespace Prisma {
    */
   export interface Prisma__UserClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    referrer<T extends User$referrerArgs<ExtArgs> = {}>(args?: Subset<T, User$referrerArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    referees<T extends User$refereesArgs<ExtArgs> = {}>(args?: Subset<T, User$refereesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     bankAccounts<T extends User$bankAccountsArgs<ExtArgs> = {}>(args?: Subset<T, User$bankAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BankAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    positions<T extends User$positionsArgs<ExtArgs> = {}>(args?: Subset<T, User$positionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPositionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     histories<T extends User$historiesArgs<ExtArgs> = {}>(args?: Subset<T, User$historiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     inquiries<T extends User$inquiriesArgs<ExtArgs> = {}>(args?: Subset<T, User$inquiriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InquiryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    marketingConsents<T extends User$marketingConsentsArgs<ExtArgs> = {}>(args?: Subset<T, User$marketingConsentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MarketingConsentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    SupportInquiry<T extends User$SupportInquiryArgs<ExtArgs> = {}>(args?: Subset<T, User$SupportInquiryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupportInquiryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     InquiryAttachment<T extends User$InquiryAttachmentArgs<ExtArgs> = {}>(args?: Subset<T, User$InquiryAttachmentArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InquiryAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    marketingConsents<T extends User$marketingConsentsArgs<ExtArgs> = {}>(args?: Subset<T, User$marketingConsentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MarketingConsentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     Order<T extends User$OrderArgs<ExtArgs> = {}>(args?: Subset<T, User$OrderArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    SupportInquiry<T extends User$SupportInquiryArgs<ExtArgs> = {}>(args?: Subset<T, User$SupportInquiryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupportInquiryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    referrer<T extends User$referrerArgs<ExtArgs> = {}>(args?: Subset<T, User$referrerArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    referees<T extends User$refereesArgs<ExtArgs> = {}>(args?: Subset<T, User$refereesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    positions<T extends User$positionsArgs<ExtArgs> = {}>(args?: Subset<T, User$positionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPositionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    withdrawDailyStats<T extends User$withdrawDailyStatsArgs<ExtArgs> = {}>(args?: Subset<T, User$withdrawDailyStatsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WithdrawDailyStatPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    withdrawRequests<T extends User$withdrawRequestsArgs<ExtArgs> = {}>(args?: Subset<T, User$withdrawRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WithdrawRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -18283,49 +21260,6 @@ export namespace Prisma {
   }
 
   /**
-   * User.referrer
-   */
-  export type User$referrerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the User
-     */
-    select?: UserSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the User
-     */
-    omit?: UserOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UserInclude<ExtArgs> | null
-    where?: UserWhereInput
-  }
-
-  /**
-   * User.referees
-   */
-  export type User$refereesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the User
-     */
-    select?: UserSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the User
-     */
-    omit?: UserOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UserInclude<ExtArgs> | null
-    where?: UserWhereInput
-    orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
-    cursor?: UserWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
-  }
-
-  /**
    * User.bankAccounts
    */
   export type User$bankAccountsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -18347,30 +21281,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: BankAccountScalarFieldEnum | BankAccountScalarFieldEnum[]
-  }
-
-  /**
-   * User.positions
-   */
-  export type User$positionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the UserPosition
-     */
-    select?: UserPositionSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the UserPosition
-     */
-    omit?: UserPositionOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UserPositionInclude<ExtArgs> | null
-    where?: UserPositionWhereInput
-    orderBy?: UserPositionOrderByWithRelationInput | UserPositionOrderByWithRelationInput[]
-    cursor?: UserPositionWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: UserPositionScalarFieldEnum | UserPositionScalarFieldEnum[]
   }
 
   /**
@@ -18422,6 +21332,30 @@ export namespace Prisma {
   }
 
   /**
+   * User.InquiryAttachment
+   */
+  export type User$InquiryAttachmentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InquiryAttachment
+     */
+    select?: InquiryAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InquiryAttachment
+     */
+    omit?: InquiryAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InquiryAttachmentInclude<ExtArgs> | null
+    where?: InquiryAttachmentWhereInput
+    orderBy?: InquiryAttachmentOrderByWithRelationInput | InquiryAttachmentOrderByWithRelationInput[]
+    cursor?: InquiryAttachmentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InquiryAttachmentScalarFieldEnum | InquiryAttachmentScalarFieldEnum[]
+  }
+
+  /**
    * User.marketingConsents
    */
   export type User$marketingConsentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -18443,6 +21377,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: MarketingConsentScalarFieldEnum | MarketingConsentScalarFieldEnum[]
+  }
+
+  /**
+   * User.Order
+   */
+  export type User$OrderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Order
+     */
+    select?: OrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Order
+     */
+    omit?: OrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderInclude<ExtArgs> | null
+    where?: OrderWhereInput
+    orderBy?: OrderOrderByWithRelationInput | OrderOrderByWithRelationInput[]
+    cursor?: OrderWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrderScalarFieldEnum | OrderScalarFieldEnum[]
   }
 
   /**
@@ -18470,51 +21428,118 @@ export namespace Prisma {
   }
 
   /**
-   * User.InquiryAttachment
+   * User.referrer
    */
-  export type User$InquiryAttachmentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type User$referrerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the InquiryAttachment
+     * Select specific fields to fetch from the User
      */
-    select?: InquiryAttachmentSelect<ExtArgs> | null
+    select?: UserSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the InquiryAttachment
+     * Omit specific fields from the User
      */
-    omit?: InquiryAttachmentOmit<ExtArgs> | null
+    omit?: UserOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: InquiryAttachmentInclude<ExtArgs> | null
-    where?: InquiryAttachmentWhereInput
-    orderBy?: InquiryAttachmentOrderByWithRelationInput | InquiryAttachmentOrderByWithRelationInput[]
-    cursor?: InquiryAttachmentWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: InquiryAttachmentScalarFieldEnum | InquiryAttachmentScalarFieldEnum[]
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
   }
 
   /**
-   * User.Order
+   * User.referees
    */
-  export type User$OrderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type User$refereesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Order
+     * Select specific fields to fetch from the User
      */
-    select?: OrderSelect<ExtArgs> | null
+    select?: UserSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Order
+     * Omit specific fields from the User
      */
-    omit?: OrderOmit<ExtArgs> | null
+    omit?: UserOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: OrderInclude<ExtArgs> | null
-    where?: OrderWhereInput
-    orderBy?: OrderOrderByWithRelationInput | OrderOrderByWithRelationInput[]
-    cursor?: OrderWhereUniqueInput
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+    orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
+    cursor?: UserWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: OrderScalarFieldEnum | OrderScalarFieldEnum[]
+    distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
+  }
+
+  /**
+   * User.positions
+   */
+  export type User$positionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserPosition
+     */
+    select?: UserPositionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserPosition
+     */
+    omit?: UserPositionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserPositionInclude<ExtArgs> | null
+    where?: UserPositionWhereInput
+    orderBy?: UserPositionOrderByWithRelationInput | UserPositionOrderByWithRelationInput[]
+    cursor?: UserPositionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UserPositionScalarFieldEnum | UserPositionScalarFieldEnum[]
+  }
+
+  /**
+   * User.withdrawDailyStats
+   */
+  export type User$withdrawDailyStatsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawDailyStat
+     */
+    select?: WithdrawDailyStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawDailyStat
+     */
+    omit?: WithdrawDailyStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawDailyStatInclude<ExtArgs> | null
+    where?: WithdrawDailyStatWhereInput
+    orderBy?: WithdrawDailyStatOrderByWithRelationInput | WithdrawDailyStatOrderByWithRelationInput[]
+    cursor?: WithdrawDailyStatWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WithdrawDailyStatScalarFieldEnum | WithdrawDailyStatScalarFieldEnum[]
+  }
+
+  /**
+   * User.withdrawRequests
+   */
+  export type User$withdrawRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawRequest
+     */
+    select?: WithdrawRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawRequest
+     */
+    omit?: WithdrawRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawRequestInclude<ExtArgs> | null
+    where?: WithdrawRequestWhereInput
+    orderBy?: WithdrawRequestOrderByWithRelationInput | WithdrawRequestOrderByWithRelationInput[]
+    cursor?: WithdrawRequestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WithdrawRequestScalarFieldEnum | WithdrawRequestScalarFieldEnum[]
   }
 
   /**
@@ -18551,11 +21576,15 @@ export namespace Prisma {
   export type UserPositionAvgAggregateOutputType = {
     quantity: Decimal | null
     amount: Decimal | null
+    accruedKrw: number | null
+    availableKrw: number | null
   }
 
   export type UserPositionSumAggregateOutputType = {
     quantity: Decimal | null
     amount: Decimal | null
+    accruedKrw: number | null
+    availableKrw: number | null
   }
 
   export type UserPositionMinAggregateOutputType = {
@@ -18566,6 +21595,14 @@ export namespace Prisma {
     productId: string | null
     quantity: Decimal | null
     amount: Decimal | null
+    startDate: Date | null
+    endDate: Date | null
+    status: $Enums.PositionStatus | null
+    haltedAt: Date | null
+    closedAt: Date | null
+    accruedKrw: number | null
+    availableKrw: number | null
+    lastAccruedAt: Date | null
   }
 
   export type UserPositionMaxAggregateOutputType = {
@@ -18576,6 +21613,14 @@ export namespace Prisma {
     productId: string | null
     quantity: Decimal | null
     amount: Decimal | null
+    startDate: Date | null
+    endDate: Date | null
+    status: $Enums.PositionStatus | null
+    haltedAt: Date | null
+    closedAt: Date | null
+    accruedKrw: number | null
+    availableKrw: number | null
+    lastAccruedAt: Date | null
   }
 
   export type UserPositionCountAggregateOutputType = {
@@ -18586,6 +21631,14 @@ export namespace Prisma {
     productId: number
     quantity: number
     amount: number
+    startDate: number
+    endDate: number
+    status: number
+    haltedAt: number
+    closedAt: number
+    accruedKrw: number
+    availableKrw: number
+    lastAccruedAt: number
     _all: number
   }
 
@@ -18593,11 +21646,15 @@ export namespace Prisma {
   export type UserPositionAvgAggregateInputType = {
     quantity?: true
     amount?: true
+    accruedKrw?: true
+    availableKrw?: true
   }
 
   export type UserPositionSumAggregateInputType = {
     quantity?: true
     amount?: true
+    accruedKrw?: true
+    availableKrw?: true
   }
 
   export type UserPositionMinAggregateInputType = {
@@ -18608,6 +21665,14 @@ export namespace Prisma {
     productId?: true
     quantity?: true
     amount?: true
+    startDate?: true
+    endDate?: true
+    status?: true
+    haltedAt?: true
+    closedAt?: true
+    accruedKrw?: true
+    availableKrw?: true
+    lastAccruedAt?: true
   }
 
   export type UserPositionMaxAggregateInputType = {
@@ -18618,6 +21683,14 @@ export namespace Prisma {
     productId?: true
     quantity?: true
     amount?: true
+    startDate?: true
+    endDate?: true
+    status?: true
+    haltedAt?: true
+    closedAt?: true
+    accruedKrw?: true
+    availableKrw?: true
+    lastAccruedAt?: true
   }
 
   export type UserPositionCountAggregateInputType = {
@@ -18628,6 +21701,14 @@ export namespace Prisma {
     productId?: true
     quantity?: true
     amount?: true
+    startDate?: true
+    endDate?: true
+    status?: true
+    haltedAt?: true
+    closedAt?: true
+    accruedKrw?: true
+    availableKrw?: true
+    lastAccruedAt?: true
     _all?: true
   }
 
@@ -18725,6 +21806,14 @@ export namespace Prisma {
     productId: string
     quantity: Decimal
     amount: Decimal
+    startDate: Date
+    endDate: Date
+    status: $Enums.PositionStatus
+    haltedAt: Date | null
+    closedAt: Date | null
+    accruedKrw: number
+    availableKrw: number
+    lastAccruedAt: Date
     _count: UserPositionCountAggregateOutputType | null
     _avg: UserPositionAvgAggregateOutputType | null
     _sum: UserPositionSumAggregateOutputType | null
@@ -18754,8 +21843,19 @@ export namespace Prisma {
     productId?: boolean
     quantity?: boolean
     amount?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
+    startDate?: boolean
+    endDate?: boolean
+    status?: boolean
+    haltedAt?: boolean
+    closedAt?: boolean
+    accruedKrw?: boolean
+    availableKrw?: boolean
+    lastAccruedAt?: boolean
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    withdrawRequests?: boolean | UserPosition$withdrawRequestsArgs<ExtArgs>
+    histories?: boolean | UserPosition$historiesArgs<ExtArgs>
+    _count?: boolean | UserPositionCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["userPosition"]>
 
   export type UserPositionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -18766,8 +21866,16 @@ export namespace Prisma {
     productId?: boolean
     quantity?: boolean
     amount?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
+    startDate?: boolean
+    endDate?: boolean
+    status?: boolean
+    haltedAt?: boolean
+    closedAt?: boolean
+    accruedKrw?: boolean
+    availableKrw?: boolean
+    lastAccruedAt?: boolean
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["userPosition"]>
 
   export type UserPositionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -18778,8 +21886,16 @@ export namespace Prisma {
     productId?: boolean
     quantity?: boolean
     amount?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
+    startDate?: boolean
+    endDate?: boolean
+    status?: boolean
+    haltedAt?: boolean
+    closedAt?: boolean
+    accruedKrw?: boolean
+    availableKrw?: boolean
+    lastAccruedAt?: boolean
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["userPosition"]>
 
   export type UserPositionSelectScalar = {
@@ -18790,42 +21906,57 @@ export namespace Prisma {
     productId?: boolean
     quantity?: boolean
     amount?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    status?: boolean
+    haltedAt?: boolean
+    closedAt?: boolean
+    accruedKrw?: boolean
+    availableKrw?: boolean
+    lastAccruedAt?: boolean
   }
 
-  export type UserPositionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "userId" | "productId" | "quantity" | "amount", ExtArgs["result"]["userPosition"]>
+  export type UserPositionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "userId" | "productId" | "quantity" | "amount" | "startDate" | "endDate" | "status" | "haltedAt" | "closedAt" | "accruedKrw" | "availableKrw" | "lastAccruedAt", ExtArgs["result"]["userPosition"]>
   export type UserPositionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    withdrawRequests?: boolean | UserPosition$withdrawRequestsArgs<ExtArgs>
+    histories?: boolean | UserPosition$historiesArgs<ExtArgs>
+    _count?: boolean | UserPositionCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserPositionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
   }
   export type UserPositionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
   }
 
   export type $UserPositionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "UserPosition"
     objects: {
-      user: Prisma.$UserPayload<ExtArgs>
       product: Prisma.$ProductPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
+      withdrawRequests: Prisma.$WithdrawRequestPayload<ExtArgs>[]
+      histories: Prisma.$HistoryPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       createdAt: Date
       updatedAt: Date
-      /**
-       * 소� 자·대상 상품
-       */
       userId: string
       productId: string
-      /**
-       * 현재 잔� (집계 값)
-       */
       quantity: Prisma.Decimal
       amount: Prisma.Decimal
+      startDate: Date
+      endDate: Date
+      status: $Enums.PositionStatus
+      haltedAt: Date | null
+      closedAt: Date | null
+      accruedKrw: number
+      availableKrw: number
+      lastAccruedAt: Date
     }, ExtArgs["result"]["userPosition"]>
     composites: {}
   }
@@ -19220,8 +22351,10 @@ export namespace Prisma {
    */
   export interface Prisma__UserPositionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     product<T extends ProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductDefaultArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    withdrawRequests<T extends UserPosition$withdrawRequestsArgs<ExtArgs> = {}>(args?: Subset<T, UserPosition$withdrawRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WithdrawRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    histories<T extends UserPosition$historiesArgs<ExtArgs> = {}>(args?: Subset<T, UserPosition$historiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -19258,6 +22391,14 @@ export namespace Prisma {
     readonly productId: FieldRef<"UserPosition", 'String'>
     readonly quantity: FieldRef<"UserPosition", 'Decimal'>
     readonly amount: FieldRef<"UserPosition", 'Decimal'>
+    readonly startDate: FieldRef<"UserPosition", 'DateTime'>
+    readonly endDate: FieldRef<"UserPosition", 'DateTime'>
+    readonly status: FieldRef<"UserPosition", 'PositionStatus'>
+    readonly haltedAt: FieldRef<"UserPosition", 'DateTime'>
+    readonly closedAt: FieldRef<"UserPosition", 'DateTime'>
+    readonly accruedKrw: FieldRef<"UserPosition", 'Int'>
+    readonly availableKrw: FieldRef<"UserPosition", 'Int'>
+    readonly lastAccruedAt: FieldRef<"UserPosition", 'DateTime'>
   }
     
 
@@ -19654,6 +22795,54 @@ export namespace Prisma {
   }
 
   /**
+   * UserPosition.withdrawRequests
+   */
+  export type UserPosition$withdrawRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawRequest
+     */
+    select?: WithdrawRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawRequest
+     */
+    omit?: WithdrawRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawRequestInclude<ExtArgs> | null
+    where?: WithdrawRequestWhereInput
+    orderBy?: WithdrawRequestOrderByWithRelationInput | WithdrawRequestOrderByWithRelationInput[]
+    cursor?: WithdrawRequestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WithdrawRequestScalarFieldEnum | WithdrawRequestScalarFieldEnum[]
+  }
+
+  /**
+   * UserPosition.histories
+   */
+  export type UserPosition$historiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the History
+     */
+    select?: HistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the History
+     */
+    omit?: HistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HistoryInclude<ExtArgs> | null
+    where?: HistoryWhereInput
+    orderBy?: HistoryOrderByWithRelationInput | HistoryOrderByWithRelationInput[]
+    cursor?: HistoryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: HistoryScalarFieldEnum | HistoryScalarFieldEnum[]
+  }
+
+  /**
    * UserPosition without action
    */
   export type UserPositionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -19669,6 +22858,2417 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: UserPositionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model WithdrawDailyStat
+   */
+
+  export type AggregateWithdrawDailyStat = {
+    _count: WithdrawDailyStatCountAggregateOutputType | null
+    _avg: WithdrawDailyStatAvgAggregateOutputType | null
+    _sum: WithdrawDailyStatSumAggregateOutputType | null
+    _min: WithdrawDailyStatMinAggregateOutputType | null
+    _max: WithdrawDailyStatMaxAggregateOutputType | null
+  }
+
+  export type WithdrawDailyStatAvgAggregateOutputType = {
+    count: number | null
+  }
+
+  export type WithdrawDailyStatSumAggregateOutputType = {
+    count: number | null
+  }
+
+  export type WithdrawDailyStatMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    yyyymmdd: string | null
+    count: number | null
+    updatedAt: Date | null
+  }
+
+  export type WithdrawDailyStatMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    yyyymmdd: string | null
+    count: number | null
+    updatedAt: Date | null
+  }
+
+  export type WithdrawDailyStatCountAggregateOutputType = {
+    id: number
+    userId: number
+    yyyymmdd: number
+    count: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type WithdrawDailyStatAvgAggregateInputType = {
+    count?: true
+  }
+
+  export type WithdrawDailyStatSumAggregateInputType = {
+    count?: true
+  }
+
+  export type WithdrawDailyStatMinAggregateInputType = {
+    id?: true
+    userId?: true
+    yyyymmdd?: true
+    count?: true
+    updatedAt?: true
+  }
+
+  export type WithdrawDailyStatMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    yyyymmdd?: true
+    count?: true
+    updatedAt?: true
+  }
+
+  export type WithdrawDailyStatCountAggregateInputType = {
+    id?: true
+    userId?: true
+    yyyymmdd?: true
+    count?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type WithdrawDailyStatAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WithdrawDailyStat to aggregate.
+     */
+    where?: WithdrawDailyStatWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WithdrawDailyStats to fetch.
+     */
+    orderBy?: WithdrawDailyStatOrderByWithRelationInput | WithdrawDailyStatOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: WithdrawDailyStatWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WithdrawDailyStats from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WithdrawDailyStats.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned WithdrawDailyStats
+    **/
+    _count?: true | WithdrawDailyStatCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: WithdrawDailyStatAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: WithdrawDailyStatSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: WithdrawDailyStatMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: WithdrawDailyStatMaxAggregateInputType
+  }
+
+  export type GetWithdrawDailyStatAggregateType<T extends WithdrawDailyStatAggregateArgs> = {
+        [P in keyof T & keyof AggregateWithdrawDailyStat]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateWithdrawDailyStat[P]>
+      : GetScalarType<T[P], AggregateWithdrawDailyStat[P]>
+  }
+
+
+
+
+  export type WithdrawDailyStatGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WithdrawDailyStatWhereInput
+    orderBy?: WithdrawDailyStatOrderByWithAggregationInput | WithdrawDailyStatOrderByWithAggregationInput[]
+    by: WithdrawDailyStatScalarFieldEnum[] | WithdrawDailyStatScalarFieldEnum
+    having?: WithdrawDailyStatScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: WithdrawDailyStatCountAggregateInputType | true
+    _avg?: WithdrawDailyStatAvgAggregateInputType
+    _sum?: WithdrawDailyStatSumAggregateInputType
+    _min?: WithdrawDailyStatMinAggregateInputType
+    _max?: WithdrawDailyStatMaxAggregateInputType
+  }
+
+  export type WithdrawDailyStatGroupByOutputType = {
+    id: string
+    userId: string
+    yyyymmdd: string
+    count: number
+    updatedAt: Date
+    _count: WithdrawDailyStatCountAggregateOutputType | null
+    _avg: WithdrawDailyStatAvgAggregateOutputType | null
+    _sum: WithdrawDailyStatSumAggregateOutputType | null
+    _min: WithdrawDailyStatMinAggregateOutputType | null
+    _max: WithdrawDailyStatMaxAggregateOutputType | null
+  }
+
+  type GetWithdrawDailyStatGroupByPayload<T extends WithdrawDailyStatGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<WithdrawDailyStatGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof WithdrawDailyStatGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], WithdrawDailyStatGroupByOutputType[P]>
+            : GetScalarType<T[P], WithdrawDailyStatGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type WithdrawDailyStatSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    yyyymmdd?: boolean
+    count?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["withdrawDailyStat"]>
+
+  export type WithdrawDailyStatSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    yyyymmdd?: boolean
+    count?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["withdrawDailyStat"]>
+
+  export type WithdrawDailyStatSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    yyyymmdd?: boolean
+    count?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["withdrawDailyStat"]>
+
+  export type WithdrawDailyStatSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    yyyymmdd?: boolean
+    count?: boolean
+    updatedAt?: boolean
+  }
+
+  export type WithdrawDailyStatOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "yyyymmdd" | "count" | "updatedAt", ExtArgs["result"]["withdrawDailyStat"]>
+  export type WithdrawDailyStatInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type WithdrawDailyStatIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type WithdrawDailyStatIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $WithdrawDailyStatPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "WithdrawDailyStat"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      yyyymmdd: string
+      count: number
+      updatedAt: Date
+    }, ExtArgs["result"]["withdrawDailyStat"]>
+    composites: {}
+  }
+
+  type WithdrawDailyStatGetPayload<S extends boolean | null | undefined | WithdrawDailyStatDefaultArgs> = $Result.GetResult<Prisma.$WithdrawDailyStatPayload, S>
+
+  type WithdrawDailyStatCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<WithdrawDailyStatFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: WithdrawDailyStatCountAggregateInputType | true
+    }
+
+  export interface WithdrawDailyStatDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['WithdrawDailyStat'], meta: { name: 'WithdrawDailyStat' } }
+    /**
+     * Find zero or one WithdrawDailyStat that matches the filter.
+     * @param {WithdrawDailyStatFindUniqueArgs} args - Arguments to find a WithdrawDailyStat
+     * @example
+     * // Get one WithdrawDailyStat
+     * const withdrawDailyStat = await prisma.withdrawDailyStat.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends WithdrawDailyStatFindUniqueArgs>(args: SelectSubset<T, WithdrawDailyStatFindUniqueArgs<ExtArgs>>): Prisma__WithdrawDailyStatClient<$Result.GetResult<Prisma.$WithdrawDailyStatPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one WithdrawDailyStat that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {WithdrawDailyStatFindUniqueOrThrowArgs} args - Arguments to find a WithdrawDailyStat
+     * @example
+     * // Get one WithdrawDailyStat
+     * const withdrawDailyStat = await prisma.withdrawDailyStat.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends WithdrawDailyStatFindUniqueOrThrowArgs>(args: SelectSubset<T, WithdrawDailyStatFindUniqueOrThrowArgs<ExtArgs>>): Prisma__WithdrawDailyStatClient<$Result.GetResult<Prisma.$WithdrawDailyStatPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WithdrawDailyStat that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WithdrawDailyStatFindFirstArgs} args - Arguments to find a WithdrawDailyStat
+     * @example
+     * // Get one WithdrawDailyStat
+     * const withdrawDailyStat = await prisma.withdrawDailyStat.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends WithdrawDailyStatFindFirstArgs>(args?: SelectSubset<T, WithdrawDailyStatFindFirstArgs<ExtArgs>>): Prisma__WithdrawDailyStatClient<$Result.GetResult<Prisma.$WithdrawDailyStatPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WithdrawDailyStat that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WithdrawDailyStatFindFirstOrThrowArgs} args - Arguments to find a WithdrawDailyStat
+     * @example
+     * // Get one WithdrawDailyStat
+     * const withdrawDailyStat = await prisma.withdrawDailyStat.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends WithdrawDailyStatFindFirstOrThrowArgs>(args?: SelectSubset<T, WithdrawDailyStatFindFirstOrThrowArgs<ExtArgs>>): Prisma__WithdrawDailyStatClient<$Result.GetResult<Prisma.$WithdrawDailyStatPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more WithdrawDailyStats that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WithdrawDailyStatFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all WithdrawDailyStats
+     * const withdrawDailyStats = await prisma.withdrawDailyStat.findMany()
+     * 
+     * // Get first 10 WithdrawDailyStats
+     * const withdrawDailyStats = await prisma.withdrawDailyStat.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const withdrawDailyStatWithIdOnly = await prisma.withdrawDailyStat.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends WithdrawDailyStatFindManyArgs>(args?: SelectSubset<T, WithdrawDailyStatFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WithdrawDailyStatPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a WithdrawDailyStat.
+     * @param {WithdrawDailyStatCreateArgs} args - Arguments to create a WithdrawDailyStat.
+     * @example
+     * // Create one WithdrawDailyStat
+     * const WithdrawDailyStat = await prisma.withdrawDailyStat.create({
+     *   data: {
+     *     // ... data to create a WithdrawDailyStat
+     *   }
+     * })
+     * 
+     */
+    create<T extends WithdrawDailyStatCreateArgs>(args: SelectSubset<T, WithdrawDailyStatCreateArgs<ExtArgs>>): Prisma__WithdrawDailyStatClient<$Result.GetResult<Prisma.$WithdrawDailyStatPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many WithdrawDailyStats.
+     * @param {WithdrawDailyStatCreateManyArgs} args - Arguments to create many WithdrawDailyStats.
+     * @example
+     * // Create many WithdrawDailyStats
+     * const withdrawDailyStat = await prisma.withdrawDailyStat.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends WithdrawDailyStatCreateManyArgs>(args?: SelectSubset<T, WithdrawDailyStatCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many WithdrawDailyStats and returns the data saved in the database.
+     * @param {WithdrawDailyStatCreateManyAndReturnArgs} args - Arguments to create many WithdrawDailyStats.
+     * @example
+     * // Create many WithdrawDailyStats
+     * const withdrawDailyStat = await prisma.withdrawDailyStat.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many WithdrawDailyStats and only return the `id`
+     * const withdrawDailyStatWithIdOnly = await prisma.withdrawDailyStat.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends WithdrawDailyStatCreateManyAndReturnArgs>(args?: SelectSubset<T, WithdrawDailyStatCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WithdrawDailyStatPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a WithdrawDailyStat.
+     * @param {WithdrawDailyStatDeleteArgs} args - Arguments to delete one WithdrawDailyStat.
+     * @example
+     * // Delete one WithdrawDailyStat
+     * const WithdrawDailyStat = await prisma.withdrawDailyStat.delete({
+     *   where: {
+     *     // ... filter to delete one WithdrawDailyStat
+     *   }
+     * })
+     * 
+     */
+    delete<T extends WithdrawDailyStatDeleteArgs>(args: SelectSubset<T, WithdrawDailyStatDeleteArgs<ExtArgs>>): Prisma__WithdrawDailyStatClient<$Result.GetResult<Prisma.$WithdrawDailyStatPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one WithdrawDailyStat.
+     * @param {WithdrawDailyStatUpdateArgs} args - Arguments to update one WithdrawDailyStat.
+     * @example
+     * // Update one WithdrawDailyStat
+     * const withdrawDailyStat = await prisma.withdrawDailyStat.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends WithdrawDailyStatUpdateArgs>(args: SelectSubset<T, WithdrawDailyStatUpdateArgs<ExtArgs>>): Prisma__WithdrawDailyStatClient<$Result.GetResult<Prisma.$WithdrawDailyStatPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more WithdrawDailyStats.
+     * @param {WithdrawDailyStatDeleteManyArgs} args - Arguments to filter WithdrawDailyStats to delete.
+     * @example
+     * // Delete a few WithdrawDailyStats
+     * const { count } = await prisma.withdrawDailyStat.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends WithdrawDailyStatDeleteManyArgs>(args?: SelectSubset<T, WithdrawDailyStatDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WithdrawDailyStats.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WithdrawDailyStatUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many WithdrawDailyStats
+     * const withdrawDailyStat = await prisma.withdrawDailyStat.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends WithdrawDailyStatUpdateManyArgs>(args: SelectSubset<T, WithdrawDailyStatUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WithdrawDailyStats and returns the data updated in the database.
+     * @param {WithdrawDailyStatUpdateManyAndReturnArgs} args - Arguments to update many WithdrawDailyStats.
+     * @example
+     * // Update many WithdrawDailyStats
+     * const withdrawDailyStat = await prisma.withdrawDailyStat.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more WithdrawDailyStats and only return the `id`
+     * const withdrawDailyStatWithIdOnly = await prisma.withdrawDailyStat.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends WithdrawDailyStatUpdateManyAndReturnArgs>(args: SelectSubset<T, WithdrawDailyStatUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WithdrawDailyStatPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one WithdrawDailyStat.
+     * @param {WithdrawDailyStatUpsertArgs} args - Arguments to update or create a WithdrawDailyStat.
+     * @example
+     * // Update or create a WithdrawDailyStat
+     * const withdrawDailyStat = await prisma.withdrawDailyStat.upsert({
+     *   create: {
+     *     // ... data to create a WithdrawDailyStat
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the WithdrawDailyStat we want to update
+     *   }
+     * })
+     */
+    upsert<T extends WithdrawDailyStatUpsertArgs>(args: SelectSubset<T, WithdrawDailyStatUpsertArgs<ExtArgs>>): Prisma__WithdrawDailyStatClient<$Result.GetResult<Prisma.$WithdrawDailyStatPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of WithdrawDailyStats.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WithdrawDailyStatCountArgs} args - Arguments to filter WithdrawDailyStats to count.
+     * @example
+     * // Count the number of WithdrawDailyStats
+     * const count = await prisma.withdrawDailyStat.count({
+     *   where: {
+     *     // ... the filter for the WithdrawDailyStats we want to count
+     *   }
+     * })
+    **/
+    count<T extends WithdrawDailyStatCountArgs>(
+      args?: Subset<T, WithdrawDailyStatCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], WithdrawDailyStatCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a WithdrawDailyStat.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WithdrawDailyStatAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends WithdrawDailyStatAggregateArgs>(args: Subset<T, WithdrawDailyStatAggregateArgs>): Prisma.PrismaPromise<GetWithdrawDailyStatAggregateType<T>>
+
+    /**
+     * Group by WithdrawDailyStat.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WithdrawDailyStatGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends WithdrawDailyStatGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: WithdrawDailyStatGroupByArgs['orderBy'] }
+        : { orderBy?: WithdrawDailyStatGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, WithdrawDailyStatGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetWithdrawDailyStatGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the WithdrawDailyStat model
+   */
+  readonly fields: WithdrawDailyStatFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for WithdrawDailyStat.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__WithdrawDailyStatClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the WithdrawDailyStat model
+   */
+  interface WithdrawDailyStatFieldRefs {
+    readonly id: FieldRef<"WithdrawDailyStat", 'String'>
+    readonly userId: FieldRef<"WithdrawDailyStat", 'String'>
+    readonly yyyymmdd: FieldRef<"WithdrawDailyStat", 'String'>
+    readonly count: FieldRef<"WithdrawDailyStat", 'Int'>
+    readonly updatedAt: FieldRef<"WithdrawDailyStat", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * WithdrawDailyStat findUnique
+   */
+  export type WithdrawDailyStatFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawDailyStat
+     */
+    select?: WithdrawDailyStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawDailyStat
+     */
+    omit?: WithdrawDailyStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawDailyStatInclude<ExtArgs> | null
+    /**
+     * Filter, which WithdrawDailyStat to fetch.
+     */
+    where: WithdrawDailyStatWhereUniqueInput
+  }
+
+  /**
+   * WithdrawDailyStat findUniqueOrThrow
+   */
+  export type WithdrawDailyStatFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawDailyStat
+     */
+    select?: WithdrawDailyStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawDailyStat
+     */
+    omit?: WithdrawDailyStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawDailyStatInclude<ExtArgs> | null
+    /**
+     * Filter, which WithdrawDailyStat to fetch.
+     */
+    where: WithdrawDailyStatWhereUniqueInput
+  }
+
+  /**
+   * WithdrawDailyStat findFirst
+   */
+  export type WithdrawDailyStatFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawDailyStat
+     */
+    select?: WithdrawDailyStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawDailyStat
+     */
+    omit?: WithdrawDailyStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawDailyStatInclude<ExtArgs> | null
+    /**
+     * Filter, which WithdrawDailyStat to fetch.
+     */
+    where?: WithdrawDailyStatWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WithdrawDailyStats to fetch.
+     */
+    orderBy?: WithdrawDailyStatOrderByWithRelationInput | WithdrawDailyStatOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WithdrawDailyStats.
+     */
+    cursor?: WithdrawDailyStatWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WithdrawDailyStats from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WithdrawDailyStats.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WithdrawDailyStats.
+     */
+    distinct?: WithdrawDailyStatScalarFieldEnum | WithdrawDailyStatScalarFieldEnum[]
+  }
+
+  /**
+   * WithdrawDailyStat findFirstOrThrow
+   */
+  export type WithdrawDailyStatFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawDailyStat
+     */
+    select?: WithdrawDailyStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawDailyStat
+     */
+    omit?: WithdrawDailyStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawDailyStatInclude<ExtArgs> | null
+    /**
+     * Filter, which WithdrawDailyStat to fetch.
+     */
+    where?: WithdrawDailyStatWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WithdrawDailyStats to fetch.
+     */
+    orderBy?: WithdrawDailyStatOrderByWithRelationInput | WithdrawDailyStatOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WithdrawDailyStats.
+     */
+    cursor?: WithdrawDailyStatWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WithdrawDailyStats from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WithdrawDailyStats.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WithdrawDailyStats.
+     */
+    distinct?: WithdrawDailyStatScalarFieldEnum | WithdrawDailyStatScalarFieldEnum[]
+  }
+
+  /**
+   * WithdrawDailyStat findMany
+   */
+  export type WithdrawDailyStatFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawDailyStat
+     */
+    select?: WithdrawDailyStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawDailyStat
+     */
+    omit?: WithdrawDailyStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawDailyStatInclude<ExtArgs> | null
+    /**
+     * Filter, which WithdrawDailyStats to fetch.
+     */
+    where?: WithdrawDailyStatWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WithdrawDailyStats to fetch.
+     */
+    orderBy?: WithdrawDailyStatOrderByWithRelationInput | WithdrawDailyStatOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing WithdrawDailyStats.
+     */
+    cursor?: WithdrawDailyStatWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WithdrawDailyStats from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WithdrawDailyStats.
+     */
+    skip?: number
+    distinct?: WithdrawDailyStatScalarFieldEnum | WithdrawDailyStatScalarFieldEnum[]
+  }
+
+  /**
+   * WithdrawDailyStat create
+   */
+  export type WithdrawDailyStatCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawDailyStat
+     */
+    select?: WithdrawDailyStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawDailyStat
+     */
+    omit?: WithdrawDailyStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawDailyStatInclude<ExtArgs> | null
+    /**
+     * The data needed to create a WithdrawDailyStat.
+     */
+    data: XOR<WithdrawDailyStatCreateInput, WithdrawDailyStatUncheckedCreateInput>
+  }
+
+  /**
+   * WithdrawDailyStat createMany
+   */
+  export type WithdrawDailyStatCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many WithdrawDailyStats.
+     */
+    data: WithdrawDailyStatCreateManyInput | WithdrawDailyStatCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * WithdrawDailyStat createManyAndReturn
+   */
+  export type WithdrawDailyStatCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawDailyStat
+     */
+    select?: WithdrawDailyStatSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawDailyStat
+     */
+    omit?: WithdrawDailyStatOmit<ExtArgs> | null
+    /**
+     * The data used to create many WithdrawDailyStats.
+     */
+    data: WithdrawDailyStatCreateManyInput | WithdrawDailyStatCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawDailyStatIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WithdrawDailyStat update
+   */
+  export type WithdrawDailyStatUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawDailyStat
+     */
+    select?: WithdrawDailyStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawDailyStat
+     */
+    omit?: WithdrawDailyStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawDailyStatInclude<ExtArgs> | null
+    /**
+     * The data needed to update a WithdrawDailyStat.
+     */
+    data: XOR<WithdrawDailyStatUpdateInput, WithdrawDailyStatUncheckedUpdateInput>
+    /**
+     * Choose, which WithdrawDailyStat to update.
+     */
+    where: WithdrawDailyStatWhereUniqueInput
+  }
+
+  /**
+   * WithdrawDailyStat updateMany
+   */
+  export type WithdrawDailyStatUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update WithdrawDailyStats.
+     */
+    data: XOR<WithdrawDailyStatUpdateManyMutationInput, WithdrawDailyStatUncheckedUpdateManyInput>
+    /**
+     * Filter which WithdrawDailyStats to update
+     */
+    where?: WithdrawDailyStatWhereInput
+    /**
+     * Limit how many WithdrawDailyStats to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * WithdrawDailyStat updateManyAndReturn
+   */
+  export type WithdrawDailyStatUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawDailyStat
+     */
+    select?: WithdrawDailyStatSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawDailyStat
+     */
+    omit?: WithdrawDailyStatOmit<ExtArgs> | null
+    /**
+     * The data used to update WithdrawDailyStats.
+     */
+    data: XOR<WithdrawDailyStatUpdateManyMutationInput, WithdrawDailyStatUncheckedUpdateManyInput>
+    /**
+     * Filter which WithdrawDailyStats to update
+     */
+    where?: WithdrawDailyStatWhereInput
+    /**
+     * Limit how many WithdrawDailyStats to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawDailyStatIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WithdrawDailyStat upsert
+   */
+  export type WithdrawDailyStatUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawDailyStat
+     */
+    select?: WithdrawDailyStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawDailyStat
+     */
+    omit?: WithdrawDailyStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawDailyStatInclude<ExtArgs> | null
+    /**
+     * The filter to search for the WithdrawDailyStat to update in case it exists.
+     */
+    where: WithdrawDailyStatWhereUniqueInput
+    /**
+     * In case the WithdrawDailyStat found by the `where` argument doesn't exist, create a new WithdrawDailyStat with this data.
+     */
+    create: XOR<WithdrawDailyStatCreateInput, WithdrawDailyStatUncheckedCreateInput>
+    /**
+     * In case the WithdrawDailyStat was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<WithdrawDailyStatUpdateInput, WithdrawDailyStatUncheckedUpdateInput>
+  }
+
+  /**
+   * WithdrawDailyStat delete
+   */
+  export type WithdrawDailyStatDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawDailyStat
+     */
+    select?: WithdrawDailyStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawDailyStat
+     */
+    omit?: WithdrawDailyStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawDailyStatInclude<ExtArgs> | null
+    /**
+     * Filter which WithdrawDailyStat to delete.
+     */
+    where: WithdrawDailyStatWhereUniqueInput
+  }
+
+  /**
+   * WithdrawDailyStat deleteMany
+   */
+  export type WithdrawDailyStatDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WithdrawDailyStats to delete
+     */
+    where?: WithdrawDailyStatWhereInput
+    /**
+     * Limit how many WithdrawDailyStats to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * WithdrawDailyStat without action
+   */
+  export type WithdrawDailyStatDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawDailyStat
+     */
+    select?: WithdrawDailyStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawDailyStat
+     */
+    omit?: WithdrawDailyStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawDailyStatInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model WithdrawRequest
+   */
+
+  export type AggregateWithdrawRequest = {
+    _count: WithdrawRequestCountAggregateOutputType | null
+    _avg: WithdrawRequestAvgAggregateOutputType | null
+    _sum: WithdrawRequestSumAggregateOutputType | null
+    _min: WithdrawRequestMinAggregateOutputType | null
+    _max: WithdrawRequestMaxAggregateOutputType | null
+  }
+
+  export type WithdrawRequestAvgAggregateOutputType = {
+    amount: number | null
+    fee: number | null
+    receive: number | null
+    beforeAmount: Decimal | null
+    afterAmount: Decimal | null
+  }
+
+  export type WithdrawRequestSumAggregateOutputType = {
+    amount: number | null
+    fee: number | null
+    receive: number | null
+    beforeAmount: Decimal | null
+    afterAmount: Decimal | null
+  }
+
+  export type WithdrawRequestMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    productId: string | null
+    positionId: string | null
+    unit: string | null
+    amount: number | null
+    fee: number | null
+    receive: number | null
+    bank: string | null
+    account: string | null
+    holder: string | null
+    status: $Enums.WithdrawStatus | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    approvedAt: Date | null
+    rejectedAt: Date | null
+    canceledAt: Date | null
+    completedAt: Date | null
+    beforeAmount: Decimal | null
+    afterAmount: Decimal | null
+  }
+
+  export type WithdrawRequestMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    productId: string | null
+    positionId: string | null
+    unit: string | null
+    amount: number | null
+    fee: number | null
+    receive: number | null
+    bank: string | null
+    account: string | null
+    holder: string | null
+    status: $Enums.WithdrawStatus | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    approvedAt: Date | null
+    rejectedAt: Date | null
+    canceledAt: Date | null
+    completedAt: Date | null
+    beforeAmount: Decimal | null
+    afterAmount: Decimal | null
+  }
+
+  export type WithdrawRequestCountAggregateOutputType = {
+    id: number
+    userId: number
+    productId: number
+    positionId: number
+    unit: number
+    amount: number
+    fee: number
+    receive: number
+    bank: number
+    account: number
+    holder: number
+    status: number
+    createdAt: number
+    updatedAt: number
+    approvedAt: number
+    rejectedAt: number
+    canceledAt: number
+    completedAt: number
+    beforeAmount: number
+    afterAmount: number
+    _all: number
+  }
+
+
+  export type WithdrawRequestAvgAggregateInputType = {
+    amount?: true
+    fee?: true
+    receive?: true
+    beforeAmount?: true
+    afterAmount?: true
+  }
+
+  export type WithdrawRequestSumAggregateInputType = {
+    amount?: true
+    fee?: true
+    receive?: true
+    beforeAmount?: true
+    afterAmount?: true
+  }
+
+  export type WithdrawRequestMinAggregateInputType = {
+    id?: true
+    userId?: true
+    productId?: true
+    positionId?: true
+    unit?: true
+    amount?: true
+    fee?: true
+    receive?: true
+    bank?: true
+    account?: true
+    holder?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+    approvedAt?: true
+    rejectedAt?: true
+    canceledAt?: true
+    completedAt?: true
+    beforeAmount?: true
+    afterAmount?: true
+  }
+
+  export type WithdrawRequestMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    productId?: true
+    positionId?: true
+    unit?: true
+    amount?: true
+    fee?: true
+    receive?: true
+    bank?: true
+    account?: true
+    holder?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+    approvedAt?: true
+    rejectedAt?: true
+    canceledAt?: true
+    completedAt?: true
+    beforeAmount?: true
+    afterAmount?: true
+  }
+
+  export type WithdrawRequestCountAggregateInputType = {
+    id?: true
+    userId?: true
+    productId?: true
+    positionId?: true
+    unit?: true
+    amount?: true
+    fee?: true
+    receive?: true
+    bank?: true
+    account?: true
+    holder?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+    approvedAt?: true
+    rejectedAt?: true
+    canceledAt?: true
+    completedAt?: true
+    beforeAmount?: true
+    afterAmount?: true
+    _all?: true
+  }
+
+  export type WithdrawRequestAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WithdrawRequest to aggregate.
+     */
+    where?: WithdrawRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WithdrawRequests to fetch.
+     */
+    orderBy?: WithdrawRequestOrderByWithRelationInput | WithdrawRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: WithdrawRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WithdrawRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WithdrawRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned WithdrawRequests
+    **/
+    _count?: true | WithdrawRequestCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: WithdrawRequestAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: WithdrawRequestSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: WithdrawRequestMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: WithdrawRequestMaxAggregateInputType
+  }
+
+  export type GetWithdrawRequestAggregateType<T extends WithdrawRequestAggregateArgs> = {
+        [P in keyof T & keyof AggregateWithdrawRequest]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateWithdrawRequest[P]>
+      : GetScalarType<T[P], AggregateWithdrawRequest[P]>
+  }
+
+
+
+
+  export type WithdrawRequestGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WithdrawRequestWhereInput
+    orderBy?: WithdrawRequestOrderByWithAggregationInput | WithdrawRequestOrderByWithAggregationInput[]
+    by: WithdrawRequestScalarFieldEnum[] | WithdrawRequestScalarFieldEnum
+    having?: WithdrawRequestScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: WithdrawRequestCountAggregateInputType | true
+    _avg?: WithdrawRequestAvgAggregateInputType
+    _sum?: WithdrawRequestSumAggregateInputType
+    _min?: WithdrawRequestMinAggregateInputType
+    _max?: WithdrawRequestMaxAggregateInputType
+  }
+
+  export type WithdrawRequestGroupByOutputType = {
+    id: string
+    userId: string
+    productId: string
+    positionId: string
+    unit: string
+    amount: number
+    fee: number
+    receive: number
+    bank: string
+    account: string
+    holder: string
+    status: $Enums.WithdrawStatus
+    createdAt: Date
+    updatedAt: Date
+    approvedAt: Date | null
+    rejectedAt: Date | null
+    canceledAt: Date | null
+    completedAt: Date | null
+    beforeAmount: Decimal | null
+    afterAmount: Decimal | null
+    _count: WithdrawRequestCountAggregateOutputType | null
+    _avg: WithdrawRequestAvgAggregateOutputType | null
+    _sum: WithdrawRequestSumAggregateOutputType | null
+    _min: WithdrawRequestMinAggregateOutputType | null
+    _max: WithdrawRequestMaxAggregateOutputType | null
+  }
+
+  type GetWithdrawRequestGroupByPayload<T extends WithdrawRequestGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<WithdrawRequestGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof WithdrawRequestGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], WithdrawRequestGroupByOutputType[P]>
+            : GetScalarType<T[P], WithdrawRequestGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type WithdrawRequestSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    productId?: boolean
+    positionId?: boolean
+    unit?: boolean
+    amount?: boolean
+    fee?: boolean
+    receive?: boolean
+    bank?: boolean
+    account?: boolean
+    holder?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    approvedAt?: boolean
+    rejectedAt?: boolean
+    canceledAt?: boolean
+    completedAt?: boolean
+    beforeAmount?: boolean
+    afterAmount?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    position?: boolean | UserPositionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["withdrawRequest"]>
+
+  export type WithdrawRequestSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    productId?: boolean
+    positionId?: boolean
+    unit?: boolean
+    amount?: boolean
+    fee?: boolean
+    receive?: boolean
+    bank?: boolean
+    account?: boolean
+    holder?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    approvedAt?: boolean
+    rejectedAt?: boolean
+    canceledAt?: boolean
+    completedAt?: boolean
+    beforeAmount?: boolean
+    afterAmount?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    position?: boolean | UserPositionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["withdrawRequest"]>
+
+  export type WithdrawRequestSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    productId?: boolean
+    positionId?: boolean
+    unit?: boolean
+    amount?: boolean
+    fee?: boolean
+    receive?: boolean
+    bank?: boolean
+    account?: boolean
+    holder?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    approvedAt?: boolean
+    rejectedAt?: boolean
+    canceledAt?: boolean
+    completedAt?: boolean
+    beforeAmount?: boolean
+    afterAmount?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    position?: boolean | UserPositionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["withdrawRequest"]>
+
+  export type WithdrawRequestSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    productId?: boolean
+    positionId?: boolean
+    unit?: boolean
+    amount?: boolean
+    fee?: boolean
+    receive?: boolean
+    bank?: boolean
+    account?: boolean
+    holder?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    approvedAt?: boolean
+    rejectedAt?: boolean
+    canceledAt?: boolean
+    completedAt?: boolean
+    beforeAmount?: boolean
+    afterAmount?: boolean
+  }
+
+  export type WithdrawRequestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "productId" | "positionId" | "unit" | "amount" | "fee" | "receive" | "bank" | "account" | "holder" | "status" | "createdAt" | "updatedAt" | "approvedAt" | "rejectedAt" | "canceledAt" | "completedAt" | "beforeAmount" | "afterAmount", ExtArgs["result"]["withdrawRequest"]>
+  export type WithdrawRequestInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    position?: boolean | UserPositionDefaultArgs<ExtArgs>
+  }
+  export type WithdrawRequestIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    position?: boolean | UserPositionDefaultArgs<ExtArgs>
+  }
+  export type WithdrawRequestIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    position?: boolean | UserPositionDefaultArgs<ExtArgs>
+  }
+
+  export type $WithdrawRequestPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "WithdrawRequest"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      product: Prisma.$ProductPayload<ExtArgs>
+      position: Prisma.$UserPositionPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      productId: string
+      positionId: string
+      unit: string
+      amount: number
+      fee: number
+      receive: number
+      bank: string
+      account: string
+      holder: string
+      status: $Enums.WithdrawStatus
+      createdAt: Date
+      updatedAt: Date
+      approvedAt: Date | null
+      rejectedAt: Date | null
+      canceledAt: Date | null
+      completedAt: Date | null
+      beforeAmount: Prisma.Decimal | null
+      afterAmount: Prisma.Decimal | null
+    }, ExtArgs["result"]["withdrawRequest"]>
+    composites: {}
+  }
+
+  type WithdrawRequestGetPayload<S extends boolean | null | undefined | WithdrawRequestDefaultArgs> = $Result.GetResult<Prisma.$WithdrawRequestPayload, S>
+
+  type WithdrawRequestCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<WithdrawRequestFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: WithdrawRequestCountAggregateInputType | true
+    }
+
+  export interface WithdrawRequestDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['WithdrawRequest'], meta: { name: 'WithdrawRequest' } }
+    /**
+     * Find zero or one WithdrawRequest that matches the filter.
+     * @param {WithdrawRequestFindUniqueArgs} args - Arguments to find a WithdrawRequest
+     * @example
+     * // Get one WithdrawRequest
+     * const withdrawRequest = await prisma.withdrawRequest.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends WithdrawRequestFindUniqueArgs>(args: SelectSubset<T, WithdrawRequestFindUniqueArgs<ExtArgs>>): Prisma__WithdrawRequestClient<$Result.GetResult<Prisma.$WithdrawRequestPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one WithdrawRequest that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {WithdrawRequestFindUniqueOrThrowArgs} args - Arguments to find a WithdrawRequest
+     * @example
+     * // Get one WithdrawRequest
+     * const withdrawRequest = await prisma.withdrawRequest.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends WithdrawRequestFindUniqueOrThrowArgs>(args: SelectSubset<T, WithdrawRequestFindUniqueOrThrowArgs<ExtArgs>>): Prisma__WithdrawRequestClient<$Result.GetResult<Prisma.$WithdrawRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WithdrawRequest that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WithdrawRequestFindFirstArgs} args - Arguments to find a WithdrawRequest
+     * @example
+     * // Get one WithdrawRequest
+     * const withdrawRequest = await prisma.withdrawRequest.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends WithdrawRequestFindFirstArgs>(args?: SelectSubset<T, WithdrawRequestFindFirstArgs<ExtArgs>>): Prisma__WithdrawRequestClient<$Result.GetResult<Prisma.$WithdrawRequestPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WithdrawRequest that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WithdrawRequestFindFirstOrThrowArgs} args - Arguments to find a WithdrawRequest
+     * @example
+     * // Get one WithdrawRequest
+     * const withdrawRequest = await prisma.withdrawRequest.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends WithdrawRequestFindFirstOrThrowArgs>(args?: SelectSubset<T, WithdrawRequestFindFirstOrThrowArgs<ExtArgs>>): Prisma__WithdrawRequestClient<$Result.GetResult<Prisma.$WithdrawRequestPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more WithdrawRequests that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WithdrawRequestFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all WithdrawRequests
+     * const withdrawRequests = await prisma.withdrawRequest.findMany()
+     * 
+     * // Get first 10 WithdrawRequests
+     * const withdrawRequests = await prisma.withdrawRequest.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const withdrawRequestWithIdOnly = await prisma.withdrawRequest.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends WithdrawRequestFindManyArgs>(args?: SelectSubset<T, WithdrawRequestFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WithdrawRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a WithdrawRequest.
+     * @param {WithdrawRequestCreateArgs} args - Arguments to create a WithdrawRequest.
+     * @example
+     * // Create one WithdrawRequest
+     * const WithdrawRequest = await prisma.withdrawRequest.create({
+     *   data: {
+     *     // ... data to create a WithdrawRequest
+     *   }
+     * })
+     * 
+     */
+    create<T extends WithdrawRequestCreateArgs>(args: SelectSubset<T, WithdrawRequestCreateArgs<ExtArgs>>): Prisma__WithdrawRequestClient<$Result.GetResult<Prisma.$WithdrawRequestPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many WithdrawRequests.
+     * @param {WithdrawRequestCreateManyArgs} args - Arguments to create many WithdrawRequests.
+     * @example
+     * // Create many WithdrawRequests
+     * const withdrawRequest = await prisma.withdrawRequest.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends WithdrawRequestCreateManyArgs>(args?: SelectSubset<T, WithdrawRequestCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many WithdrawRequests and returns the data saved in the database.
+     * @param {WithdrawRequestCreateManyAndReturnArgs} args - Arguments to create many WithdrawRequests.
+     * @example
+     * // Create many WithdrawRequests
+     * const withdrawRequest = await prisma.withdrawRequest.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many WithdrawRequests and only return the `id`
+     * const withdrawRequestWithIdOnly = await prisma.withdrawRequest.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends WithdrawRequestCreateManyAndReturnArgs>(args?: SelectSubset<T, WithdrawRequestCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WithdrawRequestPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a WithdrawRequest.
+     * @param {WithdrawRequestDeleteArgs} args - Arguments to delete one WithdrawRequest.
+     * @example
+     * // Delete one WithdrawRequest
+     * const WithdrawRequest = await prisma.withdrawRequest.delete({
+     *   where: {
+     *     // ... filter to delete one WithdrawRequest
+     *   }
+     * })
+     * 
+     */
+    delete<T extends WithdrawRequestDeleteArgs>(args: SelectSubset<T, WithdrawRequestDeleteArgs<ExtArgs>>): Prisma__WithdrawRequestClient<$Result.GetResult<Prisma.$WithdrawRequestPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one WithdrawRequest.
+     * @param {WithdrawRequestUpdateArgs} args - Arguments to update one WithdrawRequest.
+     * @example
+     * // Update one WithdrawRequest
+     * const withdrawRequest = await prisma.withdrawRequest.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends WithdrawRequestUpdateArgs>(args: SelectSubset<T, WithdrawRequestUpdateArgs<ExtArgs>>): Prisma__WithdrawRequestClient<$Result.GetResult<Prisma.$WithdrawRequestPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more WithdrawRequests.
+     * @param {WithdrawRequestDeleteManyArgs} args - Arguments to filter WithdrawRequests to delete.
+     * @example
+     * // Delete a few WithdrawRequests
+     * const { count } = await prisma.withdrawRequest.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends WithdrawRequestDeleteManyArgs>(args?: SelectSubset<T, WithdrawRequestDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WithdrawRequests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WithdrawRequestUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many WithdrawRequests
+     * const withdrawRequest = await prisma.withdrawRequest.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends WithdrawRequestUpdateManyArgs>(args: SelectSubset<T, WithdrawRequestUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WithdrawRequests and returns the data updated in the database.
+     * @param {WithdrawRequestUpdateManyAndReturnArgs} args - Arguments to update many WithdrawRequests.
+     * @example
+     * // Update many WithdrawRequests
+     * const withdrawRequest = await prisma.withdrawRequest.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more WithdrawRequests and only return the `id`
+     * const withdrawRequestWithIdOnly = await prisma.withdrawRequest.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends WithdrawRequestUpdateManyAndReturnArgs>(args: SelectSubset<T, WithdrawRequestUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WithdrawRequestPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one WithdrawRequest.
+     * @param {WithdrawRequestUpsertArgs} args - Arguments to update or create a WithdrawRequest.
+     * @example
+     * // Update or create a WithdrawRequest
+     * const withdrawRequest = await prisma.withdrawRequest.upsert({
+     *   create: {
+     *     // ... data to create a WithdrawRequest
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the WithdrawRequest we want to update
+     *   }
+     * })
+     */
+    upsert<T extends WithdrawRequestUpsertArgs>(args: SelectSubset<T, WithdrawRequestUpsertArgs<ExtArgs>>): Prisma__WithdrawRequestClient<$Result.GetResult<Prisma.$WithdrawRequestPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of WithdrawRequests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WithdrawRequestCountArgs} args - Arguments to filter WithdrawRequests to count.
+     * @example
+     * // Count the number of WithdrawRequests
+     * const count = await prisma.withdrawRequest.count({
+     *   where: {
+     *     // ... the filter for the WithdrawRequests we want to count
+     *   }
+     * })
+    **/
+    count<T extends WithdrawRequestCountArgs>(
+      args?: Subset<T, WithdrawRequestCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], WithdrawRequestCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a WithdrawRequest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WithdrawRequestAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends WithdrawRequestAggregateArgs>(args: Subset<T, WithdrawRequestAggregateArgs>): Prisma.PrismaPromise<GetWithdrawRequestAggregateType<T>>
+
+    /**
+     * Group by WithdrawRequest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WithdrawRequestGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends WithdrawRequestGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: WithdrawRequestGroupByArgs['orderBy'] }
+        : { orderBy?: WithdrawRequestGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, WithdrawRequestGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetWithdrawRequestGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the WithdrawRequest model
+   */
+  readonly fields: WithdrawRequestFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for WithdrawRequest.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__WithdrawRequestClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    product<T extends ProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductDefaultArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    position<T extends UserPositionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserPositionDefaultArgs<ExtArgs>>): Prisma__UserPositionClient<$Result.GetResult<Prisma.$UserPositionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the WithdrawRequest model
+   */
+  interface WithdrawRequestFieldRefs {
+    readonly id: FieldRef<"WithdrawRequest", 'String'>
+    readonly userId: FieldRef<"WithdrawRequest", 'String'>
+    readonly productId: FieldRef<"WithdrawRequest", 'String'>
+    readonly positionId: FieldRef<"WithdrawRequest", 'String'>
+    readonly unit: FieldRef<"WithdrawRequest", 'String'>
+    readonly amount: FieldRef<"WithdrawRequest", 'Int'>
+    readonly fee: FieldRef<"WithdrawRequest", 'Int'>
+    readonly receive: FieldRef<"WithdrawRequest", 'Int'>
+    readonly bank: FieldRef<"WithdrawRequest", 'String'>
+    readonly account: FieldRef<"WithdrawRequest", 'String'>
+    readonly holder: FieldRef<"WithdrawRequest", 'String'>
+    readonly status: FieldRef<"WithdrawRequest", 'WithdrawStatus'>
+    readonly createdAt: FieldRef<"WithdrawRequest", 'DateTime'>
+    readonly updatedAt: FieldRef<"WithdrawRequest", 'DateTime'>
+    readonly approvedAt: FieldRef<"WithdrawRequest", 'DateTime'>
+    readonly rejectedAt: FieldRef<"WithdrawRequest", 'DateTime'>
+    readonly canceledAt: FieldRef<"WithdrawRequest", 'DateTime'>
+    readonly completedAt: FieldRef<"WithdrawRequest", 'DateTime'>
+    readonly beforeAmount: FieldRef<"WithdrawRequest", 'Decimal'>
+    readonly afterAmount: FieldRef<"WithdrawRequest", 'Decimal'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * WithdrawRequest findUnique
+   */
+  export type WithdrawRequestFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawRequest
+     */
+    select?: WithdrawRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawRequest
+     */
+    omit?: WithdrawRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which WithdrawRequest to fetch.
+     */
+    where: WithdrawRequestWhereUniqueInput
+  }
+
+  /**
+   * WithdrawRequest findUniqueOrThrow
+   */
+  export type WithdrawRequestFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawRequest
+     */
+    select?: WithdrawRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawRequest
+     */
+    omit?: WithdrawRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which WithdrawRequest to fetch.
+     */
+    where: WithdrawRequestWhereUniqueInput
+  }
+
+  /**
+   * WithdrawRequest findFirst
+   */
+  export type WithdrawRequestFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawRequest
+     */
+    select?: WithdrawRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawRequest
+     */
+    omit?: WithdrawRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which WithdrawRequest to fetch.
+     */
+    where?: WithdrawRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WithdrawRequests to fetch.
+     */
+    orderBy?: WithdrawRequestOrderByWithRelationInput | WithdrawRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WithdrawRequests.
+     */
+    cursor?: WithdrawRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WithdrawRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WithdrawRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WithdrawRequests.
+     */
+    distinct?: WithdrawRequestScalarFieldEnum | WithdrawRequestScalarFieldEnum[]
+  }
+
+  /**
+   * WithdrawRequest findFirstOrThrow
+   */
+  export type WithdrawRequestFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawRequest
+     */
+    select?: WithdrawRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawRequest
+     */
+    omit?: WithdrawRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which WithdrawRequest to fetch.
+     */
+    where?: WithdrawRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WithdrawRequests to fetch.
+     */
+    orderBy?: WithdrawRequestOrderByWithRelationInput | WithdrawRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WithdrawRequests.
+     */
+    cursor?: WithdrawRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WithdrawRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WithdrawRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WithdrawRequests.
+     */
+    distinct?: WithdrawRequestScalarFieldEnum | WithdrawRequestScalarFieldEnum[]
+  }
+
+  /**
+   * WithdrawRequest findMany
+   */
+  export type WithdrawRequestFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawRequest
+     */
+    select?: WithdrawRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawRequest
+     */
+    omit?: WithdrawRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which WithdrawRequests to fetch.
+     */
+    where?: WithdrawRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WithdrawRequests to fetch.
+     */
+    orderBy?: WithdrawRequestOrderByWithRelationInput | WithdrawRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing WithdrawRequests.
+     */
+    cursor?: WithdrawRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WithdrawRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WithdrawRequests.
+     */
+    skip?: number
+    distinct?: WithdrawRequestScalarFieldEnum | WithdrawRequestScalarFieldEnum[]
+  }
+
+  /**
+   * WithdrawRequest create
+   */
+  export type WithdrawRequestCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawRequest
+     */
+    select?: WithdrawRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawRequest
+     */
+    omit?: WithdrawRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawRequestInclude<ExtArgs> | null
+    /**
+     * The data needed to create a WithdrawRequest.
+     */
+    data: XOR<WithdrawRequestCreateInput, WithdrawRequestUncheckedCreateInput>
+  }
+
+  /**
+   * WithdrawRequest createMany
+   */
+  export type WithdrawRequestCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many WithdrawRequests.
+     */
+    data: WithdrawRequestCreateManyInput | WithdrawRequestCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * WithdrawRequest createManyAndReturn
+   */
+  export type WithdrawRequestCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawRequest
+     */
+    select?: WithdrawRequestSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawRequest
+     */
+    omit?: WithdrawRequestOmit<ExtArgs> | null
+    /**
+     * The data used to create many WithdrawRequests.
+     */
+    data: WithdrawRequestCreateManyInput | WithdrawRequestCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawRequestIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WithdrawRequest update
+   */
+  export type WithdrawRequestUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawRequest
+     */
+    select?: WithdrawRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawRequest
+     */
+    omit?: WithdrawRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawRequestInclude<ExtArgs> | null
+    /**
+     * The data needed to update a WithdrawRequest.
+     */
+    data: XOR<WithdrawRequestUpdateInput, WithdrawRequestUncheckedUpdateInput>
+    /**
+     * Choose, which WithdrawRequest to update.
+     */
+    where: WithdrawRequestWhereUniqueInput
+  }
+
+  /**
+   * WithdrawRequest updateMany
+   */
+  export type WithdrawRequestUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update WithdrawRequests.
+     */
+    data: XOR<WithdrawRequestUpdateManyMutationInput, WithdrawRequestUncheckedUpdateManyInput>
+    /**
+     * Filter which WithdrawRequests to update
+     */
+    where?: WithdrawRequestWhereInput
+    /**
+     * Limit how many WithdrawRequests to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * WithdrawRequest updateManyAndReturn
+   */
+  export type WithdrawRequestUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawRequest
+     */
+    select?: WithdrawRequestSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawRequest
+     */
+    omit?: WithdrawRequestOmit<ExtArgs> | null
+    /**
+     * The data used to update WithdrawRequests.
+     */
+    data: XOR<WithdrawRequestUpdateManyMutationInput, WithdrawRequestUncheckedUpdateManyInput>
+    /**
+     * Filter which WithdrawRequests to update
+     */
+    where?: WithdrawRequestWhereInput
+    /**
+     * Limit how many WithdrawRequests to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawRequestIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WithdrawRequest upsert
+   */
+  export type WithdrawRequestUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawRequest
+     */
+    select?: WithdrawRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawRequest
+     */
+    omit?: WithdrawRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawRequestInclude<ExtArgs> | null
+    /**
+     * The filter to search for the WithdrawRequest to update in case it exists.
+     */
+    where: WithdrawRequestWhereUniqueInput
+    /**
+     * In case the WithdrawRequest found by the `where` argument doesn't exist, create a new WithdrawRequest with this data.
+     */
+    create: XOR<WithdrawRequestCreateInput, WithdrawRequestUncheckedCreateInput>
+    /**
+     * In case the WithdrawRequest was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<WithdrawRequestUpdateInput, WithdrawRequestUncheckedUpdateInput>
+  }
+
+  /**
+   * WithdrawRequest delete
+   */
+  export type WithdrawRequestDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawRequest
+     */
+    select?: WithdrawRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawRequest
+     */
+    omit?: WithdrawRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawRequestInclude<ExtArgs> | null
+    /**
+     * Filter which WithdrawRequest to delete.
+     */
+    where: WithdrawRequestWhereUniqueInput
+  }
+
+  /**
+   * WithdrawRequest deleteMany
+   */
+  export type WithdrawRequestDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WithdrawRequests to delete
+     */
+    where?: WithdrawRequestWhereInput
+    /**
+     * Limit how many WithdrawRequests to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * WithdrawRequest without action
+   */
+  export type WithdrawRequestDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WithdrawRequest
+     */
+    select?: WithdrawRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WithdrawRequest
+     */
+    omit?: WithdrawRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WithdrawRequestInclude<ExtArgs> | null
   }
 
 
@@ -19720,6 +25320,7 @@ export namespace Prisma {
     updatedAt: 'updatedAt',
     userId: 'userId',
     productId: 'productId',
+    positionId: 'positionId',
     kind: 'kind',
     status: 'status',
     amount: 'amount',
@@ -19798,14 +25399,8 @@ export namespace Prisma {
     status: 'status',
     totalCents: 'totalCents',
     paidAt: 'paidAt',
-    paidBy: 'paidBy',
     paymentDueAt: 'paymentDueAt',
-    approvedAt: 'approvedAt',
-    approvedBy: 'approvedBy',
-    rejectReason: 'rejectReason',
-    cancelYn: 'cancelYn',
-    cancelAt: 'cancelAt',
-    cancelBy: 'cancelBy',
+    idempotencyKey: 'idempotencyKey',
     contractNo: 'contractNo',
     contractDate: 'contractDate',
     completedAt: 'completedAt',
@@ -19816,7 +25411,13 @@ export namespace Prisma {
     addressSnapshot: 'addressSnapshot',
     signatureSvg: 'signatureSvg',
     signatureHash: 'signatureHash',
-    idempotencyKey: 'idempotencyKey'
+    approvedAt: 'approvedAt',
+    approvedBy: 'approvedBy',
+    paidBy: 'paidBy',
+    rejectReason: 'rejectReason',
+    cancelAt: 'cancelAt',
+    cancelBy: 'cancelBy',
+    cancelYn: 'cancelYn'
   };
 
   export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
@@ -19857,9 +25458,15 @@ export namespace Prisma {
     name: 'name',
     description: 'description',
     isActive: 'isActive',
+    canWithdraw: 'canWithdraw',
+    unit: 'unit',
     displayOrder: 'displayOrder',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    stoppedAt: 'stoppedAt',
+    termDays: 'termDays',
+    openAt: 'openAt',
+    closeAt: 'closeAt'
   };
 
   export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
@@ -19876,6 +25483,35 @@ export namespace Prisma {
   };
 
   export type ProductMetricDailyScalarFieldEnum = (typeof ProductMetricDailyScalarFieldEnum)[keyof typeof ProductMetricDailyScalarFieldEnum]
+
+
+  export const ProductPublicScalarFieldEnum: {
+    productId: 'productId',
+    shortDesc: 'shortDesc',
+    longDesc: 'longDesc',
+    aprBps: 'aprBps',
+    minAmount: 'minAmount',
+    saleStartAt: 'saleStartAt',
+    saleEndAt: 'saleEndAt',
+    thumbnailUrl: 'thumbnailUrl',
+    targetAmount: 'targetAmount',
+    raisedAmount: 'raisedAmount',
+    displayOrder: 'displayOrder',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ProductPublicScalarFieldEnum = (typeof ProductPublicScalarFieldEnum)[keyof typeof ProductPublicScalarFieldEnum]
+
+
+  export const ProductYieldTierScalarFieldEnum: {
+    id: 'id',
+    productId: 'productId',
+    minDays: 'minDays',
+    aprBps: 'aprBps',
+    priority: 'priority'
+  };
+
+  export type ProductYieldTierScalarFieldEnum = (typeof ProductYieldTierScalarFieldEnum)[keyof typeof ProductYieldTierScalarFieldEnum]
 
 
   export const SupportInquiryScalarFieldEnum: {
@@ -19945,10 +25581,55 @@ export namespace Prisma {
     userId: 'userId',
     productId: 'productId',
     quantity: 'quantity',
-    amount: 'amount'
+    amount: 'amount',
+    startDate: 'startDate',
+    endDate: 'endDate',
+    status: 'status',
+    haltedAt: 'haltedAt',
+    closedAt: 'closedAt',
+    accruedKrw: 'accruedKrw',
+    availableKrw: 'availableKrw',
+    lastAccruedAt: 'lastAccruedAt'
   };
 
   export type UserPositionScalarFieldEnum = (typeof UserPositionScalarFieldEnum)[keyof typeof UserPositionScalarFieldEnum]
+
+
+  export const WithdrawDailyStatScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    yyyymmdd: 'yyyymmdd',
+    count: 'count',
+    updatedAt: 'updatedAt'
+  };
+
+  export type WithdrawDailyStatScalarFieldEnum = (typeof WithdrawDailyStatScalarFieldEnum)[keyof typeof WithdrawDailyStatScalarFieldEnum]
+
+
+  export const WithdrawRequestScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    productId: 'productId',
+    positionId: 'positionId',
+    unit: 'unit',
+    amount: 'amount',
+    fee: 'fee',
+    receive: 'receive',
+    bank: 'bank',
+    account: 'account',
+    holder: 'holder',
+    status: 'status',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    approvedAt: 'approvedAt',
+    rejectedAt: 'rejectedAt',
+    canceledAt: 'canceledAt',
+    completedAt: 'completedAt',
+    beforeAmount: 'beforeAmount',
+    afterAmount: 'afterAmount'
+  };
+
+  export type WithdrawRequestScalarFieldEnum = (typeof WithdrawRequestScalarFieldEnum)[keyof typeof WithdrawRequestScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -20215,6 +25896,34 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'PositionStatus'
+   */
+  export type EnumPositionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PositionStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'PositionStatus[]'
+   */
+  export type ListEnumPositionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PositionStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'WithdrawStatus'
+   */
+  export type EnumWithdrawStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WithdrawStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'WithdrawStatus[]'
+   */
+  export type ListEnumWithdrawStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WithdrawStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -20381,6 +26090,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"History"> | Date | string
     userId?: UuidFilter<"History"> | string
     productId?: UuidNullableFilter<"History"> | string | null
+    positionId?: UuidNullableFilter<"History"> | string | null
     kind?: EnumHistoryKindFilter<"History"> | $Enums.HistoryKind
     status?: EnumHistoryStatusFilter<"History"> | $Enums.HistoryStatus
     amount?: DecimalFilter<"History"> | Decimal | DecimalJsLike | number | string
@@ -20392,8 +26102,9 @@ export namespace Prisma {
     rejectReason?: StringNullableFilter<"History"> | string | null
     requestedAt?: DateTimeFilter<"History"> | Date | string
     processedAt?: DateTimeNullableFilter<"History"> | Date | string | null
-    user?: XOR<UserScalarRelationFilter, UserWhereInput>
     product?: XOR<ProductNullableScalarRelationFilter, ProductWhereInput> | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    position?: XOR<UserPositionNullableScalarRelationFilter, UserPositionWhereInput> | null
   }
 
   export type HistoryOrderByWithRelationInput = {
@@ -20402,6 +26113,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     userId?: SortOrder
     productId?: SortOrderInput | SortOrder
+    positionId?: SortOrderInput | SortOrder
     kind?: SortOrder
     status?: SortOrder
     amount?: SortOrder
@@ -20413,8 +26125,9 @@ export namespace Prisma {
     rejectReason?: SortOrderInput | SortOrder
     requestedAt?: SortOrder
     processedAt?: SortOrderInput | SortOrder
-    user?: UserOrderByWithRelationInput
     product?: ProductOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+    position?: UserPositionOrderByWithRelationInput
   }
 
   export type HistoryWhereUniqueInput = Prisma.AtLeast<{
@@ -20426,6 +26139,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"History"> | Date | string
     userId?: UuidFilter<"History"> | string
     productId?: UuidNullableFilter<"History"> | string | null
+    positionId?: UuidNullableFilter<"History"> | string | null
     kind?: EnumHistoryKindFilter<"History"> | $Enums.HistoryKind
     status?: EnumHistoryStatusFilter<"History"> | $Enums.HistoryStatus
     amount?: DecimalFilter<"History"> | Decimal | DecimalJsLike | number | string
@@ -20437,8 +26151,9 @@ export namespace Prisma {
     rejectReason?: StringNullableFilter<"History"> | string | null
     requestedAt?: DateTimeFilter<"History"> | Date | string
     processedAt?: DateTimeNullableFilter<"History"> | Date | string | null
-    user?: XOR<UserScalarRelationFilter, UserWhereInput>
     product?: XOR<ProductNullableScalarRelationFilter, ProductWhereInput> | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    position?: XOR<UserPositionNullableScalarRelationFilter, UserPositionWhereInput> | null
   }, "id">
 
   export type HistoryOrderByWithAggregationInput = {
@@ -20447,6 +26162,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     userId?: SortOrder
     productId?: SortOrderInput | SortOrder
+    positionId?: SortOrderInput | SortOrder
     kind?: SortOrder
     status?: SortOrder
     amount?: SortOrder
@@ -20474,6 +26190,7 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"History"> | Date | string
     userId?: UuidWithAggregatesFilter<"History"> | string
     productId?: UuidNullableWithAggregatesFilter<"History"> | string | null
+    positionId?: UuidNullableWithAggregatesFilter<"History"> | string | null
     kind?: EnumHistoryKindWithAggregatesFilter<"History"> | $Enums.HistoryKind
     status?: EnumHistoryStatusWithAggregatesFilter<"History"> | $Enums.HistoryStatus
     amount?: DecimalWithAggregatesFilter<"History"> | Decimal | DecimalJsLike | number | string
@@ -20502,8 +26219,8 @@ export namespace Prisma {
     title?: StringFilter<"Inquiry"> | string
     body?: StringFilter<"Inquiry"> | string
     assigneeId?: UuidNullableFilter<"Inquiry"> | string | null
-    attachments?: InquiryAttachmentListRelationFilter
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    attachments?: InquiryAttachmentListRelationFilter
   }
 
   export type InquiryOrderByWithRelationInput = {
@@ -20518,8 +26235,8 @@ export namespace Prisma {
     title?: SortOrder
     body?: SortOrder
     assigneeId?: SortOrderInput | SortOrder
-    attachments?: InquiryAttachmentOrderByRelationAggregateInput
     user?: UserOrderByWithRelationInput
+    attachments?: InquiryAttachmentOrderByRelationAggregateInput
   }
 
   export type InquiryWhereUniqueInput = Prisma.AtLeast<{
@@ -20537,8 +26254,8 @@ export namespace Prisma {
     title?: StringFilter<"Inquiry"> | string
     body?: StringFilter<"Inquiry"> | string
     assigneeId?: UuidNullableFilter<"Inquiry"> | string | null
-    attachments?: InquiryAttachmentListRelationFilter
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    attachments?: InquiryAttachmentListRelationFilter
   }, "id">
 
   export type InquiryOrderByWithAggregationInput = {
@@ -20777,14 +26494,8 @@ export namespace Prisma {
     status?: EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
     totalCents?: IntFilter<"Order"> | number
     paidAt?: DateTimeNullableFilter<"Order"> | Date | string | null
-    paidBy?: StringNullableFilter<"Order"> | string | null
     paymentDueAt?: DateTimeFilter<"Order"> | Date | string
-    approvedAt?: DateTimeNullableFilter<"Order"> | Date | string | null
-    approvedBy?: StringNullableFilter<"Order"> | string | null
-    rejectReason?: StringNullableFilter<"Order"> | string | null
-    cancelYn?: BoolFilter<"Order"> | boolean
-    cancelAt?: DateTimeNullableFilter<"Order"> | Date | string | null
-    cancelBy?: StringNullableFilter<"Order"> | string | null
+    idempotencyKey?: StringNullableFilter<"Order"> | string | null
     contractNo?: StringFilter<"Order"> | string
     contractDate?: DateTimeFilter<"Order"> | Date | string
     completedAt?: DateTimeNullableFilter<"Order"> | Date | string | null
@@ -20795,10 +26506,16 @@ export namespace Prisma {
     addressSnapshot?: StringFilter<"Order"> | string
     signatureSvg?: StringNullableFilter<"Order"> | string | null
     signatureHash?: StringNullableFilter<"Order"> | string | null
-    idempotencyKey?: StringNullableFilter<"Order"> | string | null
+    approvedAt?: DateTimeNullableFilter<"Order"> | Date | string | null
+    approvedBy?: StringNullableFilter<"Order"> | string | null
+    paidBy?: StringNullableFilter<"Order"> | string | null
+    rejectReason?: StringNullableFilter<"Order"> | string | null
+    cancelAt?: DateTimeNullableFilter<"Order"> | Date | string | null
+    cancelBy?: StringNullableFilter<"Order"> | string | null
+    cancelYn?: BoolFilter<"Order"> | boolean
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
-    items?: OrderItemListRelationFilter
     documents?: OrderDocumentListRelationFilter
+    items?: OrderItemListRelationFilter
   }
 
   export type OrderOrderByWithRelationInput = {
@@ -20809,14 +26526,8 @@ export namespace Prisma {
     status?: SortOrder
     totalCents?: SortOrder
     paidAt?: SortOrderInput | SortOrder
-    paidBy?: SortOrderInput | SortOrder
     paymentDueAt?: SortOrder
-    approvedAt?: SortOrderInput | SortOrder
-    approvedBy?: SortOrderInput | SortOrder
-    rejectReason?: SortOrderInput | SortOrder
-    cancelYn?: SortOrder
-    cancelAt?: SortOrderInput | SortOrder
-    cancelBy?: SortOrderInput | SortOrder
+    idempotencyKey?: SortOrderInput | SortOrder
     contractNo?: SortOrder
     contractDate?: SortOrder
     completedAt?: SortOrderInput | SortOrder
@@ -20827,16 +26538,22 @@ export namespace Prisma {
     addressSnapshot?: SortOrder
     signatureSvg?: SortOrderInput | SortOrder
     signatureHash?: SortOrderInput | SortOrder
-    idempotencyKey?: SortOrderInput | SortOrder
+    approvedAt?: SortOrderInput | SortOrder
+    approvedBy?: SortOrderInput | SortOrder
+    paidBy?: SortOrderInput | SortOrder
+    rejectReason?: SortOrderInput | SortOrder
+    cancelAt?: SortOrderInput | SortOrder
+    cancelBy?: SortOrderInput | SortOrder
+    cancelYn?: SortOrder
     user?: UserOrderByWithRelationInput
-    items?: OrderItemOrderByRelationAggregateInput
     documents?: OrderDocumentOrderByRelationAggregateInput
+    items?: OrderItemOrderByRelationAggregateInput
   }
 
   export type OrderWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    contractNo?: string
     idempotencyKey?: string
+    contractNo?: string
     AND?: OrderWhereInput | OrderWhereInput[]
     OR?: OrderWhereInput[]
     NOT?: OrderWhereInput | OrderWhereInput[]
@@ -20846,14 +26563,7 @@ export namespace Prisma {
     status?: EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
     totalCents?: IntFilter<"Order"> | number
     paidAt?: DateTimeNullableFilter<"Order"> | Date | string | null
-    paidBy?: StringNullableFilter<"Order"> | string | null
     paymentDueAt?: DateTimeFilter<"Order"> | Date | string
-    approvedAt?: DateTimeNullableFilter<"Order"> | Date | string | null
-    approvedBy?: StringNullableFilter<"Order"> | string | null
-    rejectReason?: StringNullableFilter<"Order"> | string | null
-    cancelYn?: BoolFilter<"Order"> | boolean
-    cancelAt?: DateTimeNullableFilter<"Order"> | Date | string | null
-    cancelBy?: StringNullableFilter<"Order"> | string | null
     contractDate?: DateTimeFilter<"Order"> | Date | string
     completedAt?: DateTimeNullableFilter<"Order"> | Date | string | null
     nameSnapshot?: StringFilter<"Order"> | string
@@ -20863,10 +26573,17 @@ export namespace Prisma {
     addressSnapshot?: StringFilter<"Order"> | string
     signatureSvg?: StringNullableFilter<"Order"> | string | null
     signatureHash?: StringNullableFilter<"Order"> | string | null
+    approvedAt?: DateTimeNullableFilter<"Order"> | Date | string | null
+    approvedBy?: StringNullableFilter<"Order"> | string | null
+    paidBy?: StringNullableFilter<"Order"> | string | null
+    rejectReason?: StringNullableFilter<"Order"> | string | null
+    cancelAt?: DateTimeNullableFilter<"Order"> | Date | string | null
+    cancelBy?: StringNullableFilter<"Order"> | string | null
+    cancelYn?: BoolFilter<"Order"> | boolean
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
-    items?: OrderItemListRelationFilter
     documents?: OrderDocumentListRelationFilter
-  }, "id" | "contractNo" | "idempotencyKey">
+    items?: OrderItemListRelationFilter
+  }, "id" | "idempotencyKey" | "contractNo">
 
   export type OrderOrderByWithAggregationInput = {
     id?: SortOrder
@@ -20876,14 +26593,8 @@ export namespace Prisma {
     status?: SortOrder
     totalCents?: SortOrder
     paidAt?: SortOrderInput | SortOrder
-    paidBy?: SortOrderInput | SortOrder
     paymentDueAt?: SortOrder
-    approvedAt?: SortOrderInput | SortOrder
-    approvedBy?: SortOrderInput | SortOrder
-    rejectReason?: SortOrderInput | SortOrder
-    cancelYn?: SortOrder
-    cancelAt?: SortOrderInput | SortOrder
-    cancelBy?: SortOrderInput | SortOrder
+    idempotencyKey?: SortOrderInput | SortOrder
     contractNo?: SortOrder
     contractDate?: SortOrder
     completedAt?: SortOrderInput | SortOrder
@@ -20894,7 +26605,13 @@ export namespace Prisma {
     addressSnapshot?: SortOrder
     signatureSvg?: SortOrderInput | SortOrder
     signatureHash?: SortOrderInput | SortOrder
-    idempotencyKey?: SortOrderInput | SortOrder
+    approvedAt?: SortOrderInput | SortOrder
+    approvedBy?: SortOrderInput | SortOrder
+    paidBy?: SortOrderInput | SortOrder
+    rejectReason?: SortOrderInput | SortOrder
+    cancelAt?: SortOrderInput | SortOrder
+    cancelBy?: SortOrderInput | SortOrder
+    cancelYn?: SortOrder
     _count?: OrderCountOrderByAggregateInput
     _avg?: OrderAvgOrderByAggregateInput
     _max?: OrderMaxOrderByAggregateInput
@@ -20913,14 +26630,8 @@ export namespace Prisma {
     status?: EnumOrderStatusWithAggregatesFilter<"Order"> | $Enums.OrderStatus
     totalCents?: IntWithAggregatesFilter<"Order"> | number
     paidAt?: DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
-    paidBy?: StringNullableWithAggregatesFilter<"Order"> | string | null
     paymentDueAt?: DateTimeWithAggregatesFilter<"Order"> | Date | string
-    approvedAt?: DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
-    approvedBy?: StringNullableWithAggregatesFilter<"Order"> | string | null
-    rejectReason?: StringNullableWithAggregatesFilter<"Order"> | string | null
-    cancelYn?: BoolWithAggregatesFilter<"Order"> | boolean
-    cancelAt?: DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
-    cancelBy?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    idempotencyKey?: StringNullableWithAggregatesFilter<"Order"> | string | null
     contractNo?: StringWithAggregatesFilter<"Order"> | string
     contractDate?: DateTimeWithAggregatesFilter<"Order"> | Date | string
     completedAt?: DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
@@ -20931,7 +26642,13 @@ export namespace Prisma {
     addressSnapshot?: StringWithAggregatesFilter<"Order"> | string
     signatureSvg?: StringNullableWithAggregatesFilter<"Order"> | string | null
     signatureHash?: StringNullableWithAggregatesFilter<"Order"> | string | null
-    idempotencyKey?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    approvedAt?: DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
+    approvedBy?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    paidBy?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    rejectReason?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    cancelAt?: DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
+    cancelBy?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    cancelYn?: BoolWithAggregatesFilter<"Order"> | boolean
   }
 
   export type OrderItemWhereInput = {
@@ -21096,13 +26813,22 @@ export namespace Prisma {
     name?: StringFilter<"Product"> | string
     description?: StringFilter<"Product"> | string
     isActive?: BoolFilter<"Product"> | boolean
+    canWithdraw?: BoolFilter<"Product"> | boolean
+    unit?: StringFilter<"Product"> | string
     displayOrder?: IntFilter<"Product"> | number
     createdAt?: DateTimeFilter<"Product"> | Date | string
     updatedAt?: DateTimeFilter<"Product"> | Date | string
-    metrics?: ProductMetricDailyListRelationFilter
-    positions?: UserPositionListRelationFilter
+    stoppedAt?: DateTimeNullableFilter<"Product"> | Date | string | null
+    termDays?: IntNullableFilter<"Product"> | number | null
+    openAt?: DateTimeNullableFilter<"Product"> | Date | string | null
+    closeAt?: DateTimeNullableFilter<"Product"> | Date | string | null
     histories?: HistoryListRelationFilter
     OrderItem?: OrderItemListRelationFilter
+    metrics?: ProductMetricDailyListRelationFilter
+    yieldTiers?: ProductYieldTierListRelationFilter
+    positions?: UserPositionListRelationFilter
+    withdrawRequests?: WithdrawRequestListRelationFilter
+    public?: XOR<ProductPublicNullableScalarRelationFilter, ProductPublicWhereInput> | null
   }
 
   export type ProductOrderByWithRelationInput = {
@@ -21111,13 +26837,22 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrder
     isActive?: SortOrder
+    canWithdraw?: SortOrder
+    unit?: SortOrder
     displayOrder?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    metrics?: ProductMetricDailyOrderByRelationAggregateInput
-    positions?: UserPositionOrderByRelationAggregateInput
+    stoppedAt?: SortOrderInput | SortOrder
+    termDays?: SortOrderInput | SortOrder
+    openAt?: SortOrderInput | SortOrder
+    closeAt?: SortOrderInput | SortOrder
     histories?: HistoryOrderByRelationAggregateInput
     OrderItem?: OrderItemOrderByRelationAggregateInput
+    metrics?: ProductMetricDailyOrderByRelationAggregateInput
+    yieldTiers?: ProductYieldTierOrderByRelationAggregateInput
+    positions?: UserPositionOrderByRelationAggregateInput
+    withdrawRequests?: WithdrawRequestOrderByRelationAggregateInput
+    public?: ProductPublicOrderByWithRelationInput
   }
 
   export type ProductWhereUniqueInput = Prisma.AtLeast<{
@@ -21129,13 +26864,22 @@ export namespace Prisma {
     NOT?: ProductWhereInput | ProductWhereInput[]
     description?: StringFilter<"Product"> | string
     isActive?: BoolFilter<"Product"> | boolean
+    canWithdraw?: BoolFilter<"Product"> | boolean
+    unit?: StringFilter<"Product"> | string
     displayOrder?: IntFilter<"Product"> | number
     createdAt?: DateTimeFilter<"Product"> | Date | string
     updatedAt?: DateTimeFilter<"Product"> | Date | string
-    metrics?: ProductMetricDailyListRelationFilter
-    positions?: UserPositionListRelationFilter
+    stoppedAt?: DateTimeNullableFilter<"Product"> | Date | string | null
+    termDays?: IntNullableFilter<"Product"> | number | null
+    openAt?: DateTimeNullableFilter<"Product"> | Date | string | null
+    closeAt?: DateTimeNullableFilter<"Product"> | Date | string | null
     histories?: HistoryListRelationFilter
     OrderItem?: OrderItemListRelationFilter
+    metrics?: ProductMetricDailyListRelationFilter
+    yieldTiers?: ProductYieldTierListRelationFilter
+    positions?: UserPositionListRelationFilter
+    withdrawRequests?: WithdrawRequestListRelationFilter
+    public?: XOR<ProductPublicNullableScalarRelationFilter, ProductPublicWhereInput> | null
   }, "id" | "slug" | "name">
 
   export type ProductOrderByWithAggregationInput = {
@@ -21144,9 +26888,15 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrder
     isActive?: SortOrder
+    canWithdraw?: SortOrder
+    unit?: SortOrder
     displayOrder?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    stoppedAt?: SortOrderInput | SortOrder
+    termDays?: SortOrderInput | SortOrder
+    openAt?: SortOrderInput | SortOrder
+    closeAt?: SortOrderInput | SortOrder
     _count?: ProductCountOrderByAggregateInput
     _avg?: ProductAvgOrderByAggregateInput
     _max?: ProductMaxOrderByAggregateInput
@@ -21163,9 +26913,15 @@ export namespace Prisma {
     name?: StringWithAggregatesFilter<"Product"> | string
     description?: StringWithAggregatesFilter<"Product"> | string
     isActive?: BoolWithAggregatesFilter<"Product"> | boolean
+    canWithdraw?: BoolWithAggregatesFilter<"Product"> | boolean
+    unit?: StringWithAggregatesFilter<"Product"> | string
     displayOrder?: IntWithAggregatesFilter<"Product"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Product"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Product"> | Date | string
+    stoppedAt?: DateTimeNullableWithAggregatesFilter<"Product"> | Date | string | null
+    termDays?: IntNullableWithAggregatesFilter<"Product"> | number | null
+    openAt?: DateTimeNullableWithAggregatesFilter<"Product"> | Date | string | null
+    closeAt?: DateTimeNullableWithAggregatesFilter<"Product"> | Date | string | null
   }
 
   export type ProductMetricDailyWhereInput = {
@@ -21236,6 +26992,156 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"ProductMetricDaily"> | Date | string
   }
 
+  export type ProductPublicWhereInput = {
+    AND?: ProductPublicWhereInput | ProductPublicWhereInput[]
+    OR?: ProductPublicWhereInput[]
+    NOT?: ProductPublicWhereInput | ProductPublicWhereInput[]
+    productId?: UuidFilter<"ProductPublic"> | string
+    shortDesc?: StringFilter<"ProductPublic"> | string
+    longDesc?: StringFilter<"ProductPublic"> | string
+    aprBps?: IntFilter<"ProductPublic"> | number
+    minAmount?: IntFilter<"ProductPublic"> | number
+    saleStartAt?: DateTimeFilter<"ProductPublic"> | Date | string
+    saleEndAt?: DateTimeFilter<"ProductPublic"> | Date | string
+    thumbnailUrl?: StringFilter<"ProductPublic"> | string
+    targetAmount?: IntFilter<"ProductPublic"> | number
+    raisedAmount?: IntFilter<"ProductPublic"> | number
+    displayOrder?: IntFilter<"ProductPublic"> | number
+    updatedAt?: DateTimeFilter<"ProductPublic"> | Date | string
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+  }
+
+  export type ProductPublicOrderByWithRelationInput = {
+    productId?: SortOrder
+    shortDesc?: SortOrder
+    longDesc?: SortOrder
+    aprBps?: SortOrder
+    minAmount?: SortOrder
+    saleStartAt?: SortOrder
+    saleEndAt?: SortOrder
+    thumbnailUrl?: SortOrder
+    targetAmount?: SortOrder
+    raisedAmount?: SortOrder
+    displayOrder?: SortOrder
+    updatedAt?: SortOrder
+    product?: ProductOrderByWithRelationInput
+  }
+
+  export type ProductPublicWhereUniqueInput = Prisma.AtLeast<{
+    productId?: string
+    AND?: ProductPublicWhereInput | ProductPublicWhereInput[]
+    OR?: ProductPublicWhereInput[]
+    NOT?: ProductPublicWhereInput | ProductPublicWhereInput[]
+    shortDesc?: StringFilter<"ProductPublic"> | string
+    longDesc?: StringFilter<"ProductPublic"> | string
+    aprBps?: IntFilter<"ProductPublic"> | number
+    minAmount?: IntFilter<"ProductPublic"> | number
+    saleStartAt?: DateTimeFilter<"ProductPublic"> | Date | string
+    saleEndAt?: DateTimeFilter<"ProductPublic"> | Date | string
+    thumbnailUrl?: StringFilter<"ProductPublic"> | string
+    targetAmount?: IntFilter<"ProductPublic"> | number
+    raisedAmount?: IntFilter<"ProductPublic"> | number
+    displayOrder?: IntFilter<"ProductPublic"> | number
+    updatedAt?: DateTimeFilter<"ProductPublic"> | Date | string
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+  }, "productId">
+
+  export type ProductPublicOrderByWithAggregationInput = {
+    productId?: SortOrder
+    shortDesc?: SortOrder
+    longDesc?: SortOrder
+    aprBps?: SortOrder
+    minAmount?: SortOrder
+    saleStartAt?: SortOrder
+    saleEndAt?: SortOrder
+    thumbnailUrl?: SortOrder
+    targetAmount?: SortOrder
+    raisedAmount?: SortOrder
+    displayOrder?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ProductPublicCountOrderByAggregateInput
+    _avg?: ProductPublicAvgOrderByAggregateInput
+    _max?: ProductPublicMaxOrderByAggregateInput
+    _min?: ProductPublicMinOrderByAggregateInput
+    _sum?: ProductPublicSumOrderByAggregateInput
+  }
+
+  export type ProductPublicScalarWhereWithAggregatesInput = {
+    AND?: ProductPublicScalarWhereWithAggregatesInput | ProductPublicScalarWhereWithAggregatesInput[]
+    OR?: ProductPublicScalarWhereWithAggregatesInput[]
+    NOT?: ProductPublicScalarWhereWithAggregatesInput | ProductPublicScalarWhereWithAggregatesInput[]
+    productId?: UuidWithAggregatesFilter<"ProductPublic"> | string
+    shortDesc?: StringWithAggregatesFilter<"ProductPublic"> | string
+    longDesc?: StringWithAggregatesFilter<"ProductPublic"> | string
+    aprBps?: IntWithAggregatesFilter<"ProductPublic"> | number
+    minAmount?: IntWithAggregatesFilter<"ProductPublic"> | number
+    saleStartAt?: DateTimeWithAggregatesFilter<"ProductPublic"> | Date | string
+    saleEndAt?: DateTimeWithAggregatesFilter<"ProductPublic"> | Date | string
+    thumbnailUrl?: StringWithAggregatesFilter<"ProductPublic"> | string
+    targetAmount?: IntWithAggregatesFilter<"ProductPublic"> | number
+    raisedAmount?: IntWithAggregatesFilter<"ProductPublic"> | number
+    displayOrder?: IntWithAggregatesFilter<"ProductPublic"> | number
+    updatedAt?: DateTimeWithAggregatesFilter<"ProductPublic"> | Date | string
+  }
+
+  export type ProductYieldTierWhereInput = {
+    AND?: ProductYieldTierWhereInput | ProductYieldTierWhereInput[]
+    OR?: ProductYieldTierWhereInput[]
+    NOT?: ProductYieldTierWhereInput | ProductYieldTierWhereInput[]
+    id?: UuidFilter<"ProductYieldTier"> | string
+    productId?: UuidFilter<"ProductYieldTier"> | string
+    minDays?: IntFilter<"ProductYieldTier"> | number
+    aprBps?: IntFilter<"ProductYieldTier"> | number
+    priority?: IntFilter<"ProductYieldTier"> | number
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+  }
+
+  export type ProductYieldTierOrderByWithRelationInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    minDays?: SortOrder
+    aprBps?: SortOrder
+    priority?: SortOrder
+    product?: ProductOrderByWithRelationInput
+  }
+
+  export type ProductYieldTierWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    productId_minDays?: ProductYieldTierProductIdMinDaysCompoundUniqueInput
+    AND?: ProductYieldTierWhereInput | ProductYieldTierWhereInput[]
+    OR?: ProductYieldTierWhereInput[]
+    NOT?: ProductYieldTierWhereInput | ProductYieldTierWhereInput[]
+    productId?: UuidFilter<"ProductYieldTier"> | string
+    minDays?: IntFilter<"ProductYieldTier"> | number
+    aprBps?: IntFilter<"ProductYieldTier"> | number
+    priority?: IntFilter<"ProductYieldTier"> | number
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+  }, "id" | "productId_minDays">
+
+  export type ProductYieldTierOrderByWithAggregationInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    minDays?: SortOrder
+    aprBps?: SortOrder
+    priority?: SortOrder
+    _count?: ProductYieldTierCountOrderByAggregateInput
+    _avg?: ProductYieldTierAvgOrderByAggregateInput
+    _max?: ProductYieldTierMaxOrderByAggregateInput
+    _min?: ProductYieldTierMinOrderByAggregateInput
+    _sum?: ProductYieldTierSumOrderByAggregateInput
+  }
+
+  export type ProductYieldTierScalarWhereWithAggregatesInput = {
+    AND?: ProductYieldTierScalarWhereWithAggregatesInput | ProductYieldTierScalarWhereWithAggregatesInput[]
+    OR?: ProductYieldTierScalarWhereWithAggregatesInput[]
+    NOT?: ProductYieldTierScalarWhereWithAggregatesInput | ProductYieldTierScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"ProductYieldTier"> | string
+    productId?: UuidWithAggregatesFilter<"ProductYieldTier"> | string
+    minDays?: IntWithAggregatesFilter<"ProductYieldTier"> | number
+    aprBps?: IntWithAggregatesFilter<"ProductYieldTier"> | number
+    priority?: IntWithAggregatesFilter<"ProductYieldTier"> | number
+  }
+
   export type SupportInquiryWhereInput = {
     AND?: SupportInquiryWhereInput | SupportInquiryWhereInput[]
     OR?: SupportInquiryWhereInput[]
@@ -21253,8 +27159,8 @@ export namespace Prisma {
     content?: StringFilter<"SupportInquiry"> | string
     ipAddress?: StringNullableFilter<"SupportInquiry"> | string | null
     userAgent?: StringNullableFilter<"SupportInquiry"> | string | null
-    user?: XOR<UserScalarRelationFilter, UserWhereInput>
     files?: SupportFileListRelationFilter
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
   }
 
   export type SupportInquiryOrderByWithRelationInput = {
@@ -21271,8 +27177,8 @@ export namespace Prisma {
     content?: SortOrder
     ipAddress?: SortOrderInput | SortOrder
     userAgent?: SortOrderInput | SortOrder
-    user?: UserOrderByWithRelationInput
     files?: SupportFileOrderByRelationAggregateInput
+    user?: UserOrderByWithRelationInput
   }
 
   export type SupportInquiryWhereUniqueInput = Prisma.AtLeast<{
@@ -21292,8 +27198,8 @@ export namespace Prisma {
     content?: StringFilter<"SupportInquiry"> | string
     ipAddress?: StringNullableFilter<"SupportInquiry"> | string | null
     userAgent?: StringNullableFilter<"SupportInquiry"> | string | null
-    user?: XOR<UserScalarRelationFilter, UserWhereInput>
     files?: SupportFileListRelationFilter
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
   }, "id">
 
   export type SupportInquiryOrderByWithAggregationInput = {
@@ -21443,16 +27349,18 @@ export namespace Prisma {
     referralCode?: StringFilter<"User"> | string
     referrerId?: UuidNullableFilter<"User"> | string | null
     deletedAt?: DateTimeNullableFilter<"User"> | Date | string | null
-    referrer?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
-    referees?: UserListRelationFilter
     bankAccounts?: BankAccountListRelationFilter
-    positions?: UserPositionListRelationFilter
     histories?: HistoryListRelationFilter
     inquiries?: InquiryListRelationFilter
-    marketingConsents?: MarketingConsentListRelationFilter
-    SupportInquiry?: SupportInquiryListRelationFilter
     InquiryAttachment?: InquiryAttachmentListRelationFilter
+    marketingConsents?: MarketingConsentListRelationFilter
     Order?: OrderListRelationFilter
+    SupportInquiry?: SupportInquiryListRelationFilter
+    referrer?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    referees?: UserListRelationFilter
+    positions?: UserPositionListRelationFilter
+    withdrawDailyStats?: WithdrawDailyStatListRelationFilter
+    withdrawRequests?: WithdrawRequestListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -21474,16 +27382,18 @@ export namespace Prisma {
     referralCode?: SortOrder
     referrerId?: SortOrderInput | SortOrder
     deletedAt?: SortOrderInput | SortOrder
-    referrer?: UserOrderByWithRelationInput
-    referees?: UserOrderByRelationAggregateInput
     bankAccounts?: BankAccountOrderByRelationAggregateInput
-    positions?: UserPositionOrderByRelationAggregateInput
     histories?: HistoryOrderByRelationAggregateInput
     inquiries?: InquiryOrderByRelationAggregateInput
-    marketingConsents?: MarketingConsentOrderByRelationAggregateInput
-    SupportInquiry?: SupportInquiryOrderByRelationAggregateInput
     InquiryAttachment?: InquiryAttachmentOrderByRelationAggregateInput
+    marketingConsents?: MarketingConsentOrderByRelationAggregateInput
     Order?: OrderOrderByRelationAggregateInput
+    SupportInquiry?: SupportInquiryOrderByRelationAggregateInput
+    referrer?: UserOrderByWithRelationInput
+    referees?: UserOrderByRelationAggregateInput
+    positions?: UserPositionOrderByRelationAggregateInput
+    withdrawDailyStats?: WithdrawDailyStatOrderByRelationAggregateInput
+    withdrawRequests?: WithdrawRequestOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -21508,16 +27418,18 @@ export namespace Prisma {
     postcode?: StringNullableFilter<"User"> | string | null
     referrerId?: UuidNullableFilter<"User"> | string | null
     deletedAt?: DateTimeNullableFilter<"User"> | Date | string | null
-    referrer?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
-    referees?: UserListRelationFilter
     bankAccounts?: BankAccountListRelationFilter
-    positions?: UserPositionListRelationFilter
     histories?: HistoryListRelationFilter
     inquiries?: InquiryListRelationFilter
-    marketingConsents?: MarketingConsentListRelationFilter
-    SupportInquiry?: SupportInquiryListRelationFilter
     InquiryAttachment?: InquiryAttachmentListRelationFilter
+    marketingConsents?: MarketingConsentListRelationFilter
     Order?: OrderListRelationFilter
+    SupportInquiry?: SupportInquiryListRelationFilter
+    referrer?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    referees?: UserListRelationFilter
+    positions?: UserPositionListRelationFilter
+    withdrawDailyStats?: WithdrawDailyStatListRelationFilter
+    withdrawRequests?: WithdrawRequestListRelationFilter
   }, "id" | "email" | "phone" | "referralCode">
 
   export type UserOrderByWithAggregationInput = {
@@ -21579,8 +27491,18 @@ export namespace Prisma {
     productId?: UuidFilter<"UserPosition"> | string
     quantity?: DecimalFilter<"UserPosition"> | Decimal | DecimalJsLike | number | string
     amount?: DecimalFilter<"UserPosition"> | Decimal | DecimalJsLike | number | string
-    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    startDate?: DateTimeFilter<"UserPosition"> | Date | string
+    endDate?: DateTimeFilter<"UserPosition"> | Date | string
+    status?: EnumPositionStatusFilter<"UserPosition"> | $Enums.PositionStatus
+    haltedAt?: DateTimeNullableFilter<"UserPosition"> | Date | string | null
+    closedAt?: DateTimeNullableFilter<"UserPosition"> | Date | string | null
+    accruedKrw?: IntFilter<"UserPosition"> | number
+    availableKrw?: IntFilter<"UserPosition"> | number
+    lastAccruedAt?: DateTimeFilter<"UserPosition"> | Date | string
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    withdrawRequests?: WithdrawRequestListRelationFilter
+    histories?: HistoryListRelationFilter
   }
 
   export type UserPositionOrderByWithRelationInput = {
@@ -21591,13 +27513,22 @@ export namespace Prisma {
     productId?: SortOrder
     quantity?: SortOrder
     amount?: SortOrder
-    user?: UserOrderByWithRelationInput
+    startDate?: SortOrder
+    endDate?: SortOrder
+    status?: SortOrder
+    haltedAt?: SortOrderInput | SortOrder
+    closedAt?: SortOrderInput | SortOrder
+    accruedKrw?: SortOrder
+    availableKrw?: SortOrder
+    lastAccruedAt?: SortOrder
     product?: ProductOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+    withdrawRequests?: WithdrawRequestOrderByRelationAggregateInput
+    histories?: HistoryOrderByRelationAggregateInput
   }
 
   export type UserPositionWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    userId_productId?: UserPositionUserIdProductIdCompoundUniqueInput
     AND?: UserPositionWhereInput | UserPositionWhereInput[]
     OR?: UserPositionWhereInput[]
     NOT?: UserPositionWhereInput | UserPositionWhereInput[]
@@ -21607,9 +27538,19 @@ export namespace Prisma {
     productId?: UuidFilter<"UserPosition"> | string
     quantity?: DecimalFilter<"UserPosition"> | Decimal | DecimalJsLike | number | string
     amount?: DecimalFilter<"UserPosition"> | Decimal | DecimalJsLike | number | string
-    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    startDate?: DateTimeFilter<"UserPosition"> | Date | string
+    endDate?: DateTimeFilter<"UserPosition"> | Date | string
+    status?: EnumPositionStatusFilter<"UserPosition"> | $Enums.PositionStatus
+    haltedAt?: DateTimeNullableFilter<"UserPosition"> | Date | string | null
+    closedAt?: DateTimeNullableFilter<"UserPosition"> | Date | string | null
+    accruedKrw?: IntFilter<"UserPosition"> | number
+    availableKrw?: IntFilter<"UserPosition"> | number
+    lastAccruedAt?: DateTimeFilter<"UserPosition"> | Date | string
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
-  }, "id" | "userId_productId">
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    withdrawRequests?: WithdrawRequestListRelationFilter
+    histories?: HistoryListRelationFilter
+  }, "id">
 
   export type UserPositionOrderByWithAggregationInput = {
     id?: SortOrder
@@ -21619,6 +27560,14 @@ export namespace Prisma {
     productId?: SortOrder
     quantity?: SortOrder
     amount?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    status?: SortOrder
+    haltedAt?: SortOrderInput | SortOrder
+    closedAt?: SortOrderInput | SortOrder
+    accruedKrw?: SortOrder
+    availableKrw?: SortOrder
+    lastAccruedAt?: SortOrder
     _count?: UserPositionCountOrderByAggregateInput
     _avg?: UserPositionAvgOrderByAggregateInput
     _max?: UserPositionMaxOrderByAggregateInput
@@ -21637,6 +27586,210 @@ export namespace Prisma {
     productId?: UuidWithAggregatesFilter<"UserPosition"> | string
     quantity?: DecimalWithAggregatesFilter<"UserPosition"> | Decimal | DecimalJsLike | number | string
     amount?: DecimalWithAggregatesFilter<"UserPosition"> | Decimal | DecimalJsLike | number | string
+    startDate?: DateTimeWithAggregatesFilter<"UserPosition"> | Date | string
+    endDate?: DateTimeWithAggregatesFilter<"UserPosition"> | Date | string
+    status?: EnumPositionStatusWithAggregatesFilter<"UserPosition"> | $Enums.PositionStatus
+    haltedAt?: DateTimeNullableWithAggregatesFilter<"UserPosition"> | Date | string | null
+    closedAt?: DateTimeNullableWithAggregatesFilter<"UserPosition"> | Date | string | null
+    accruedKrw?: IntWithAggregatesFilter<"UserPosition"> | number
+    availableKrw?: IntWithAggregatesFilter<"UserPosition"> | number
+    lastAccruedAt?: DateTimeWithAggregatesFilter<"UserPosition"> | Date | string
+  }
+
+  export type WithdrawDailyStatWhereInput = {
+    AND?: WithdrawDailyStatWhereInput | WithdrawDailyStatWhereInput[]
+    OR?: WithdrawDailyStatWhereInput[]
+    NOT?: WithdrawDailyStatWhereInput | WithdrawDailyStatWhereInput[]
+    id?: StringFilter<"WithdrawDailyStat"> | string
+    userId?: UuidFilter<"WithdrawDailyStat"> | string
+    yyyymmdd?: StringFilter<"WithdrawDailyStat"> | string
+    count?: IntFilter<"WithdrawDailyStat"> | number
+    updatedAt?: DateTimeFilter<"WithdrawDailyStat"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type WithdrawDailyStatOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    yyyymmdd?: SortOrder
+    count?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type WithdrawDailyStatWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId_yyyymmdd?: WithdrawDailyStatUserIdYyyymmddCompoundUniqueInput
+    AND?: WithdrawDailyStatWhereInput | WithdrawDailyStatWhereInput[]
+    OR?: WithdrawDailyStatWhereInput[]
+    NOT?: WithdrawDailyStatWhereInput | WithdrawDailyStatWhereInput[]
+    userId?: UuidFilter<"WithdrawDailyStat"> | string
+    yyyymmdd?: StringFilter<"WithdrawDailyStat"> | string
+    count?: IntFilter<"WithdrawDailyStat"> | number
+    updatedAt?: DateTimeFilter<"WithdrawDailyStat"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "userId_yyyymmdd">
+
+  export type WithdrawDailyStatOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    yyyymmdd?: SortOrder
+    count?: SortOrder
+    updatedAt?: SortOrder
+    _count?: WithdrawDailyStatCountOrderByAggregateInput
+    _avg?: WithdrawDailyStatAvgOrderByAggregateInput
+    _max?: WithdrawDailyStatMaxOrderByAggregateInput
+    _min?: WithdrawDailyStatMinOrderByAggregateInput
+    _sum?: WithdrawDailyStatSumOrderByAggregateInput
+  }
+
+  export type WithdrawDailyStatScalarWhereWithAggregatesInput = {
+    AND?: WithdrawDailyStatScalarWhereWithAggregatesInput | WithdrawDailyStatScalarWhereWithAggregatesInput[]
+    OR?: WithdrawDailyStatScalarWhereWithAggregatesInput[]
+    NOT?: WithdrawDailyStatScalarWhereWithAggregatesInput | WithdrawDailyStatScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"WithdrawDailyStat"> | string
+    userId?: UuidWithAggregatesFilter<"WithdrawDailyStat"> | string
+    yyyymmdd?: StringWithAggregatesFilter<"WithdrawDailyStat"> | string
+    count?: IntWithAggregatesFilter<"WithdrawDailyStat"> | number
+    updatedAt?: DateTimeWithAggregatesFilter<"WithdrawDailyStat"> | Date | string
+  }
+
+  export type WithdrawRequestWhereInput = {
+    AND?: WithdrawRequestWhereInput | WithdrawRequestWhereInput[]
+    OR?: WithdrawRequestWhereInput[]
+    NOT?: WithdrawRequestWhereInput | WithdrawRequestWhereInput[]
+    id?: StringFilter<"WithdrawRequest"> | string
+    userId?: UuidFilter<"WithdrawRequest"> | string
+    productId?: UuidFilter<"WithdrawRequest"> | string
+    positionId?: UuidFilter<"WithdrawRequest"> | string
+    unit?: StringFilter<"WithdrawRequest"> | string
+    amount?: IntFilter<"WithdrawRequest"> | number
+    fee?: IntFilter<"WithdrawRequest"> | number
+    receive?: IntFilter<"WithdrawRequest"> | number
+    bank?: StringFilter<"WithdrawRequest"> | string
+    account?: StringFilter<"WithdrawRequest"> | string
+    holder?: StringFilter<"WithdrawRequest"> | string
+    status?: EnumWithdrawStatusFilter<"WithdrawRequest"> | $Enums.WithdrawStatus
+    createdAt?: DateTimeFilter<"WithdrawRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"WithdrawRequest"> | Date | string
+    approvedAt?: DateTimeNullableFilter<"WithdrawRequest"> | Date | string | null
+    rejectedAt?: DateTimeNullableFilter<"WithdrawRequest"> | Date | string | null
+    canceledAt?: DateTimeNullableFilter<"WithdrawRequest"> | Date | string | null
+    completedAt?: DateTimeNullableFilter<"WithdrawRequest"> | Date | string | null
+    beforeAmount?: DecimalNullableFilter<"WithdrawRequest"> | Decimal | DecimalJsLike | number | string | null
+    afterAmount?: DecimalNullableFilter<"WithdrawRequest"> | Decimal | DecimalJsLike | number | string | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    position?: XOR<UserPositionScalarRelationFilter, UserPositionWhereInput>
+  }
+
+  export type WithdrawRequestOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    productId?: SortOrder
+    positionId?: SortOrder
+    unit?: SortOrder
+    amount?: SortOrder
+    fee?: SortOrder
+    receive?: SortOrder
+    bank?: SortOrder
+    account?: SortOrder
+    holder?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    approvedAt?: SortOrderInput | SortOrder
+    rejectedAt?: SortOrderInput | SortOrder
+    canceledAt?: SortOrderInput | SortOrder
+    completedAt?: SortOrderInput | SortOrder
+    beforeAmount?: SortOrderInput | SortOrder
+    afterAmount?: SortOrderInput | SortOrder
+    user?: UserOrderByWithRelationInput
+    product?: ProductOrderByWithRelationInput
+    position?: UserPositionOrderByWithRelationInput
+  }
+
+  export type WithdrawRequestWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: WithdrawRequestWhereInput | WithdrawRequestWhereInput[]
+    OR?: WithdrawRequestWhereInput[]
+    NOT?: WithdrawRequestWhereInput | WithdrawRequestWhereInput[]
+    userId?: UuidFilter<"WithdrawRequest"> | string
+    productId?: UuidFilter<"WithdrawRequest"> | string
+    positionId?: UuidFilter<"WithdrawRequest"> | string
+    unit?: StringFilter<"WithdrawRequest"> | string
+    amount?: IntFilter<"WithdrawRequest"> | number
+    fee?: IntFilter<"WithdrawRequest"> | number
+    receive?: IntFilter<"WithdrawRequest"> | number
+    bank?: StringFilter<"WithdrawRequest"> | string
+    account?: StringFilter<"WithdrawRequest"> | string
+    holder?: StringFilter<"WithdrawRequest"> | string
+    status?: EnumWithdrawStatusFilter<"WithdrawRequest"> | $Enums.WithdrawStatus
+    createdAt?: DateTimeFilter<"WithdrawRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"WithdrawRequest"> | Date | string
+    approvedAt?: DateTimeNullableFilter<"WithdrawRequest"> | Date | string | null
+    rejectedAt?: DateTimeNullableFilter<"WithdrawRequest"> | Date | string | null
+    canceledAt?: DateTimeNullableFilter<"WithdrawRequest"> | Date | string | null
+    completedAt?: DateTimeNullableFilter<"WithdrawRequest"> | Date | string | null
+    beforeAmount?: DecimalNullableFilter<"WithdrawRequest"> | Decimal | DecimalJsLike | number | string | null
+    afterAmount?: DecimalNullableFilter<"WithdrawRequest"> | Decimal | DecimalJsLike | number | string | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    position?: XOR<UserPositionScalarRelationFilter, UserPositionWhereInput>
+  }, "id">
+
+  export type WithdrawRequestOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    productId?: SortOrder
+    positionId?: SortOrder
+    unit?: SortOrder
+    amount?: SortOrder
+    fee?: SortOrder
+    receive?: SortOrder
+    bank?: SortOrder
+    account?: SortOrder
+    holder?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    approvedAt?: SortOrderInput | SortOrder
+    rejectedAt?: SortOrderInput | SortOrder
+    canceledAt?: SortOrderInput | SortOrder
+    completedAt?: SortOrderInput | SortOrder
+    beforeAmount?: SortOrderInput | SortOrder
+    afterAmount?: SortOrderInput | SortOrder
+    _count?: WithdrawRequestCountOrderByAggregateInput
+    _avg?: WithdrawRequestAvgOrderByAggregateInput
+    _max?: WithdrawRequestMaxOrderByAggregateInput
+    _min?: WithdrawRequestMinOrderByAggregateInput
+    _sum?: WithdrawRequestSumOrderByAggregateInput
+  }
+
+  export type WithdrawRequestScalarWhereWithAggregatesInput = {
+    AND?: WithdrawRequestScalarWhereWithAggregatesInput | WithdrawRequestScalarWhereWithAggregatesInput[]
+    OR?: WithdrawRequestScalarWhereWithAggregatesInput[]
+    NOT?: WithdrawRequestScalarWhereWithAggregatesInput | WithdrawRequestScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"WithdrawRequest"> | string
+    userId?: UuidWithAggregatesFilter<"WithdrawRequest"> | string
+    productId?: UuidWithAggregatesFilter<"WithdrawRequest"> | string
+    positionId?: UuidWithAggregatesFilter<"WithdrawRequest"> | string
+    unit?: StringWithAggregatesFilter<"WithdrawRequest"> | string
+    amount?: IntWithAggregatesFilter<"WithdrawRequest"> | number
+    fee?: IntWithAggregatesFilter<"WithdrawRequest"> | number
+    receive?: IntWithAggregatesFilter<"WithdrawRequest"> | number
+    bank?: StringWithAggregatesFilter<"WithdrawRequest"> | string
+    account?: StringWithAggregatesFilter<"WithdrawRequest"> | string
+    holder?: StringWithAggregatesFilter<"WithdrawRequest"> | string
+    status?: EnumWithdrawStatusWithAggregatesFilter<"WithdrawRequest"> | $Enums.WithdrawStatus
+    createdAt?: DateTimeWithAggregatesFilter<"WithdrawRequest"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"WithdrawRequest"> | Date | string
+    approvedAt?: DateTimeNullableWithAggregatesFilter<"WithdrawRequest"> | Date | string | null
+    rejectedAt?: DateTimeNullableWithAggregatesFilter<"WithdrawRequest"> | Date | string | null
+    canceledAt?: DateTimeNullableWithAggregatesFilter<"WithdrawRequest"> | Date | string | null
+    completedAt?: DateTimeNullableWithAggregatesFilter<"WithdrawRequest"> | Date | string | null
+    beforeAmount?: DecimalNullableWithAggregatesFilter<"WithdrawRequest"> | Decimal | DecimalJsLike | number | string | null
+    afterAmount?: DecimalNullableWithAggregatesFilter<"WithdrawRequest"> | Decimal | DecimalJsLike | number | string | null
   }
 
   export type BankAccountCreateInput = {
@@ -21828,8 +27981,9 @@ export namespace Prisma {
     rejectReason?: string | null
     requestedAt?: Date | string
     processedAt?: Date | string | null
-    user: UserCreateNestedOneWithoutHistoriesInput
     product?: ProductCreateNestedOneWithoutHistoriesInput
+    user: UserCreateNestedOneWithoutHistoriesInput
+    position?: UserPositionCreateNestedOneWithoutHistoriesInput
   }
 
   export type HistoryUncheckedCreateInput = {
@@ -21838,6 +27992,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     userId: string
     productId?: string | null
+    positionId?: string | null
     kind: $Enums.HistoryKind
     status?: $Enums.HistoryStatus
     amount: Decimal | DecimalJsLike | number | string
@@ -21866,8 +28021,9 @@ export namespace Prisma {
     rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
     requestedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    user?: UserUpdateOneRequiredWithoutHistoriesNestedInput
     product?: ProductUpdateOneWithoutHistoriesNestedInput
+    user?: UserUpdateOneRequiredWithoutHistoriesNestedInput
+    position?: UserPositionUpdateOneWithoutHistoriesNestedInput
   }
 
   export type HistoryUncheckedUpdateInput = {
@@ -21876,6 +28032,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userId?: StringFieldUpdateOperationsInput | string
     productId?: NullableStringFieldUpdateOperationsInput | string | null
+    positionId?: NullableStringFieldUpdateOperationsInput | string | null
     kind?: EnumHistoryKindFieldUpdateOperationsInput | $Enums.HistoryKind
     status?: EnumHistoryStatusFieldUpdateOperationsInput | $Enums.HistoryStatus
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -21895,6 +28052,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     userId: string
     productId?: string | null
+    positionId?: string | null
     kind: $Enums.HistoryKind
     status?: $Enums.HistoryStatus
     amount: Decimal | DecimalJsLike | number | string
@@ -21931,6 +28089,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userId?: StringFieldUpdateOperationsInput | string
     productId?: NullableStringFieldUpdateOperationsInput | string | null
+    positionId?: NullableStringFieldUpdateOperationsInput | string | null
     kind?: EnumHistoryKindFieldUpdateOperationsInput | $Enums.HistoryKind
     status?: EnumHistoryStatusFieldUpdateOperationsInput | $Enums.HistoryStatus
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -21955,8 +28114,8 @@ export namespace Prisma {
     title: string
     body: string
     assigneeId?: string | null
-    attachments?: InquiryAttachmentCreateNestedManyWithoutInquiryInput
     user?: UserCreateNestedOneWithoutInquiriesInput
+    attachments?: InquiryAttachmentCreateNestedManyWithoutInquiryInput
   }
 
   export type InquiryUncheckedCreateInput = {
@@ -21985,8 +28144,8 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     body?: StringFieldUpdateOperationsInput | string
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
-    attachments?: InquiryAttachmentUpdateManyWithoutInquiryNestedInput
     user?: UserUpdateOneWithoutInquiriesNestedInput
+    attachments?: InquiryAttachmentUpdateManyWithoutInquiryNestedInput
   }
 
   export type InquiryUncheckedUpdateInput = {
@@ -22266,14 +28425,8 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     totalCents: number
     paidAt?: Date | string | null
-    paidBy?: string | null
     paymentDueAt?: Date | string
-    approvedAt?: Date | string | null
-    approvedBy?: string | null
-    rejectReason?: string | null
-    cancelYn?: boolean
-    cancelAt?: Date | string | null
-    cancelBy?: string | null
+    idempotencyKey?: string | null
     contractNo: string
     contractDate: Date | string
     completedAt?: Date | string | null
@@ -22284,10 +28437,16 @@ export namespace Prisma {
     addressSnapshot: string
     signatureSvg?: string | null
     signatureHash?: string | null
-    idempotencyKey?: string | null
+    approvedAt?: Date | string | null
+    approvedBy?: string | null
+    paidBy?: string | null
+    rejectReason?: string | null
+    cancelAt?: Date | string | null
+    cancelBy?: string | null
+    cancelYn?: boolean
     user: UserCreateNestedOneWithoutOrderInput
-    items?: OrderItemCreateNestedManyWithoutOrderInput
     documents?: OrderDocumentCreateNestedManyWithoutOrderInput
+    items?: OrderItemCreateNestedManyWithoutOrderInput
   }
 
   export type OrderUncheckedCreateInput = {
@@ -22298,14 +28457,8 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     totalCents: number
     paidAt?: Date | string | null
-    paidBy?: string | null
     paymentDueAt?: Date | string
-    approvedAt?: Date | string | null
-    approvedBy?: string | null
-    rejectReason?: string | null
-    cancelYn?: boolean
-    cancelAt?: Date | string | null
-    cancelBy?: string | null
+    idempotencyKey?: string | null
     contractNo: string
     contractDate: Date | string
     completedAt?: Date | string | null
@@ -22316,9 +28469,15 @@ export namespace Prisma {
     addressSnapshot: string
     signatureSvg?: string | null
     signatureHash?: string | null
-    idempotencyKey?: string | null
-    items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
+    approvedAt?: Date | string | null
+    approvedBy?: string | null
+    paidBy?: string | null
+    rejectReason?: string | null
+    cancelAt?: Date | string | null
+    cancelBy?: string | null
+    cancelYn?: boolean
     documents?: OrderDocumentUncheckedCreateNestedManyWithoutOrderInput
+    items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OrderUpdateInput = {
@@ -22328,14 +28487,8 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     totalCents?: IntFieldUpdateOperationsInput | number
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDueAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
-    cancelYn?: BoolFieldUpdateOperationsInput | boolean
-    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractNo?: StringFieldUpdateOperationsInput | string
     contractDate?: DateTimeFieldUpdateOperationsInput | Date | string
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -22346,10 +28499,16 @@ export namespace Prisma {
     addressSnapshot?: StringFieldUpdateOperationsInput | string
     signatureSvg?: NullableStringFieldUpdateOperationsInput | string | null
     signatureHash?: NullableStringFieldUpdateOperationsInput | string | null
-    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelYn?: BoolFieldUpdateOperationsInput | boolean
     user?: UserUpdateOneRequiredWithoutOrderNestedInput
-    items?: OrderItemUpdateManyWithoutOrderNestedInput
     documents?: OrderDocumentUpdateManyWithoutOrderNestedInput
+    items?: OrderItemUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateInput = {
@@ -22360,14 +28519,8 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     totalCents?: IntFieldUpdateOperationsInput | number
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDueAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
-    cancelYn?: BoolFieldUpdateOperationsInput | boolean
-    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractNo?: StringFieldUpdateOperationsInput | string
     contractDate?: DateTimeFieldUpdateOperationsInput | Date | string
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -22378,9 +28531,15 @@ export namespace Prisma {
     addressSnapshot?: StringFieldUpdateOperationsInput | string
     signatureSvg?: NullableStringFieldUpdateOperationsInput | string | null
     signatureHash?: NullableStringFieldUpdateOperationsInput | string | null
-    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
-    items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelYn?: BoolFieldUpdateOperationsInput | boolean
     documents?: OrderDocumentUncheckedUpdateManyWithoutOrderNestedInput
+    items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderCreateManyInput = {
@@ -22391,14 +28550,8 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     totalCents: number
     paidAt?: Date | string | null
-    paidBy?: string | null
     paymentDueAt?: Date | string
-    approvedAt?: Date | string | null
-    approvedBy?: string | null
-    rejectReason?: string | null
-    cancelYn?: boolean
-    cancelAt?: Date | string | null
-    cancelBy?: string | null
+    idempotencyKey?: string | null
     contractNo: string
     contractDate: Date | string
     completedAt?: Date | string | null
@@ -22409,7 +28562,13 @@ export namespace Prisma {
     addressSnapshot: string
     signatureSvg?: string | null
     signatureHash?: string | null
-    idempotencyKey?: string | null
+    approvedAt?: Date | string | null
+    approvedBy?: string | null
+    paidBy?: string | null
+    rejectReason?: string | null
+    cancelAt?: Date | string | null
+    cancelBy?: string | null
+    cancelYn?: boolean
   }
 
   export type OrderUpdateManyMutationInput = {
@@ -22419,14 +28578,8 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     totalCents?: IntFieldUpdateOperationsInput | number
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDueAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
-    cancelYn?: BoolFieldUpdateOperationsInput | boolean
-    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractNo?: StringFieldUpdateOperationsInput | string
     contractDate?: DateTimeFieldUpdateOperationsInput | Date | string
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -22437,7 +28590,13 @@ export namespace Prisma {
     addressSnapshot?: StringFieldUpdateOperationsInput | string
     signatureSvg?: NullableStringFieldUpdateOperationsInput | string | null
     signatureHash?: NullableStringFieldUpdateOperationsInput | string | null
-    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelYn?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type OrderUncheckedUpdateManyInput = {
@@ -22448,14 +28607,8 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     totalCents?: IntFieldUpdateOperationsInput | number
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDueAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
-    cancelYn?: BoolFieldUpdateOperationsInput | boolean
-    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractNo?: StringFieldUpdateOperationsInput | string
     contractDate?: DateTimeFieldUpdateOperationsInput | Date | string
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -22466,7 +28619,13 @@ export namespace Prisma {
     addressSnapshot?: StringFieldUpdateOperationsInput | string
     signatureSvg?: NullableStringFieldUpdateOperationsInput | string | null
     signatureHash?: NullableStringFieldUpdateOperationsInput | string | null
-    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelYn?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type OrderItemCreateInput = {
@@ -22633,13 +28792,22 @@ export namespace Prisma {
     name: string
     description: string
     isActive?: boolean
+    canWithdraw?: boolean
+    unit?: string
     displayOrder?: number
     createdAt?: Date | string
     updatedAt?: Date | string
-    metrics?: ProductMetricDailyCreateNestedManyWithoutProductInput
-    positions?: UserPositionCreateNestedManyWithoutProductInput
+    stoppedAt?: Date | string | null
+    termDays?: number | null
+    openAt?: Date | string | null
+    closeAt?: Date | string | null
     histories?: HistoryCreateNestedManyWithoutProductInput
     OrderItem?: OrderItemCreateNestedManyWithoutProductInput
+    metrics?: ProductMetricDailyCreateNestedManyWithoutProductInput
+    yieldTiers?: ProductYieldTierCreateNestedManyWithoutProductInput
+    positions?: UserPositionCreateNestedManyWithoutProductInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutProductInput
+    public?: ProductPublicCreateNestedOneWithoutProductInput
   }
 
   export type ProductUncheckedCreateInput = {
@@ -22648,13 +28816,22 @@ export namespace Prisma {
     name: string
     description: string
     isActive?: boolean
+    canWithdraw?: boolean
+    unit?: string
     displayOrder?: number
     createdAt?: Date | string
     updatedAt?: Date | string
-    metrics?: ProductMetricDailyUncheckedCreateNestedManyWithoutProductInput
-    positions?: UserPositionUncheckedCreateNestedManyWithoutProductInput
+    stoppedAt?: Date | string | null
+    termDays?: number | null
+    openAt?: Date | string | null
+    closeAt?: Date | string | null
     histories?: HistoryUncheckedCreateNestedManyWithoutProductInput
     OrderItem?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    metrics?: ProductMetricDailyUncheckedCreateNestedManyWithoutProductInput
+    yieldTiers?: ProductYieldTierUncheckedCreateNestedManyWithoutProductInput
+    positions?: UserPositionUncheckedCreateNestedManyWithoutProductInput
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutProductInput
+    public?: ProductPublicUncheckedCreateNestedOneWithoutProductInput
   }
 
   export type ProductUpdateInput = {
@@ -22663,13 +28840,22 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    canWithdraw?: BoolFieldUpdateOperationsInput | boolean
+    unit?: StringFieldUpdateOperationsInput | string
     displayOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    metrics?: ProductMetricDailyUpdateManyWithoutProductNestedInput
-    positions?: UserPositionUpdateManyWithoutProductNestedInput
+    stoppedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    termDays?: NullableIntFieldUpdateOperationsInput | number | null
+    openAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closeAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     histories?: HistoryUpdateManyWithoutProductNestedInput
     OrderItem?: OrderItemUpdateManyWithoutProductNestedInput
+    metrics?: ProductMetricDailyUpdateManyWithoutProductNestedInput
+    yieldTiers?: ProductYieldTierUpdateManyWithoutProductNestedInput
+    positions?: UserPositionUpdateManyWithoutProductNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutProductNestedInput
+    public?: ProductPublicUpdateOneWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateInput = {
@@ -22678,13 +28864,22 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    canWithdraw?: BoolFieldUpdateOperationsInput | boolean
+    unit?: StringFieldUpdateOperationsInput | string
     displayOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    metrics?: ProductMetricDailyUncheckedUpdateManyWithoutProductNestedInput
-    positions?: UserPositionUncheckedUpdateManyWithoutProductNestedInput
+    stoppedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    termDays?: NullableIntFieldUpdateOperationsInput | number | null
+    openAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closeAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     histories?: HistoryUncheckedUpdateManyWithoutProductNestedInput
     OrderItem?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    metrics?: ProductMetricDailyUncheckedUpdateManyWithoutProductNestedInput
+    yieldTiers?: ProductYieldTierUncheckedUpdateManyWithoutProductNestedInput
+    positions?: UserPositionUncheckedUpdateManyWithoutProductNestedInput
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutProductNestedInput
+    public?: ProductPublicUncheckedUpdateOneWithoutProductNestedInput
   }
 
   export type ProductCreateManyInput = {
@@ -22693,9 +28888,15 @@ export namespace Prisma {
     name: string
     description: string
     isActive?: boolean
+    canWithdraw?: boolean
+    unit?: string
     displayOrder?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    stoppedAt?: Date | string | null
+    termDays?: number | null
+    openAt?: Date | string | null
+    closeAt?: Date | string | null
   }
 
   export type ProductUpdateManyMutationInput = {
@@ -22704,9 +28905,15 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    canWithdraw?: BoolFieldUpdateOperationsInput | boolean
+    unit?: StringFieldUpdateOperationsInput | string
     displayOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    stoppedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    termDays?: NullableIntFieldUpdateOperationsInput | number | null
+    openAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closeAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ProductUncheckedUpdateManyInput = {
@@ -22715,9 +28922,15 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    canWithdraw?: BoolFieldUpdateOperationsInput | boolean
+    unit?: StringFieldUpdateOperationsInput | string
     displayOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    stoppedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    termDays?: NullableIntFieldUpdateOperationsInput | number | null
+    openAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closeAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ProductMetricDailyCreateInput = {
@@ -22789,6 +29002,165 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ProductPublicCreateInput = {
+    shortDesc: string
+    longDesc: string
+    aprBps: number
+    minAmount: number
+    saleStartAt: Date | string
+    saleEndAt: Date | string
+    thumbnailUrl: string
+    targetAmount?: number
+    raisedAmount?: number
+    displayOrder?: number
+    updatedAt?: Date | string
+    product: ProductCreateNestedOneWithoutPublicInput
+  }
+
+  export type ProductPublicUncheckedCreateInput = {
+    productId: string
+    shortDesc: string
+    longDesc: string
+    aprBps: number
+    minAmount: number
+    saleStartAt: Date | string
+    saleEndAt: Date | string
+    thumbnailUrl: string
+    targetAmount?: number
+    raisedAmount?: number
+    displayOrder?: number
+    updatedAt?: Date | string
+  }
+
+  export type ProductPublicUpdateInput = {
+    shortDesc?: StringFieldUpdateOperationsInput | string
+    longDesc?: StringFieldUpdateOperationsInput | string
+    aprBps?: IntFieldUpdateOperationsInput | number
+    minAmount?: IntFieldUpdateOperationsInput | number
+    saleStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    saleEndAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    thumbnailUrl?: StringFieldUpdateOperationsInput | string
+    targetAmount?: IntFieldUpdateOperationsInput | number
+    raisedAmount?: IntFieldUpdateOperationsInput | number
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    product?: ProductUpdateOneRequiredWithoutPublicNestedInput
+  }
+
+  export type ProductPublicUncheckedUpdateInput = {
+    productId?: StringFieldUpdateOperationsInput | string
+    shortDesc?: StringFieldUpdateOperationsInput | string
+    longDesc?: StringFieldUpdateOperationsInput | string
+    aprBps?: IntFieldUpdateOperationsInput | number
+    minAmount?: IntFieldUpdateOperationsInput | number
+    saleStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    saleEndAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    thumbnailUrl?: StringFieldUpdateOperationsInput | string
+    targetAmount?: IntFieldUpdateOperationsInput | number
+    raisedAmount?: IntFieldUpdateOperationsInput | number
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductPublicCreateManyInput = {
+    productId: string
+    shortDesc: string
+    longDesc: string
+    aprBps: number
+    minAmount: number
+    saleStartAt: Date | string
+    saleEndAt: Date | string
+    thumbnailUrl: string
+    targetAmount?: number
+    raisedAmount?: number
+    displayOrder?: number
+    updatedAt?: Date | string
+  }
+
+  export type ProductPublicUpdateManyMutationInput = {
+    shortDesc?: StringFieldUpdateOperationsInput | string
+    longDesc?: StringFieldUpdateOperationsInput | string
+    aprBps?: IntFieldUpdateOperationsInput | number
+    minAmount?: IntFieldUpdateOperationsInput | number
+    saleStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    saleEndAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    thumbnailUrl?: StringFieldUpdateOperationsInput | string
+    targetAmount?: IntFieldUpdateOperationsInput | number
+    raisedAmount?: IntFieldUpdateOperationsInput | number
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductPublicUncheckedUpdateManyInput = {
+    productId?: StringFieldUpdateOperationsInput | string
+    shortDesc?: StringFieldUpdateOperationsInput | string
+    longDesc?: StringFieldUpdateOperationsInput | string
+    aprBps?: IntFieldUpdateOperationsInput | number
+    minAmount?: IntFieldUpdateOperationsInput | number
+    saleStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    saleEndAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    thumbnailUrl?: StringFieldUpdateOperationsInput | string
+    targetAmount?: IntFieldUpdateOperationsInput | number
+    raisedAmount?: IntFieldUpdateOperationsInput | number
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductYieldTierCreateInput = {
+    id?: string
+    minDays: number
+    aprBps: number
+    priority?: number
+    product: ProductCreateNestedOneWithoutYieldTiersInput
+  }
+
+  export type ProductYieldTierUncheckedCreateInput = {
+    id?: string
+    productId: string
+    minDays: number
+    aprBps: number
+    priority?: number
+  }
+
+  export type ProductYieldTierUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    minDays?: IntFieldUpdateOperationsInput | number
+    aprBps?: IntFieldUpdateOperationsInput | number
+    priority?: IntFieldUpdateOperationsInput | number
+    product?: ProductUpdateOneRequiredWithoutYieldTiersNestedInput
+  }
+
+  export type ProductYieldTierUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    minDays?: IntFieldUpdateOperationsInput | number
+    aprBps?: IntFieldUpdateOperationsInput | number
+    priority?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ProductYieldTierCreateManyInput = {
+    id?: string
+    productId: string
+    minDays: number
+    aprBps: number
+    priority?: number
+  }
+
+  export type ProductYieldTierUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    minDays?: IntFieldUpdateOperationsInput | number
+    aprBps?: IntFieldUpdateOperationsInput | number
+    priority?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ProductYieldTierUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    minDays?: IntFieldUpdateOperationsInput | number
+    aprBps?: IntFieldUpdateOperationsInput | number
+    priority?: IntFieldUpdateOperationsInput | number
+  }
+
   export type SupportInquiryCreateInput = {
     id?: string
     createdAt?: Date | string
@@ -22802,8 +29174,8 @@ export namespace Prisma {
     content: string
     ipAddress?: string | null
     userAgent?: string | null
-    user: UserCreateNestedOneWithoutSupportInquiryInput
     files?: SupportFileCreateNestedManyWithoutInquiryInput
+    user: UserCreateNestedOneWithoutSupportInquiryInput
   }
 
   export type SupportInquiryUncheckedCreateInput = {
@@ -22836,8 +29208,8 @@ export namespace Prisma {
     content?: StringFieldUpdateOperationsInput | string
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
-    user?: UserUpdateOneRequiredWithoutSupportInquiryNestedInput
     files?: SupportFileUpdateManyWithoutInquiryNestedInput
+    user?: UserUpdateOneRequiredWithoutSupportInquiryNestedInput
   }
 
   export type SupportInquiryUncheckedUpdateInput = {
@@ -23019,16 +29391,18 @@ export namespace Prisma {
     postcode?: string | null
     referralCode: string
     deletedAt?: Date | string | null
-    referrer?: UserCreateNestedOneWithoutRefereesInput
-    referees?: UserCreateNestedManyWithoutReferrerInput
     bankAccounts?: BankAccountCreateNestedManyWithoutUserInput
-    positions?: UserPositionCreateNestedManyWithoutUserInput
     histories?: HistoryCreateNestedManyWithoutUserInput
     inquiries?: InquiryCreateNestedManyWithoutUserInput
-    marketingConsents?: MarketingConsentCreateNestedManyWithoutUserInput
-    SupportInquiry?: SupportInquiryCreateNestedManyWithoutUserInput
     InquiryAttachment?: InquiryAttachmentCreateNestedManyWithoutUploaderInput
+    marketingConsents?: MarketingConsentCreateNestedManyWithoutUserInput
     Order?: OrderCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryCreateNestedManyWithoutUserInput
+    referrer?: UserCreateNestedOneWithoutRefereesInput
+    referees?: UserCreateNestedManyWithoutReferrerInput
+    positions?: UserPositionCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -23050,15 +29424,17 @@ export namespace Prisma {
     referralCode: string
     referrerId?: string | null
     deletedAt?: Date | string | null
-    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
     bankAccounts?: BankAccountUncheckedCreateNestedManyWithoutUserInput
-    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
     histories?: HistoryUncheckedCreateNestedManyWithoutUserInput
     inquiries?: InquiryUncheckedCreateNestedManyWithoutUserInput
-    marketingConsents?: MarketingConsentUncheckedCreateNestedManyWithoutUserInput
-    SupportInquiry?: SupportInquiryUncheckedCreateNestedManyWithoutUserInput
     InquiryAttachment?: InquiryAttachmentUncheckedCreateNestedManyWithoutUploaderInput
+    marketingConsents?: MarketingConsentUncheckedCreateNestedManyWithoutUserInput
     Order?: OrderUncheckedCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryUncheckedCreateNestedManyWithoutUserInput
+    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
+    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -23079,16 +29455,18 @@ export namespace Prisma {
     postcode?: NullableStringFieldUpdateOperationsInput | string | null
     referralCode?: StringFieldUpdateOperationsInput | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    referrer?: UserUpdateOneWithoutRefereesNestedInput
-    referees?: UserUpdateManyWithoutReferrerNestedInput
     bankAccounts?: BankAccountUpdateManyWithoutUserNestedInput
-    positions?: UserPositionUpdateManyWithoutUserNestedInput
     histories?: HistoryUpdateManyWithoutUserNestedInput
     inquiries?: InquiryUpdateManyWithoutUserNestedInput
-    marketingConsents?: MarketingConsentUpdateManyWithoutUserNestedInput
-    SupportInquiry?: SupportInquiryUpdateManyWithoutUserNestedInput
     InquiryAttachment?: InquiryAttachmentUpdateManyWithoutUploaderNestedInput
+    marketingConsents?: MarketingConsentUpdateManyWithoutUserNestedInput
     Order?: OrderUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUpdateManyWithoutUserNestedInput
+    referrer?: UserUpdateOneWithoutRefereesNestedInput
+    referees?: UserUpdateManyWithoutReferrerNestedInput
+    positions?: UserPositionUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -23110,15 +29488,17 @@ export namespace Prisma {
     referralCode?: StringFieldUpdateOperationsInput | string
     referrerId?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
     bankAccounts?: BankAccountUncheckedUpdateManyWithoutUserNestedInput
-    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
     histories?: HistoryUncheckedUpdateManyWithoutUserNestedInput
     inquiries?: InquiryUncheckedUpdateManyWithoutUserNestedInput
-    marketingConsents?: MarketingConsentUncheckedUpdateManyWithoutUserNestedInput
-    SupportInquiry?: SupportInquiryUncheckedUpdateManyWithoutUserNestedInput
     InquiryAttachment?: InquiryAttachmentUncheckedUpdateManyWithoutUploaderNestedInput
+    marketingConsents?: MarketingConsentUncheckedUpdateManyWithoutUserNestedInput
     Order?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUncheckedUpdateManyWithoutUserNestedInput
+    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
+    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -23189,8 +29569,18 @@ export namespace Prisma {
     updatedAt?: Date | string
     quantity: Decimal | DecimalJsLike | number | string
     amount: Decimal | DecimalJsLike | number | string
-    user: UserCreateNestedOneWithoutPositionsInput
+    startDate: Date | string
+    endDate: Date | string
+    status?: $Enums.PositionStatus
+    haltedAt?: Date | string | null
+    closedAt?: Date | string | null
+    accruedKrw?: number
+    availableKrw?: number
+    lastAccruedAt?: Date | string
     product: ProductCreateNestedOneWithoutPositionsInput
+    user: UserCreateNestedOneWithoutPositionsInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutPositionInput
+    histories?: HistoryCreateNestedManyWithoutPositionInput
   }
 
   export type UserPositionUncheckedCreateInput = {
@@ -23201,6 +29591,16 @@ export namespace Prisma {
     productId: string
     quantity: Decimal | DecimalJsLike | number | string
     amount: Decimal | DecimalJsLike | number | string
+    startDate: Date | string
+    endDate: Date | string
+    status?: $Enums.PositionStatus
+    haltedAt?: Date | string | null
+    closedAt?: Date | string | null
+    accruedKrw?: number
+    availableKrw?: number
+    lastAccruedAt?: Date | string
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutPositionInput
+    histories?: HistoryUncheckedCreateNestedManyWithoutPositionInput
   }
 
   export type UserPositionUpdateInput = {
@@ -23209,8 +29609,18 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    user?: UserUpdateOneRequiredWithoutPositionsNestedInput
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPositionStatusFieldUpdateOperationsInput | $Enums.PositionStatus
+    haltedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accruedKrw?: IntFieldUpdateOperationsInput | number
+    availableKrw?: IntFieldUpdateOperationsInput | number
+    lastAccruedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     product?: ProductUpdateOneRequiredWithoutPositionsNestedInput
+    user?: UserUpdateOneRequiredWithoutPositionsNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutPositionNestedInput
+    histories?: HistoryUpdateManyWithoutPositionNestedInput
   }
 
   export type UserPositionUncheckedUpdateInput = {
@@ -23221,6 +29631,16 @@ export namespace Prisma {
     productId?: StringFieldUpdateOperationsInput | string
     quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPositionStatusFieldUpdateOperationsInput | $Enums.PositionStatus
+    haltedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accruedKrw?: IntFieldUpdateOperationsInput | number
+    availableKrw?: IntFieldUpdateOperationsInput | number
+    lastAccruedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutPositionNestedInput
+    histories?: HistoryUncheckedUpdateManyWithoutPositionNestedInput
   }
 
   export type UserPositionCreateManyInput = {
@@ -23231,6 +29651,14 @@ export namespace Prisma {
     productId: string
     quantity: Decimal | DecimalJsLike | number | string
     amount: Decimal | DecimalJsLike | number | string
+    startDate: Date | string
+    endDate: Date | string
+    status?: $Enums.PositionStatus
+    haltedAt?: Date | string | null
+    closedAt?: Date | string | null
+    accruedKrw?: number
+    availableKrw?: number
+    lastAccruedAt?: Date | string
   }
 
   export type UserPositionUpdateManyMutationInput = {
@@ -23239,6 +29667,14 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPositionStatusFieldUpdateOperationsInput | $Enums.PositionStatus
+    haltedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accruedKrw?: IntFieldUpdateOperationsInput | number
+    availableKrw?: IntFieldUpdateOperationsInput | number
+    lastAccruedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type UserPositionUncheckedUpdateManyInput = {
@@ -23249,6 +29685,227 @@ export namespace Prisma {
     productId?: StringFieldUpdateOperationsInput | string
     quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPositionStatusFieldUpdateOperationsInput | $Enums.PositionStatus
+    haltedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accruedKrw?: IntFieldUpdateOperationsInput | number
+    availableKrw?: IntFieldUpdateOperationsInput | number
+    lastAccruedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WithdrawDailyStatCreateInput = {
+    id: string
+    yyyymmdd: string
+    count?: number
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutWithdrawDailyStatsInput
+  }
+
+  export type WithdrawDailyStatUncheckedCreateInput = {
+    id: string
+    userId: string
+    yyyymmdd: string
+    count?: number
+    updatedAt?: Date | string
+  }
+
+  export type WithdrawDailyStatUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    yyyymmdd?: StringFieldUpdateOperationsInput | string
+    count?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutWithdrawDailyStatsNestedInput
+  }
+
+  export type WithdrawDailyStatUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    yyyymmdd?: StringFieldUpdateOperationsInput | string
+    count?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WithdrawDailyStatCreateManyInput = {
+    id: string
+    userId: string
+    yyyymmdd: string
+    count?: number
+    updatedAt?: Date | string
+  }
+
+  export type WithdrawDailyStatUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    yyyymmdd?: StringFieldUpdateOperationsInput | string
+    count?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WithdrawDailyStatUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    yyyymmdd?: StringFieldUpdateOperationsInput | string
+    count?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WithdrawRequestCreateInput = {
+    id?: string
+    unit: string
+    amount: number
+    fee: number
+    receive: number
+    bank: string
+    account: string
+    holder: string
+    status?: $Enums.WithdrawStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    approvedAt?: Date | string | null
+    rejectedAt?: Date | string | null
+    canceledAt?: Date | string | null
+    completedAt?: Date | string | null
+    beforeAmount?: Decimal | DecimalJsLike | number | string | null
+    afterAmount?: Decimal | DecimalJsLike | number | string | null
+    user: UserCreateNestedOneWithoutWithdrawRequestsInput
+    product: ProductCreateNestedOneWithoutWithdrawRequestsInput
+    position: UserPositionCreateNestedOneWithoutWithdrawRequestsInput
+  }
+
+  export type WithdrawRequestUncheckedCreateInput = {
+    id?: string
+    userId: string
+    productId: string
+    positionId: string
+    unit: string
+    amount: number
+    fee: number
+    receive: number
+    bank: string
+    account: string
+    holder: string
+    status?: $Enums.WithdrawStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    approvedAt?: Date | string | null
+    rejectedAt?: Date | string | null
+    canceledAt?: Date | string | null
+    completedAt?: Date | string | null
+    beforeAmount?: Decimal | DecimalJsLike | number | string | null
+    afterAmount?: Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type WithdrawRequestUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    unit?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    fee?: IntFieldUpdateOperationsInput | number
+    receive?: IntFieldUpdateOperationsInput | number
+    bank?: StringFieldUpdateOperationsInput | string
+    account?: StringFieldUpdateOperationsInput | string
+    holder?: StringFieldUpdateOperationsInput | string
+    status?: EnumWithdrawStatusFieldUpdateOperationsInput | $Enums.WithdrawStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canceledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    beforeAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    afterAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    user?: UserUpdateOneRequiredWithoutWithdrawRequestsNestedInput
+    product?: ProductUpdateOneRequiredWithoutWithdrawRequestsNestedInput
+    position?: UserPositionUpdateOneRequiredWithoutWithdrawRequestsNestedInput
+  }
+
+  export type WithdrawRequestUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    positionId?: StringFieldUpdateOperationsInput | string
+    unit?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    fee?: IntFieldUpdateOperationsInput | number
+    receive?: IntFieldUpdateOperationsInput | number
+    bank?: StringFieldUpdateOperationsInput | string
+    account?: StringFieldUpdateOperationsInput | string
+    holder?: StringFieldUpdateOperationsInput | string
+    status?: EnumWithdrawStatusFieldUpdateOperationsInput | $Enums.WithdrawStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canceledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    beforeAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    afterAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type WithdrawRequestCreateManyInput = {
+    id?: string
+    userId: string
+    productId: string
+    positionId: string
+    unit: string
+    amount: number
+    fee: number
+    receive: number
+    bank: string
+    account: string
+    holder: string
+    status?: $Enums.WithdrawStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    approvedAt?: Date | string | null
+    rejectedAt?: Date | string | null
+    canceledAt?: Date | string | null
+    completedAt?: Date | string | null
+    beforeAmount?: Decimal | DecimalJsLike | number | string | null
+    afterAmount?: Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type WithdrawRequestUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    unit?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    fee?: IntFieldUpdateOperationsInput | number
+    receive?: IntFieldUpdateOperationsInput | number
+    bank?: StringFieldUpdateOperationsInput | string
+    account?: StringFieldUpdateOperationsInput | string
+    holder?: StringFieldUpdateOperationsInput | string
+    status?: EnumWithdrawStatusFieldUpdateOperationsInput | $Enums.WithdrawStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canceledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    beforeAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    afterAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type WithdrawRequestUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    positionId?: StringFieldUpdateOperationsInput | string
+    unit?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    fee?: IntFieldUpdateOperationsInput | number
+    receive?: IntFieldUpdateOperationsInput | number
+    bank?: StringFieldUpdateOperationsInput | string
+    account?: StringFieldUpdateOperationsInput | string
+    holder?: StringFieldUpdateOperationsInput | string
+    status?: EnumWithdrawStatusFieldUpdateOperationsInput | $Enums.WithdrawStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canceledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    beforeAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    afterAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
   }
 
   export type UuidFilter<$PrismaModel = never> = {
@@ -23641,14 +30298,19 @@ export namespace Prisma {
     not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
   }
 
+  export type ProductNullableScalarRelationFilter = {
+    is?: ProductWhereInput | null
+    isNot?: ProductWhereInput | null
+  }
+
   export type UserScalarRelationFilter = {
     is?: UserWhereInput
     isNot?: UserWhereInput
   }
 
-  export type ProductNullableScalarRelationFilter = {
-    is?: ProductWhereInput | null
-    isNot?: ProductWhereInput | null
+  export type UserPositionNullableScalarRelationFilter = {
+    is?: UserPositionWhereInput | null
+    isNot?: UserPositionWhereInput | null
   }
 
   export type HistoryCountOrderByAggregateInput = {
@@ -23657,6 +30319,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     userId?: SortOrder
     productId?: SortOrder
+    positionId?: SortOrder
     kind?: SortOrder
     status?: SortOrder
     amount?: SortOrder
@@ -23681,6 +30344,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     userId?: SortOrder
     productId?: SortOrder
+    positionId?: SortOrder
     kind?: SortOrder
     status?: SortOrder
     amount?: SortOrder
@@ -23700,6 +30364,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     userId?: SortOrder
     productId?: SortOrder
+    positionId?: SortOrder
     kind?: SortOrder
     status?: SortOrder
     amount?: SortOrder
@@ -24064,23 +30729,23 @@ export namespace Prisma {
     not?: NestedIntFilter<$PrismaModel> | number
   }
 
-  export type OrderItemListRelationFilter = {
-    every?: OrderItemWhereInput
-    some?: OrderItemWhereInput
-    none?: OrderItemWhereInput
-  }
-
   export type OrderDocumentListRelationFilter = {
     every?: OrderDocumentWhereInput
     some?: OrderDocumentWhereInput
     none?: OrderDocumentWhereInput
   }
 
-  export type OrderItemOrderByRelationAggregateInput = {
-    _count?: SortOrder
+  export type OrderItemListRelationFilter = {
+    every?: OrderItemWhereInput
+    some?: OrderItemWhereInput
+    none?: OrderItemWhereInput
   }
 
   export type OrderDocumentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type OrderItemOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -24092,14 +30757,8 @@ export namespace Prisma {
     status?: SortOrder
     totalCents?: SortOrder
     paidAt?: SortOrder
-    paidBy?: SortOrder
     paymentDueAt?: SortOrder
-    approvedAt?: SortOrder
-    approvedBy?: SortOrder
-    rejectReason?: SortOrder
-    cancelYn?: SortOrder
-    cancelAt?: SortOrder
-    cancelBy?: SortOrder
+    idempotencyKey?: SortOrder
     contractNo?: SortOrder
     contractDate?: SortOrder
     completedAt?: SortOrder
@@ -24110,7 +30769,13 @@ export namespace Prisma {
     addressSnapshot?: SortOrder
     signatureSvg?: SortOrder
     signatureHash?: SortOrder
-    idempotencyKey?: SortOrder
+    approvedAt?: SortOrder
+    approvedBy?: SortOrder
+    paidBy?: SortOrder
+    rejectReason?: SortOrder
+    cancelAt?: SortOrder
+    cancelBy?: SortOrder
+    cancelYn?: SortOrder
   }
 
   export type OrderAvgOrderByAggregateInput = {
@@ -24125,14 +30790,8 @@ export namespace Prisma {
     status?: SortOrder
     totalCents?: SortOrder
     paidAt?: SortOrder
-    paidBy?: SortOrder
     paymentDueAt?: SortOrder
-    approvedAt?: SortOrder
-    approvedBy?: SortOrder
-    rejectReason?: SortOrder
-    cancelYn?: SortOrder
-    cancelAt?: SortOrder
-    cancelBy?: SortOrder
+    idempotencyKey?: SortOrder
     contractNo?: SortOrder
     contractDate?: SortOrder
     completedAt?: SortOrder
@@ -24143,7 +30802,13 @@ export namespace Prisma {
     addressSnapshot?: SortOrder
     signatureSvg?: SortOrder
     signatureHash?: SortOrder
-    idempotencyKey?: SortOrder
+    approvedAt?: SortOrder
+    approvedBy?: SortOrder
+    paidBy?: SortOrder
+    rejectReason?: SortOrder
+    cancelAt?: SortOrder
+    cancelBy?: SortOrder
+    cancelYn?: SortOrder
   }
 
   export type OrderMinOrderByAggregateInput = {
@@ -24154,14 +30819,8 @@ export namespace Prisma {
     status?: SortOrder
     totalCents?: SortOrder
     paidAt?: SortOrder
-    paidBy?: SortOrder
     paymentDueAt?: SortOrder
-    approvedAt?: SortOrder
-    approvedBy?: SortOrder
-    rejectReason?: SortOrder
-    cancelYn?: SortOrder
-    cancelAt?: SortOrder
-    cancelBy?: SortOrder
+    idempotencyKey?: SortOrder
     contractNo?: SortOrder
     contractDate?: SortOrder
     completedAt?: SortOrder
@@ -24172,7 +30831,13 @@ export namespace Prisma {
     addressSnapshot?: SortOrder
     signatureSvg?: SortOrder
     signatureHash?: SortOrder
-    idempotencyKey?: SortOrder
+    approvedAt?: SortOrder
+    approvedBy?: SortOrder
+    paidBy?: SortOrder
+    rejectReason?: SortOrder
+    cancelAt?: SortOrder
+    cancelBy?: SortOrder
+    cancelYn?: SortOrder
   }
 
   export type OrderSumOrderByAggregateInput = {
@@ -24307,10 +30972,22 @@ export namespace Prisma {
     fileSize?: SortOrder
   }
 
+  export type HistoryListRelationFilter = {
+    every?: HistoryWhereInput
+    some?: HistoryWhereInput
+    none?: HistoryWhereInput
+  }
+
   export type ProductMetricDailyListRelationFilter = {
     every?: ProductMetricDailyWhereInput
     some?: ProductMetricDailyWhereInput
     none?: ProductMetricDailyWhereInput
+  }
+
+  export type ProductYieldTierListRelationFilter = {
+    every?: ProductYieldTierWhereInput
+    some?: ProductYieldTierWhereInput
+    none?: ProductYieldTierWhereInput
   }
 
   export type UserPositionListRelationFilter = {
@@ -24319,13 +30996,26 @@ export namespace Prisma {
     none?: UserPositionWhereInput
   }
 
-  export type HistoryListRelationFilter = {
-    every?: HistoryWhereInput
-    some?: HistoryWhereInput
-    none?: HistoryWhereInput
+  export type WithdrawRequestListRelationFilter = {
+    every?: WithdrawRequestWhereInput
+    some?: WithdrawRequestWhereInput
+    none?: WithdrawRequestWhereInput
+  }
+
+  export type ProductPublicNullableScalarRelationFilter = {
+    is?: ProductPublicWhereInput | null
+    isNot?: ProductPublicWhereInput | null
+  }
+
+  export type HistoryOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type ProductMetricDailyOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ProductYieldTierOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -24333,7 +31023,7 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
-  export type HistoryOrderByRelationAggregateInput = {
+  export type WithdrawRequestOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -24343,13 +31033,20 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrder
     isActive?: SortOrder
+    canWithdraw?: SortOrder
+    unit?: SortOrder
     displayOrder?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    stoppedAt?: SortOrder
+    termDays?: SortOrder
+    openAt?: SortOrder
+    closeAt?: SortOrder
   }
 
   export type ProductAvgOrderByAggregateInput = {
     displayOrder?: SortOrder
+    termDays?: SortOrder
   }
 
   export type ProductMaxOrderByAggregateInput = {
@@ -24358,9 +31055,15 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrder
     isActive?: SortOrder
+    canWithdraw?: SortOrder
+    unit?: SortOrder
     displayOrder?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    stoppedAt?: SortOrder
+    termDays?: SortOrder
+    openAt?: SortOrder
+    closeAt?: SortOrder
   }
 
   export type ProductMinOrderByAggregateInput = {
@@ -24369,13 +31072,20 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrder
     isActive?: SortOrder
+    canWithdraw?: SortOrder
+    unit?: SortOrder
     displayOrder?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    stoppedAt?: SortOrder
+    termDays?: SortOrder
+    openAt?: SortOrder
+    closeAt?: SortOrder
   }
 
   export type ProductSumOrderByAggregateInput = {
     displayOrder?: SortOrder
+    termDays?: SortOrder
   }
 
   export type ProductMetricDailyProductIdDateCompoundUniqueInput = {
@@ -24421,6 +31131,108 @@ export namespace Prisma {
   export type ProductMetricDailySumOrderByAggregateInput = {
     totalBalance?: SortOrder
     roi?: SortOrder
+  }
+
+  export type ProductPublicCountOrderByAggregateInput = {
+    productId?: SortOrder
+    shortDesc?: SortOrder
+    longDesc?: SortOrder
+    aprBps?: SortOrder
+    minAmount?: SortOrder
+    saleStartAt?: SortOrder
+    saleEndAt?: SortOrder
+    thumbnailUrl?: SortOrder
+    targetAmount?: SortOrder
+    raisedAmount?: SortOrder
+    displayOrder?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductPublicAvgOrderByAggregateInput = {
+    aprBps?: SortOrder
+    minAmount?: SortOrder
+    targetAmount?: SortOrder
+    raisedAmount?: SortOrder
+    displayOrder?: SortOrder
+  }
+
+  export type ProductPublicMaxOrderByAggregateInput = {
+    productId?: SortOrder
+    shortDesc?: SortOrder
+    longDesc?: SortOrder
+    aprBps?: SortOrder
+    minAmount?: SortOrder
+    saleStartAt?: SortOrder
+    saleEndAt?: SortOrder
+    thumbnailUrl?: SortOrder
+    targetAmount?: SortOrder
+    raisedAmount?: SortOrder
+    displayOrder?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductPublicMinOrderByAggregateInput = {
+    productId?: SortOrder
+    shortDesc?: SortOrder
+    longDesc?: SortOrder
+    aprBps?: SortOrder
+    minAmount?: SortOrder
+    saleStartAt?: SortOrder
+    saleEndAt?: SortOrder
+    thumbnailUrl?: SortOrder
+    targetAmount?: SortOrder
+    raisedAmount?: SortOrder
+    displayOrder?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductPublicSumOrderByAggregateInput = {
+    aprBps?: SortOrder
+    minAmount?: SortOrder
+    targetAmount?: SortOrder
+    raisedAmount?: SortOrder
+    displayOrder?: SortOrder
+  }
+
+  export type ProductYieldTierProductIdMinDaysCompoundUniqueInput = {
+    productId: string
+    minDays: number
+  }
+
+  export type ProductYieldTierCountOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    minDays?: SortOrder
+    aprBps?: SortOrder
+    priority?: SortOrder
+  }
+
+  export type ProductYieldTierAvgOrderByAggregateInput = {
+    minDays?: SortOrder
+    aprBps?: SortOrder
+    priority?: SortOrder
+  }
+
+  export type ProductYieldTierMaxOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    minDays?: SortOrder
+    aprBps?: SortOrder
+    priority?: SortOrder
+  }
+
+  export type ProductYieldTierMinOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    minDays?: SortOrder
+    aprBps?: SortOrder
+    priority?: SortOrder
+  }
+
+  export type ProductYieldTierSumOrderByAggregateInput = {
+    minDays?: SortOrder
+    aprBps?: SortOrder
+    priority?: SortOrder
   }
 
   export type SupportFileListRelationFilter = {
@@ -24536,12 +31348,6 @@ export namespace Prisma {
     size?: SortOrder
   }
 
-  export type UserListRelationFilter = {
-    every?: UserWhereInput
-    some?: UserWhereInput
-    none?: UserWhereInput
-  }
-
   export type BankAccountListRelationFilter = {
     every?: BankAccountWhereInput
     some?: BankAccountWhereInput
@@ -24560,20 +31366,28 @@ export namespace Prisma {
     none?: MarketingConsentWhereInput
   }
 
-  export type SupportInquiryListRelationFilter = {
-    every?: SupportInquiryWhereInput
-    some?: SupportInquiryWhereInput
-    none?: SupportInquiryWhereInput
-  }
-
   export type OrderListRelationFilter = {
     every?: OrderWhereInput
     some?: OrderWhereInput
     none?: OrderWhereInput
   }
 
-  export type UserOrderByRelationAggregateInput = {
-    _count?: SortOrder
+  export type SupportInquiryListRelationFilter = {
+    every?: SupportInquiryWhereInput
+    some?: SupportInquiryWhereInput
+    none?: SupportInquiryWhereInput
+  }
+
+  export type UserListRelationFilter = {
+    every?: UserWhereInput
+    some?: UserWhereInput
+    none?: UserWhereInput
+  }
+
+  export type WithdrawDailyStatListRelationFilter = {
+    every?: WithdrawDailyStatWhereInput
+    some?: WithdrawDailyStatWhereInput
+    none?: WithdrawDailyStatWhereInput
   }
 
   export type BankAccountOrderByRelationAggregateInput = {
@@ -24588,11 +31402,19 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type OrderOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type SupportInquiryOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
-  export type OrderOrderByRelationAggregateInput = {
+  export type UserOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type WithdrawDailyStatOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -24659,9 +31481,11 @@ export namespace Prisma {
     deletedAt?: SortOrder
   }
 
-  export type UserPositionUserIdProductIdCompoundUniqueInput = {
-    userId: string
-    productId: string
+  export type EnumPositionStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.PositionStatus | EnumPositionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PositionStatus[] | ListEnumPositionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PositionStatus[] | ListEnumPositionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPositionStatusFilter<$PrismaModel> | $Enums.PositionStatus
   }
 
   export type UserPositionCountOrderByAggregateInput = {
@@ -24672,11 +31496,21 @@ export namespace Prisma {
     productId?: SortOrder
     quantity?: SortOrder
     amount?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    status?: SortOrder
+    haltedAt?: SortOrder
+    closedAt?: SortOrder
+    accruedKrw?: SortOrder
+    availableKrw?: SortOrder
+    lastAccruedAt?: SortOrder
   }
 
   export type UserPositionAvgOrderByAggregateInput = {
     quantity?: SortOrder
     amount?: SortOrder
+    accruedKrw?: SortOrder
+    availableKrw?: SortOrder
   }
 
   export type UserPositionMaxOrderByAggregateInput = {
@@ -24687,6 +31521,14 @@ export namespace Prisma {
     productId?: SortOrder
     quantity?: SortOrder
     amount?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    status?: SortOrder
+    haltedAt?: SortOrder
+    closedAt?: SortOrder
+    accruedKrw?: SortOrder
+    availableKrw?: SortOrder
+    lastAccruedAt?: SortOrder
   }
 
   export type UserPositionMinOrderByAggregateInput = {
@@ -24697,11 +31539,175 @@ export namespace Prisma {
     productId?: SortOrder
     quantity?: SortOrder
     amount?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    status?: SortOrder
+    haltedAt?: SortOrder
+    closedAt?: SortOrder
+    accruedKrw?: SortOrder
+    availableKrw?: SortOrder
+    lastAccruedAt?: SortOrder
   }
 
   export type UserPositionSumOrderByAggregateInput = {
     quantity?: SortOrder
     amount?: SortOrder
+    accruedKrw?: SortOrder
+    availableKrw?: SortOrder
+  }
+
+  export type EnumPositionStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PositionStatus | EnumPositionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PositionStatus[] | ListEnumPositionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PositionStatus[] | ListEnumPositionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPositionStatusWithAggregatesFilter<$PrismaModel> | $Enums.PositionStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPositionStatusFilter<$PrismaModel>
+    _max?: NestedEnumPositionStatusFilter<$PrismaModel>
+  }
+
+  export type WithdrawDailyStatUserIdYyyymmddCompoundUniqueInput = {
+    userId: string
+    yyyymmdd: string
+  }
+
+  export type WithdrawDailyStatCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    yyyymmdd?: SortOrder
+    count?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type WithdrawDailyStatAvgOrderByAggregateInput = {
+    count?: SortOrder
+  }
+
+  export type WithdrawDailyStatMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    yyyymmdd?: SortOrder
+    count?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type WithdrawDailyStatMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    yyyymmdd?: SortOrder
+    count?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type WithdrawDailyStatSumOrderByAggregateInput = {
+    count?: SortOrder
+  }
+
+  export type EnumWithdrawStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.WithdrawStatus | EnumWithdrawStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.WithdrawStatus[] | ListEnumWithdrawStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WithdrawStatus[] | ListEnumWithdrawStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumWithdrawStatusFilter<$PrismaModel> | $Enums.WithdrawStatus
+  }
+
+  export type UserPositionScalarRelationFilter = {
+    is?: UserPositionWhereInput
+    isNot?: UserPositionWhereInput
+  }
+
+  export type WithdrawRequestCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    productId?: SortOrder
+    positionId?: SortOrder
+    unit?: SortOrder
+    amount?: SortOrder
+    fee?: SortOrder
+    receive?: SortOrder
+    bank?: SortOrder
+    account?: SortOrder
+    holder?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    approvedAt?: SortOrder
+    rejectedAt?: SortOrder
+    canceledAt?: SortOrder
+    completedAt?: SortOrder
+    beforeAmount?: SortOrder
+    afterAmount?: SortOrder
+  }
+
+  export type WithdrawRequestAvgOrderByAggregateInput = {
+    amount?: SortOrder
+    fee?: SortOrder
+    receive?: SortOrder
+    beforeAmount?: SortOrder
+    afterAmount?: SortOrder
+  }
+
+  export type WithdrawRequestMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    productId?: SortOrder
+    positionId?: SortOrder
+    unit?: SortOrder
+    amount?: SortOrder
+    fee?: SortOrder
+    receive?: SortOrder
+    bank?: SortOrder
+    account?: SortOrder
+    holder?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    approvedAt?: SortOrder
+    rejectedAt?: SortOrder
+    canceledAt?: SortOrder
+    completedAt?: SortOrder
+    beforeAmount?: SortOrder
+    afterAmount?: SortOrder
+  }
+
+  export type WithdrawRequestMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    productId?: SortOrder
+    positionId?: SortOrder
+    unit?: SortOrder
+    amount?: SortOrder
+    fee?: SortOrder
+    receive?: SortOrder
+    bank?: SortOrder
+    account?: SortOrder
+    holder?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    approvedAt?: SortOrder
+    rejectedAt?: SortOrder
+    canceledAt?: SortOrder
+    completedAt?: SortOrder
+    beforeAmount?: SortOrder
+    afterAmount?: SortOrder
+  }
+
+  export type WithdrawRequestSumOrderByAggregateInput = {
+    amount?: SortOrder
+    fee?: SortOrder
+    receive?: SortOrder
+    beforeAmount?: SortOrder
+    afterAmount?: SortOrder
+  }
+
+  export type EnumWithdrawStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WithdrawStatus | EnumWithdrawStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.WithdrawStatus[] | ListEnumWithdrawStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WithdrawStatus[] | ListEnumWithdrawStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumWithdrawStatusWithAggregatesFilter<$PrismaModel> | $Enums.WithdrawStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWithdrawStatusFilter<$PrismaModel>
+    _max?: NestedEnumWithdrawStatusFilter<$PrismaModel>
   }
 
   export type UserCreateNestedOneWithoutBankAccountsInput = {
@@ -24748,16 +31754,22 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutBankAccountsInput, UserUpdateWithoutBankAccountsInput>, UserUncheckedUpdateWithoutBankAccountsInput>
   }
 
+  export type ProductCreateNestedOneWithoutHistoriesInput = {
+    create?: XOR<ProductCreateWithoutHistoriesInput, ProductUncheckedCreateWithoutHistoriesInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutHistoriesInput
+    connect?: ProductWhereUniqueInput
+  }
+
   export type UserCreateNestedOneWithoutHistoriesInput = {
     create?: XOR<UserCreateWithoutHistoriesInput, UserUncheckedCreateWithoutHistoriesInput>
     connectOrCreate?: UserCreateOrConnectWithoutHistoriesInput
     connect?: UserWhereUniqueInput
   }
 
-  export type ProductCreateNestedOneWithoutHistoriesInput = {
-    create?: XOR<ProductCreateWithoutHistoriesInput, ProductUncheckedCreateWithoutHistoriesInput>
-    connectOrCreate?: ProductCreateOrConnectWithoutHistoriesInput
-    connect?: ProductWhereUniqueInput
+  export type UserPositionCreateNestedOneWithoutHistoriesInput = {
+    create?: XOR<UserPositionCreateWithoutHistoriesInput, UserPositionUncheckedCreateWithoutHistoriesInput>
+    connectOrCreate?: UserPositionCreateOrConnectWithoutHistoriesInput
+    connect?: UserPositionWhereUniqueInput
   }
 
   export type EnumHistoryKindFieldUpdateOperationsInput = {
@@ -24784,14 +31796,6 @@ export namespace Prisma {
     divide?: Decimal | DecimalJsLike | number | string
   }
 
-  export type UserUpdateOneRequiredWithoutHistoriesNestedInput = {
-    create?: XOR<UserCreateWithoutHistoriesInput, UserUncheckedCreateWithoutHistoriesInput>
-    connectOrCreate?: UserCreateOrConnectWithoutHistoriesInput
-    upsert?: UserUpsertWithoutHistoriesInput
-    connect?: UserWhereUniqueInput
-    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutHistoriesInput, UserUpdateWithoutHistoriesInput>, UserUncheckedUpdateWithoutHistoriesInput>
-  }
-
   export type ProductUpdateOneWithoutHistoriesNestedInput = {
     create?: XOR<ProductCreateWithoutHistoriesInput, ProductUncheckedCreateWithoutHistoriesInput>
     connectOrCreate?: ProductCreateOrConnectWithoutHistoriesInput
@@ -24802,17 +31806,35 @@ export namespace Prisma {
     update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutHistoriesInput, ProductUpdateWithoutHistoriesInput>, ProductUncheckedUpdateWithoutHistoriesInput>
   }
 
-  export type InquiryAttachmentCreateNestedManyWithoutInquiryInput = {
-    create?: XOR<InquiryAttachmentCreateWithoutInquiryInput, InquiryAttachmentUncheckedCreateWithoutInquiryInput> | InquiryAttachmentCreateWithoutInquiryInput[] | InquiryAttachmentUncheckedCreateWithoutInquiryInput[]
-    connectOrCreate?: InquiryAttachmentCreateOrConnectWithoutInquiryInput | InquiryAttachmentCreateOrConnectWithoutInquiryInput[]
-    createMany?: InquiryAttachmentCreateManyInquiryInputEnvelope
-    connect?: InquiryAttachmentWhereUniqueInput | InquiryAttachmentWhereUniqueInput[]
+  export type UserUpdateOneRequiredWithoutHistoriesNestedInput = {
+    create?: XOR<UserCreateWithoutHistoriesInput, UserUncheckedCreateWithoutHistoriesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutHistoriesInput
+    upsert?: UserUpsertWithoutHistoriesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutHistoriesInput, UserUpdateWithoutHistoriesInput>, UserUncheckedUpdateWithoutHistoriesInput>
+  }
+
+  export type UserPositionUpdateOneWithoutHistoriesNestedInput = {
+    create?: XOR<UserPositionCreateWithoutHistoriesInput, UserPositionUncheckedCreateWithoutHistoriesInput>
+    connectOrCreate?: UserPositionCreateOrConnectWithoutHistoriesInput
+    upsert?: UserPositionUpsertWithoutHistoriesInput
+    disconnect?: UserPositionWhereInput | boolean
+    delete?: UserPositionWhereInput | boolean
+    connect?: UserPositionWhereUniqueInput
+    update?: XOR<XOR<UserPositionUpdateToOneWithWhereWithoutHistoriesInput, UserPositionUpdateWithoutHistoriesInput>, UserPositionUncheckedUpdateWithoutHistoriesInput>
   }
 
   export type UserCreateNestedOneWithoutInquiriesInput = {
     create?: XOR<UserCreateWithoutInquiriesInput, UserUncheckedCreateWithoutInquiriesInput>
     connectOrCreate?: UserCreateOrConnectWithoutInquiriesInput
     connect?: UserWhereUniqueInput
+  }
+
+  export type InquiryAttachmentCreateNestedManyWithoutInquiryInput = {
+    create?: XOR<InquiryAttachmentCreateWithoutInquiryInput, InquiryAttachmentUncheckedCreateWithoutInquiryInput> | InquiryAttachmentCreateWithoutInquiryInput[] | InquiryAttachmentUncheckedCreateWithoutInquiryInput[]
+    connectOrCreate?: InquiryAttachmentCreateOrConnectWithoutInquiryInput | InquiryAttachmentCreateOrConnectWithoutInquiryInput[]
+    createMany?: InquiryAttachmentCreateManyInquiryInputEnvelope
+    connect?: InquiryAttachmentWhereUniqueInput | InquiryAttachmentWhereUniqueInput[]
   }
 
   export type InquiryAttachmentUncheckedCreateNestedManyWithoutInquiryInput = {
@@ -24830,6 +31852,16 @@ export namespace Prisma {
     set?: $Enums.InquiryStatus
   }
 
+  export type UserUpdateOneWithoutInquiriesNestedInput = {
+    create?: XOR<UserCreateWithoutInquiriesInput, UserUncheckedCreateWithoutInquiriesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutInquiriesInput
+    upsert?: UserUpsertWithoutInquiriesInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutInquiriesInput, UserUpdateWithoutInquiriesInput>, UserUncheckedUpdateWithoutInquiriesInput>
+  }
+
   export type InquiryAttachmentUpdateManyWithoutInquiryNestedInput = {
     create?: XOR<InquiryAttachmentCreateWithoutInquiryInput, InquiryAttachmentUncheckedCreateWithoutInquiryInput> | InquiryAttachmentCreateWithoutInquiryInput[] | InquiryAttachmentUncheckedCreateWithoutInquiryInput[]
     connectOrCreate?: InquiryAttachmentCreateOrConnectWithoutInquiryInput | InquiryAttachmentCreateOrConnectWithoutInquiryInput[]
@@ -24842,16 +31874,6 @@ export namespace Prisma {
     update?: InquiryAttachmentUpdateWithWhereUniqueWithoutInquiryInput | InquiryAttachmentUpdateWithWhereUniqueWithoutInquiryInput[]
     updateMany?: InquiryAttachmentUpdateManyWithWhereWithoutInquiryInput | InquiryAttachmentUpdateManyWithWhereWithoutInquiryInput[]
     deleteMany?: InquiryAttachmentScalarWhereInput | InquiryAttachmentScalarWhereInput[]
-  }
-
-  export type UserUpdateOneWithoutInquiriesNestedInput = {
-    create?: XOR<UserCreateWithoutInquiriesInput, UserUncheckedCreateWithoutInquiriesInput>
-    connectOrCreate?: UserCreateOrConnectWithoutInquiriesInput
-    upsert?: UserUpsertWithoutInquiriesInput
-    disconnect?: UserWhereInput | boolean
-    delete?: UserWhereInput | boolean
-    connect?: UserWhereUniqueInput
-    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutInquiriesInput, UserUpdateWithoutInquiriesInput>, UserUncheckedUpdateWithoutInquiriesInput>
   }
 
   export type InquiryAttachmentUncheckedUpdateManyWithoutInquiryNestedInput = {
@@ -24938,13 +31960,6 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
-  export type OrderItemCreateNestedManyWithoutOrderInput = {
-    create?: XOR<OrderItemCreateWithoutOrderInput, OrderItemUncheckedCreateWithoutOrderInput> | OrderItemCreateWithoutOrderInput[] | OrderItemUncheckedCreateWithoutOrderInput[]
-    connectOrCreate?: OrderItemCreateOrConnectWithoutOrderInput | OrderItemCreateOrConnectWithoutOrderInput[]
-    createMany?: OrderItemCreateManyOrderInputEnvelope
-    connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
-  }
-
   export type OrderDocumentCreateNestedManyWithoutOrderInput = {
     create?: XOR<OrderDocumentCreateWithoutOrderInput, OrderDocumentUncheckedCreateWithoutOrderInput> | OrderDocumentCreateWithoutOrderInput[] | OrderDocumentUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: OrderDocumentCreateOrConnectWithoutOrderInput | OrderDocumentCreateOrConnectWithoutOrderInput[]
@@ -24952,7 +31967,7 @@ export namespace Prisma {
     connect?: OrderDocumentWhereUniqueInput | OrderDocumentWhereUniqueInput[]
   }
 
-  export type OrderItemUncheckedCreateNestedManyWithoutOrderInput = {
+  export type OrderItemCreateNestedManyWithoutOrderInput = {
     create?: XOR<OrderItemCreateWithoutOrderInput, OrderItemUncheckedCreateWithoutOrderInput> | OrderItemCreateWithoutOrderInput[] | OrderItemUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: OrderItemCreateOrConnectWithoutOrderInput | OrderItemCreateOrConnectWithoutOrderInput[]
     createMany?: OrderItemCreateManyOrderInputEnvelope
@@ -24964,6 +31979,13 @@ export namespace Prisma {
     connectOrCreate?: OrderDocumentCreateOrConnectWithoutOrderInput | OrderDocumentCreateOrConnectWithoutOrderInput[]
     createMany?: OrderDocumentCreateManyOrderInputEnvelope
     connect?: OrderDocumentWhereUniqueInput | OrderDocumentWhereUniqueInput[]
+  }
+
+  export type OrderItemUncheckedCreateNestedManyWithoutOrderInput = {
+    create?: XOR<OrderItemCreateWithoutOrderInput, OrderItemUncheckedCreateWithoutOrderInput> | OrderItemCreateWithoutOrderInput[] | OrderItemUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: OrderItemCreateOrConnectWithoutOrderInput | OrderItemCreateOrConnectWithoutOrderInput[]
+    createMany?: OrderItemCreateManyOrderInputEnvelope
+    connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
   }
 
   export type EnumOrderStatusFieldUpdateOperationsInput = {
@@ -24986,20 +32008,6 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutOrderInput, UserUpdateWithoutOrderInput>, UserUncheckedUpdateWithoutOrderInput>
   }
 
-  export type OrderItemUpdateManyWithoutOrderNestedInput = {
-    create?: XOR<OrderItemCreateWithoutOrderInput, OrderItemUncheckedCreateWithoutOrderInput> | OrderItemCreateWithoutOrderInput[] | OrderItemUncheckedCreateWithoutOrderInput[]
-    connectOrCreate?: OrderItemCreateOrConnectWithoutOrderInput | OrderItemCreateOrConnectWithoutOrderInput[]
-    upsert?: OrderItemUpsertWithWhereUniqueWithoutOrderInput | OrderItemUpsertWithWhereUniqueWithoutOrderInput[]
-    createMany?: OrderItemCreateManyOrderInputEnvelope
-    set?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
-    disconnect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
-    delete?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
-    connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
-    update?: OrderItemUpdateWithWhereUniqueWithoutOrderInput | OrderItemUpdateWithWhereUniqueWithoutOrderInput[]
-    updateMany?: OrderItemUpdateManyWithWhereWithoutOrderInput | OrderItemUpdateManyWithWhereWithoutOrderInput[]
-    deleteMany?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
-  }
-
   export type OrderDocumentUpdateManyWithoutOrderNestedInput = {
     create?: XOR<OrderDocumentCreateWithoutOrderInput, OrderDocumentUncheckedCreateWithoutOrderInput> | OrderDocumentCreateWithoutOrderInput[] | OrderDocumentUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: OrderDocumentCreateOrConnectWithoutOrderInput | OrderDocumentCreateOrConnectWithoutOrderInput[]
@@ -25014,7 +32022,7 @@ export namespace Prisma {
     deleteMany?: OrderDocumentScalarWhereInput | OrderDocumentScalarWhereInput[]
   }
 
-  export type OrderItemUncheckedUpdateManyWithoutOrderNestedInput = {
+  export type OrderItemUpdateManyWithoutOrderNestedInput = {
     create?: XOR<OrderItemCreateWithoutOrderInput, OrderItemUncheckedCreateWithoutOrderInput> | OrderItemCreateWithoutOrderInput[] | OrderItemUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: OrderItemCreateOrConnectWithoutOrderInput | OrderItemCreateOrConnectWithoutOrderInput[]
     upsert?: OrderItemUpsertWithWhereUniqueWithoutOrderInput | OrderItemUpsertWithWhereUniqueWithoutOrderInput[]
@@ -25040,6 +32048,20 @@ export namespace Prisma {
     update?: OrderDocumentUpdateWithWhereUniqueWithoutOrderInput | OrderDocumentUpdateWithWhereUniqueWithoutOrderInput[]
     updateMany?: OrderDocumentUpdateManyWithWhereWithoutOrderInput | OrderDocumentUpdateManyWithWhereWithoutOrderInput[]
     deleteMany?: OrderDocumentScalarWhereInput | OrderDocumentScalarWhereInput[]
+  }
+
+  export type OrderItemUncheckedUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<OrderItemCreateWithoutOrderInput, OrderItemUncheckedCreateWithoutOrderInput> | OrderItemCreateWithoutOrderInput[] | OrderItemUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: OrderItemCreateOrConnectWithoutOrderInput | OrderItemCreateOrConnectWithoutOrderInput[]
+    upsert?: OrderItemUpsertWithWhereUniqueWithoutOrderInput | OrderItemUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: OrderItemCreateManyOrderInputEnvelope
+    set?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
+    disconnect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
+    delete?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
+    connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
+    update?: OrderItemUpdateWithWhereUniqueWithoutOrderInput | OrderItemUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: OrderItemUpdateManyWithWhereWithoutOrderInput | OrderItemUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
   }
 
   export type OrderCreateNestedOneWithoutItemsInput = {
@@ -25084,20 +32106,6 @@ export namespace Prisma {
     update?: XOR<XOR<OrderUpdateToOneWithWhereWithoutDocumentsInput, OrderUpdateWithoutDocumentsInput>, OrderUncheckedUpdateWithoutDocumentsInput>
   }
 
-  export type ProductMetricDailyCreateNestedManyWithoutProductInput = {
-    create?: XOR<ProductMetricDailyCreateWithoutProductInput, ProductMetricDailyUncheckedCreateWithoutProductInput> | ProductMetricDailyCreateWithoutProductInput[] | ProductMetricDailyUncheckedCreateWithoutProductInput[]
-    connectOrCreate?: ProductMetricDailyCreateOrConnectWithoutProductInput | ProductMetricDailyCreateOrConnectWithoutProductInput[]
-    createMany?: ProductMetricDailyCreateManyProductInputEnvelope
-    connect?: ProductMetricDailyWhereUniqueInput | ProductMetricDailyWhereUniqueInput[]
-  }
-
-  export type UserPositionCreateNestedManyWithoutProductInput = {
-    create?: XOR<UserPositionCreateWithoutProductInput, UserPositionUncheckedCreateWithoutProductInput> | UserPositionCreateWithoutProductInput[] | UserPositionUncheckedCreateWithoutProductInput[]
-    connectOrCreate?: UserPositionCreateOrConnectWithoutProductInput | UserPositionCreateOrConnectWithoutProductInput[]
-    createMany?: UserPositionCreateManyProductInputEnvelope
-    connect?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
-  }
-
   export type HistoryCreateNestedManyWithoutProductInput = {
     create?: XOR<HistoryCreateWithoutProductInput, HistoryUncheckedCreateWithoutProductInput> | HistoryCreateWithoutProductInput[] | HistoryUncheckedCreateWithoutProductInput[]
     connectOrCreate?: HistoryCreateOrConnectWithoutProductInput | HistoryCreateOrConnectWithoutProductInput[]
@@ -25112,18 +32120,38 @@ export namespace Prisma {
     connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
   }
 
-  export type ProductMetricDailyUncheckedCreateNestedManyWithoutProductInput = {
+  export type ProductMetricDailyCreateNestedManyWithoutProductInput = {
     create?: XOR<ProductMetricDailyCreateWithoutProductInput, ProductMetricDailyUncheckedCreateWithoutProductInput> | ProductMetricDailyCreateWithoutProductInput[] | ProductMetricDailyUncheckedCreateWithoutProductInput[]
     connectOrCreate?: ProductMetricDailyCreateOrConnectWithoutProductInput | ProductMetricDailyCreateOrConnectWithoutProductInput[]
     createMany?: ProductMetricDailyCreateManyProductInputEnvelope
     connect?: ProductMetricDailyWhereUniqueInput | ProductMetricDailyWhereUniqueInput[]
   }
 
-  export type UserPositionUncheckedCreateNestedManyWithoutProductInput = {
+  export type ProductYieldTierCreateNestedManyWithoutProductInput = {
+    create?: XOR<ProductYieldTierCreateWithoutProductInput, ProductYieldTierUncheckedCreateWithoutProductInput> | ProductYieldTierCreateWithoutProductInput[] | ProductYieldTierUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductYieldTierCreateOrConnectWithoutProductInput | ProductYieldTierCreateOrConnectWithoutProductInput[]
+    createMany?: ProductYieldTierCreateManyProductInputEnvelope
+    connect?: ProductYieldTierWhereUniqueInput | ProductYieldTierWhereUniqueInput[]
+  }
+
+  export type UserPositionCreateNestedManyWithoutProductInput = {
     create?: XOR<UserPositionCreateWithoutProductInput, UserPositionUncheckedCreateWithoutProductInput> | UserPositionCreateWithoutProductInput[] | UserPositionUncheckedCreateWithoutProductInput[]
     connectOrCreate?: UserPositionCreateOrConnectWithoutProductInput | UserPositionCreateOrConnectWithoutProductInput[]
     createMany?: UserPositionCreateManyProductInputEnvelope
     connect?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
+  }
+
+  export type WithdrawRequestCreateNestedManyWithoutProductInput = {
+    create?: XOR<WithdrawRequestCreateWithoutProductInput, WithdrawRequestUncheckedCreateWithoutProductInput> | WithdrawRequestCreateWithoutProductInput[] | WithdrawRequestUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: WithdrawRequestCreateOrConnectWithoutProductInput | WithdrawRequestCreateOrConnectWithoutProductInput[]
+    createMany?: WithdrawRequestCreateManyProductInputEnvelope
+    connect?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+  }
+
+  export type ProductPublicCreateNestedOneWithoutProductInput = {
+    create?: XOR<ProductPublicCreateWithoutProductInput, ProductPublicUncheckedCreateWithoutProductInput>
+    connectOrCreate?: ProductPublicCreateOrConnectWithoutProductInput
+    connect?: ProductPublicWhereUniqueInput
   }
 
   export type HistoryUncheckedCreateNestedManyWithoutProductInput = {
@@ -25140,32 +32168,38 @@ export namespace Prisma {
     connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
   }
 
-  export type ProductMetricDailyUpdateManyWithoutProductNestedInput = {
+  export type ProductMetricDailyUncheckedCreateNestedManyWithoutProductInput = {
     create?: XOR<ProductMetricDailyCreateWithoutProductInput, ProductMetricDailyUncheckedCreateWithoutProductInput> | ProductMetricDailyCreateWithoutProductInput[] | ProductMetricDailyUncheckedCreateWithoutProductInput[]
     connectOrCreate?: ProductMetricDailyCreateOrConnectWithoutProductInput | ProductMetricDailyCreateOrConnectWithoutProductInput[]
-    upsert?: ProductMetricDailyUpsertWithWhereUniqueWithoutProductInput | ProductMetricDailyUpsertWithWhereUniqueWithoutProductInput[]
     createMany?: ProductMetricDailyCreateManyProductInputEnvelope
-    set?: ProductMetricDailyWhereUniqueInput | ProductMetricDailyWhereUniqueInput[]
-    disconnect?: ProductMetricDailyWhereUniqueInput | ProductMetricDailyWhereUniqueInput[]
-    delete?: ProductMetricDailyWhereUniqueInput | ProductMetricDailyWhereUniqueInput[]
     connect?: ProductMetricDailyWhereUniqueInput | ProductMetricDailyWhereUniqueInput[]
-    update?: ProductMetricDailyUpdateWithWhereUniqueWithoutProductInput | ProductMetricDailyUpdateWithWhereUniqueWithoutProductInput[]
-    updateMany?: ProductMetricDailyUpdateManyWithWhereWithoutProductInput | ProductMetricDailyUpdateManyWithWhereWithoutProductInput[]
-    deleteMany?: ProductMetricDailyScalarWhereInput | ProductMetricDailyScalarWhereInput[]
   }
 
-  export type UserPositionUpdateManyWithoutProductNestedInput = {
+  export type ProductYieldTierUncheckedCreateNestedManyWithoutProductInput = {
+    create?: XOR<ProductYieldTierCreateWithoutProductInput, ProductYieldTierUncheckedCreateWithoutProductInput> | ProductYieldTierCreateWithoutProductInput[] | ProductYieldTierUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductYieldTierCreateOrConnectWithoutProductInput | ProductYieldTierCreateOrConnectWithoutProductInput[]
+    createMany?: ProductYieldTierCreateManyProductInputEnvelope
+    connect?: ProductYieldTierWhereUniqueInput | ProductYieldTierWhereUniqueInput[]
+  }
+
+  export type UserPositionUncheckedCreateNestedManyWithoutProductInput = {
     create?: XOR<UserPositionCreateWithoutProductInput, UserPositionUncheckedCreateWithoutProductInput> | UserPositionCreateWithoutProductInput[] | UserPositionUncheckedCreateWithoutProductInput[]
     connectOrCreate?: UserPositionCreateOrConnectWithoutProductInput | UserPositionCreateOrConnectWithoutProductInput[]
-    upsert?: UserPositionUpsertWithWhereUniqueWithoutProductInput | UserPositionUpsertWithWhereUniqueWithoutProductInput[]
     createMany?: UserPositionCreateManyProductInputEnvelope
-    set?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
-    disconnect?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
-    delete?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
     connect?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
-    update?: UserPositionUpdateWithWhereUniqueWithoutProductInput | UserPositionUpdateWithWhereUniqueWithoutProductInput[]
-    updateMany?: UserPositionUpdateManyWithWhereWithoutProductInput | UserPositionUpdateManyWithWhereWithoutProductInput[]
-    deleteMany?: UserPositionScalarWhereInput | UserPositionScalarWhereInput[]
+  }
+
+  export type WithdrawRequestUncheckedCreateNestedManyWithoutProductInput = {
+    create?: XOR<WithdrawRequestCreateWithoutProductInput, WithdrawRequestUncheckedCreateWithoutProductInput> | WithdrawRequestCreateWithoutProductInput[] | WithdrawRequestUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: WithdrawRequestCreateOrConnectWithoutProductInput | WithdrawRequestCreateOrConnectWithoutProductInput[]
+    createMany?: WithdrawRequestCreateManyProductInputEnvelope
+    connect?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+  }
+
+  export type ProductPublicUncheckedCreateNestedOneWithoutProductInput = {
+    create?: XOR<ProductPublicCreateWithoutProductInput, ProductPublicUncheckedCreateWithoutProductInput>
+    connectOrCreate?: ProductPublicCreateOrConnectWithoutProductInput
+    connect?: ProductPublicWhereUniqueInput
   }
 
   export type HistoryUpdateManyWithoutProductNestedInput = {
@@ -25196,7 +32230,7 @@ export namespace Prisma {
     deleteMany?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
   }
 
-  export type ProductMetricDailyUncheckedUpdateManyWithoutProductNestedInput = {
+  export type ProductMetricDailyUpdateManyWithoutProductNestedInput = {
     create?: XOR<ProductMetricDailyCreateWithoutProductInput, ProductMetricDailyUncheckedCreateWithoutProductInput> | ProductMetricDailyCreateWithoutProductInput[] | ProductMetricDailyUncheckedCreateWithoutProductInput[]
     connectOrCreate?: ProductMetricDailyCreateOrConnectWithoutProductInput | ProductMetricDailyCreateOrConnectWithoutProductInput[]
     upsert?: ProductMetricDailyUpsertWithWhereUniqueWithoutProductInput | ProductMetricDailyUpsertWithWhereUniqueWithoutProductInput[]
@@ -25210,7 +32244,21 @@ export namespace Prisma {
     deleteMany?: ProductMetricDailyScalarWhereInput | ProductMetricDailyScalarWhereInput[]
   }
 
-  export type UserPositionUncheckedUpdateManyWithoutProductNestedInput = {
+  export type ProductYieldTierUpdateManyWithoutProductNestedInput = {
+    create?: XOR<ProductYieldTierCreateWithoutProductInput, ProductYieldTierUncheckedCreateWithoutProductInput> | ProductYieldTierCreateWithoutProductInput[] | ProductYieldTierUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductYieldTierCreateOrConnectWithoutProductInput | ProductYieldTierCreateOrConnectWithoutProductInput[]
+    upsert?: ProductYieldTierUpsertWithWhereUniqueWithoutProductInput | ProductYieldTierUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: ProductYieldTierCreateManyProductInputEnvelope
+    set?: ProductYieldTierWhereUniqueInput | ProductYieldTierWhereUniqueInput[]
+    disconnect?: ProductYieldTierWhereUniqueInput | ProductYieldTierWhereUniqueInput[]
+    delete?: ProductYieldTierWhereUniqueInput | ProductYieldTierWhereUniqueInput[]
+    connect?: ProductYieldTierWhereUniqueInput | ProductYieldTierWhereUniqueInput[]
+    update?: ProductYieldTierUpdateWithWhereUniqueWithoutProductInput | ProductYieldTierUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: ProductYieldTierUpdateManyWithWhereWithoutProductInput | ProductYieldTierUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: ProductYieldTierScalarWhereInput | ProductYieldTierScalarWhereInput[]
+  }
+
+  export type UserPositionUpdateManyWithoutProductNestedInput = {
     create?: XOR<UserPositionCreateWithoutProductInput, UserPositionUncheckedCreateWithoutProductInput> | UserPositionCreateWithoutProductInput[] | UserPositionUncheckedCreateWithoutProductInput[]
     connectOrCreate?: UserPositionCreateOrConnectWithoutProductInput | UserPositionCreateOrConnectWithoutProductInput[]
     upsert?: UserPositionUpsertWithWhereUniqueWithoutProductInput | UserPositionUpsertWithWhereUniqueWithoutProductInput[]
@@ -25222,6 +32270,30 @@ export namespace Prisma {
     update?: UserPositionUpdateWithWhereUniqueWithoutProductInput | UserPositionUpdateWithWhereUniqueWithoutProductInput[]
     updateMany?: UserPositionUpdateManyWithWhereWithoutProductInput | UserPositionUpdateManyWithWhereWithoutProductInput[]
     deleteMany?: UserPositionScalarWhereInput | UserPositionScalarWhereInput[]
+  }
+
+  export type WithdrawRequestUpdateManyWithoutProductNestedInput = {
+    create?: XOR<WithdrawRequestCreateWithoutProductInput, WithdrawRequestUncheckedCreateWithoutProductInput> | WithdrawRequestCreateWithoutProductInput[] | WithdrawRequestUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: WithdrawRequestCreateOrConnectWithoutProductInput | WithdrawRequestCreateOrConnectWithoutProductInput[]
+    upsert?: WithdrawRequestUpsertWithWhereUniqueWithoutProductInput | WithdrawRequestUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: WithdrawRequestCreateManyProductInputEnvelope
+    set?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    disconnect?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    delete?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    connect?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    update?: WithdrawRequestUpdateWithWhereUniqueWithoutProductInput | WithdrawRequestUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: WithdrawRequestUpdateManyWithWhereWithoutProductInput | WithdrawRequestUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: WithdrawRequestScalarWhereInput | WithdrawRequestScalarWhereInput[]
+  }
+
+  export type ProductPublicUpdateOneWithoutProductNestedInput = {
+    create?: XOR<ProductPublicCreateWithoutProductInput, ProductPublicUncheckedCreateWithoutProductInput>
+    connectOrCreate?: ProductPublicCreateOrConnectWithoutProductInput
+    upsert?: ProductPublicUpsertWithoutProductInput
+    disconnect?: ProductPublicWhereInput | boolean
+    delete?: ProductPublicWhereInput | boolean
+    connect?: ProductPublicWhereUniqueInput
+    update?: XOR<XOR<ProductPublicUpdateToOneWithWhereWithoutProductInput, ProductPublicUpdateWithoutProductInput>, ProductPublicUncheckedUpdateWithoutProductInput>
   }
 
   export type HistoryUncheckedUpdateManyWithoutProductNestedInput = {
@@ -25252,6 +32324,72 @@ export namespace Prisma {
     deleteMany?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
   }
 
+  export type ProductMetricDailyUncheckedUpdateManyWithoutProductNestedInput = {
+    create?: XOR<ProductMetricDailyCreateWithoutProductInput, ProductMetricDailyUncheckedCreateWithoutProductInput> | ProductMetricDailyCreateWithoutProductInput[] | ProductMetricDailyUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductMetricDailyCreateOrConnectWithoutProductInput | ProductMetricDailyCreateOrConnectWithoutProductInput[]
+    upsert?: ProductMetricDailyUpsertWithWhereUniqueWithoutProductInput | ProductMetricDailyUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: ProductMetricDailyCreateManyProductInputEnvelope
+    set?: ProductMetricDailyWhereUniqueInput | ProductMetricDailyWhereUniqueInput[]
+    disconnect?: ProductMetricDailyWhereUniqueInput | ProductMetricDailyWhereUniqueInput[]
+    delete?: ProductMetricDailyWhereUniqueInput | ProductMetricDailyWhereUniqueInput[]
+    connect?: ProductMetricDailyWhereUniqueInput | ProductMetricDailyWhereUniqueInput[]
+    update?: ProductMetricDailyUpdateWithWhereUniqueWithoutProductInput | ProductMetricDailyUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: ProductMetricDailyUpdateManyWithWhereWithoutProductInput | ProductMetricDailyUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: ProductMetricDailyScalarWhereInput | ProductMetricDailyScalarWhereInput[]
+  }
+
+  export type ProductYieldTierUncheckedUpdateManyWithoutProductNestedInput = {
+    create?: XOR<ProductYieldTierCreateWithoutProductInput, ProductYieldTierUncheckedCreateWithoutProductInput> | ProductYieldTierCreateWithoutProductInput[] | ProductYieldTierUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductYieldTierCreateOrConnectWithoutProductInput | ProductYieldTierCreateOrConnectWithoutProductInput[]
+    upsert?: ProductYieldTierUpsertWithWhereUniqueWithoutProductInput | ProductYieldTierUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: ProductYieldTierCreateManyProductInputEnvelope
+    set?: ProductYieldTierWhereUniqueInput | ProductYieldTierWhereUniqueInput[]
+    disconnect?: ProductYieldTierWhereUniqueInput | ProductYieldTierWhereUniqueInput[]
+    delete?: ProductYieldTierWhereUniqueInput | ProductYieldTierWhereUniqueInput[]
+    connect?: ProductYieldTierWhereUniqueInput | ProductYieldTierWhereUniqueInput[]
+    update?: ProductYieldTierUpdateWithWhereUniqueWithoutProductInput | ProductYieldTierUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: ProductYieldTierUpdateManyWithWhereWithoutProductInput | ProductYieldTierUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: ProductYieldTierScalarWhereInput | ProductYieldTierScalarWhereInput[]
+  }
+
+  export type UserPositionUncheckedUpdateManyWithoutProductNestedInput = {
+    create?: XOR<UserPositionCreateWithoutProductInput, UserPositionUncheckedCreateWithoutProductInput> | UserPositionCreateWithoutProductInput[] | UserPositionUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: UserPositionCreateOrConnectWithoutProductInput | UserPositionCreateOrConnectWithoutProductInput[]
+    upsert?: UserPositionUpsertWithWhereUniqueWithoutProductInput | UserPositionUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: UserPositionCreateManyProductInputEnvelope
+    set?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
+    disconnect?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
+    delete?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
+    connect?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
+    update?: UserPositionUpdateWithWhereUniqueWithoutProductInput | UserPositionUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: UserPositionUpdateManyWithWhereWithoutProductInput | UserPositionUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: UserPositionScalarWhereInput | UserPositionScalarWhereInput[]
+  }
+
+  export type WithdrawRequestUncheckedUpdateManyWithoutProductNestedInput = {
+    create?: XOR<WithdrawRequestCreateWithoutProductInput, WithdrawRequestUncheckedCreateWithoutProductInput> | WithdrawRequestCreateWithoutProductInput[] | WithdrawRequestUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: WithdrawRequestCreateOrConnectWithoutProductInput | WithdrawRequestCreateOrConnectWithoutProductInput[]
+    upsert?: WithdrawRequestUpsertWithWhereUniqueWithoutProductInput | WithdrawRequestUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: WithdrawRequestCreateManyProductInputEnvelope
+    set?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    disconnect?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    delete?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    connect?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    update?: WithdrawRequestUpdateWithWhereUniqueWithoutProductInput | WithdrawRequestUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: WithdrawRequestUpdateManyWithWhereWithoutProductInput | WithdrawRequestUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: WithdrawRequestScalarWhereInput | WithdrawRequestScalarWhereInput[]
+  }
+
+  export type ProductPublicUncheckedUpdateOneWithoutProductNestedInput = {
+    create?: XOR<ProductPublicCreateWithoutProductInput, ProductPublicUncheckedCreateWithoutProductInput>
+    connectOrCreate?: ProductPublicCreateOrConnectWithoutProductInput
+    upsert?: ProductPublicUpsertWithoutProductInput
+    disconnect?: ProductPublicWhereInput | boolean
+    delete?: ProductPublicWhereInput | boolean
+    connect?: ProductPublicWhereUniqueInput
+    update?: XOR<XOR<ProductPublicUpdateToOneWithWhereWithoutProductInput, ProductPublicUpdateWithoutProductInput>, ProductPublicUncheckedUpdateWithoutProductInput>
+  }
+
   export type ProductCreateNestedOneWithoutMetricsInput = {
     create?: XOR<ProductCreateWithoutMetricsInput, ProductUncheckedCreateWithoutMetricsInput>
     connectOrCreate?: ProductCreateOrConnectWithoutMetricsInput
@@ -25266,10 +32404,32 @@ export namespace Prisma {
     update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutMetricsInput, ProductUpdateWithoutMetricsInput>, ProductUncheckedUpdateWithoutMetricsInput>
   }
 
-  export type UserCreateNestedOneWithoutSupportInquiryInput = {
-    create?: XOR<UserCreateWithoutSupportInquiryInput, UserUncheckedCreateWithoutSupportInquiryInput>
-    connectOrCreate?: UserCreateOrConnectWithoutSupportInquiryInput
-    connect?: UserWhereUniqueInput
+  export type ProductCreateNestedOneWithoutPublicInput = {
+    create?: XOR<ProductCreateWithoutPublicInput, ProductUncheckedCreateWithoutPublicInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutPublicInput
+    connect?: ProductWhereUniqueInput
+  }
+
+  export type ProductUpdateOneRequiredWithoutPublicNestedInput = {
+    create?: XOR<ProductCreateWithoutPublicInput, ProductUncheckedCreateWithoutPublicInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutPublicInput
+    upsert?: ProductUpsertWithoutPublicInput
+    connect?: ProductWhereUniqueInput
+    update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutPublicInput, ProductUpdateWithoutPublicInput>, ProductUncheckedUpdateWithoutPublicInput>
+  }
+
+  export type ProductCreateNestedOneWithoutYieldTiersInput = {
+    create?: XOR<ProductCreateWithoutYieldTiersInput, ProductUncheckedCreateWithoutYieldTiersInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutYieldTiersInput
+    connect?: ProductWhereUniqueInput
+  }
+
+  export type ProductUpdateOneRequiredWithoutYieldTiersNestedInput = {
+    create?: XOR<ProductCreateWithoutYieldTiersInput, ProductUncheckedCreateWithoutYieldTiersInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutYieldTiersInput
+    upsert?: ProductUpsertWithoutYieldTiersInput
+    connect?: ProductWhereUniqueInput
+    update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutYieldTiersInput, ProductUpdateWithoutYieldTiersInput>, ProductUncheckedUpdateWithoutYieldTiersInput>
   }
 
   export type SupportFileCreateNestedManyWithoutInquiryInput = {
@@ -25279,19 +32439,17 @@ export namespace Prisma {
     connect?: SupportFileWhereUniqueInput | SupportFileWhereUniqueInput[]
   }
 
+  export type UserCreateNestedOneWithoutSupportInquiryInput = {
+    create?: XOR<UserCreateWithoutSupportInquiryInput, UserUncheckedCreateWithoutSupportInquiryInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSupportInquiryInput
+    connect?: UserWhereUniqueInput
+  }
+
   export type SupportFileUncheckedCreateNestedManyWithoutInquiryInput = {
     create?: XOR<SupportFileCreateWithoutInquiryInput, SupportFileUncheckedCreateWithoutInquiryInput> | SupportFileCreateWithoutInquiryInput[] | SupportFileUncheckedCreateWithoutInquiryInput[]
     connectOrCreate?: SupportFileCreateOrConnectWithoutInquiryInput | SupportFileCreateOrConnectWithoutInquiryInput[]
     createMany?: SupportFileCreateManyInquiryInputEnvelope
     connect?: SupportFileWhereUniqueInput | SupportFileWhereUniqueInput[]
-  }
-
-  export type UserUpdateOneRequiredWithoutSupportInquiryNestedInput = {
-    create?: XOR<UserCreateWithoutSupportInquiryInput, UserUncheckedCreateWithoutSupportInquiryInput>
-    connectOrCreate?: UserCreateOrConnectWithoutSupportInquiryInput
-    upsert?: UserUpsertWithoutSupportInquiryInput
-    connect?: UserWhereUniqueInput
-    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSupportInquiryInput, UserUpdateWithoutSupportInquiryInput>, UserUncheckedUpdateWithoutSupportInquiryInput>
   }
 
   export type SupportFileUpdateManyWithoutInquiryNestedInput = {
@@ -25306,6 +32464,14 @@ export namespace Prisma {
     update?: SupportFileUpdateWithWhereUniqueWithoutInquiryInput | SupportFileUpdateWithWhereUniqueWithoutInquiryInput[]
     updateMany?: SupportFileUpdateManyWithWhereWithoutInquiryInput | SupportFileUpdateManyWithWhereWithoutInquiryInput[]
     deleteMany?: SupportFileScalarWhereInput | SupportFileScalarWhereInput[]
+  }
+
+  export type UserUpdateOneRequiredWithoutSupportInquiryNestedInput = {
+    create?: XOR<UserCreateWithoutSupportInquiryInput, UserUncheckedCreateWithoutSupportInquiryInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSupportInquiryInput
+    upsert?: UserUpsertWithoutSupportInquiryInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSupportInquiryInput, UserUpdateWithoutSupportInquiryInput>, UserUncheckedUpdateWithoutSupportInquiryInput>
   }
 
   export type SupportFileUncheckedUpdateManyWithoutInquiryNestedInput = {
@@ -25336,31 +32502,11 @@ export namespace Prisma {
     update?: XOR<XOR<SupportInquiryUpdateToOneWithWhereWithoutFilesInput, SupportInquiryUpdateWithoutFilesInput>, SupportInquiryUncheckedUpdateWithoutFilesInput>
   }
 
-  export type UserCreateNestedOneWithoutRefereesInput = {
-    create?: XOR<UserCreateWithoutRefereesInput, UserUncheckedCreateWithoutRefereesInput>
-    connectOrCreate?: UserCreateOrConnectWithoutRefereesInput
-    connect?: UserWhereUniqueInput
-  }
-
-  export type UserCreateNestedManyWithoutReferrerInput = {
-    create?: XOR<UserCreateWithoutReferrerInput, UserUncheckedCreateWithoutReferrerInput> | UserCreateWithoutReferrerInput[] | UserUncheckedCreateWithoutReferrerInput[]
-    connectOrCreate?: UserCreateOrConnectWithoutReferrerInput | UserCreateOrConnectWithoutReferrerInput[]
-    createMany?: UserCreateManyReferrerInputEnvelope
-    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
-  }
-
   export type BankAccountCreateNestedManyWithoutUserInput = {
     create?: XOR<BankAccountCreateWithoutUserInput, BankAccountUncheckedCreateWithoutUserInput> | BankAccountCreateWithoutUserInput[] | BankAccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: BankAccountCreateOrConnectWithoutUserInput | BankAccountCreateOrConnectWithoutUserInput[]
     createMany?: BankAccountCreateManyUserInputEnvelope
     connect?: BankAccountWhereUniqueInput | BankAccountWhereUniqueInput[]
-  }
-
-  export type UserPositionCreateNestedManyWithoutUserInput = {
-    create?: XOR<UserPositionCreateWithoutUserInput, UserPositionUncheckedCreateWithoutUserInput> | UserPositionCreateWithoutUserInput[] | UserPositionUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: UserPositionCreateOrConnectWithoutUserInput | UserPositionCreateOrConnectWithoutUserInput[]
-    createMany?: UserPositionCreateManyUserInputEnvelope
-    connect?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
   }
 
   export type HistoryCreateNestedManyWithoutUserInput = {
@@ -25377,25 +32523,18 @@ export namespace Prisma {
     connect?: InquiryWhereUniqueInput | InquiryWhereUniqueInput[]
   }
 
-  export type MarketingConsentCreateNestedManyWithoutUserInput = {
-    create?: XOR<MarketingConsentCreateWithoutUserInput, MarketingConsentUncheckedCreateWithoutUserInput> | MarketingConsentCreateWithoutUserInput[] | MarketingConsentUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: MarketingConsentCreateOrConnectWithoutUserInput | MarketingConsentCreateOrConnectWithoutUserInput[]
-    createMany?: MarketingConsentCreateManyUserInputEnvelope
-    connect?: MarketingConsentWhereUniqueInput | MarketingConsentWhereUniqueInput[]
-  }
-
-  export type SupportInquiryCreateNestedManyWithoutUserInput = {
-    create?: XOR<SupportInquiryCreateWithoutUserInput, SupportInquiryUncheckedCreateWithoutUserInput> | SupportInquiryCreateWithoutUserInput[] | SupportInquiryUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: SupportInquiryCreateOrConnectWithoutUserInput | SupportInquiryCreateOrConnectWithoutUserInput[]
-    createMany?: SupportInquiryCreateManyUserInputEnvelope
-    connect?: SupportInquiryWhereUniqueInput | SupportInquiryWhereUniqueInput[]
-  }
-
   export type InquiryAttachmentCreateNestedManyWithoutUploaderInput = {
     create?: XOR<InquiryAttachmentCreateWithoutUploaderInput, InquiryAttachmentUncheckedCreateWithoutUploaderInput> | InquiryAttachmentCreateWithoutUploaderInput[] | InquiryAttachmentUncheckedCreateWithoutUploaderInput[]
     connectOrCreate?: InquiryAttachmentCreateOrConnectWithoutUploaderInput | InquiryAttachmentCreateOrConnectWithoutUploaderInput[]
     createMany?: InquiryAttachmentCreateManyUploaderInputEnvelope
     connect?: InquiryAttachmentWhereUniqueInput | InquiryAttachmentWhereUniqueInput[]
+  }
+
+  export type MarketingConsentCreateNestedManyWithoutUserInput = {
+    create?: XOR<MarketingConsentCreateWithoutUserInput, MarketingConsentUncheckedCreateWithoutUserInput> | MarketingConsentCreateWithoutUserInput[] | MarketingConsentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MarketingConsentCreateOrConnectWithoutUserInput | MarketingConsentCreateOrConnectWithoutUserInput[]
+    createMany?: MarketingConsentCreateManyUserInputEnvelope
+    connect?: MarketingConsentWhereUniqueInput | MarketingConsentWhereUniqueInput[]
   }
 
   export type OrderCreateNestedManyWithoutUserInput = {
@@ -25405,11 +32544,45 @@ export namespace Prisma {
     connect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
   }
 
-  export type UserUncheckedCreateNestedManyWithoutReferrerInput = {
+  export type SupportInquiryCreateNestedManyWithoutUserInput = {
+    create?: XOR<SupportInquiryCreateWithoutUserInput, SupportInquiryUncheckedCreateWithoutUserInput> | SupportInquiryCreateWithoutUserInput[] | SupportInquiryUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SupportInquiryCreateOrConnectWithoutUserInput | SupportInquiryCreateOrConnectWithoutUserInput[]
+    createMany?: SupportInquiryCreateManyUserInputEnvelope
+    connect?: SupportInquiryWhereUniqueInput | SupportInquiryWhereUniqueInput[]
+  }
+
+  export type UserCreateNestedOneWithoutRefereesInput = {
+    create?: XOR<UserCreateWithoutRefereesInput, UserUncheckedCreateWithoutRefereesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutRefereesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedManyWithoutReferrerInput = {
     create?: XOR<UserCreateWithoutReferrerInput, UserUncheckedCreateWithoutReferrerInput> | UserCreateWithoutReferrerInput[] | UserUncheckedCreateWithoutReferrerInput[]
     connectOrCreate?: UserCreateOrConnectWithoutReferrerInput | UserCreateOrConnectWithoutReferrerInput[]
     createMany?: UserCreateManyReferrerInputEnvelope
     connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+  }
+
+  export type UserPositionCreateNestedManyWithoutUserInput = {
+    create?: XOR<UserPositionCreateWithoutUserInput, UserPositionUncheckedCreateWithoutUserInput> | UserPositionCreateWithoutUserInput[] | UserPositionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserPositionCreateOrConnectWithoutUserInput | UserPositionCreateOrConnectWithoutUserInput[]
+    createMany?: UserPositionCreateManyUserInputEnvelope
+    connect?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
+  }
+
+  export type WithdrawDailyStatCreateNestedManyWithoutUserInput = {
+    create?: XOR<WithdrawDailyStatCreateWithoutUserInput, WithdrawDailyStatUncheckedCreateWithoutUserInput> | WithdrawDailyStatCreateWithoutUserInput[] | WithdrawDailyStatUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: WithdrawDailyStatCreateOrConnectWithoutUserInput | WithdrawDailyStatCreateOrConnectWithoutUserInput[]
+    createMany?: WithdrawDailyStatCreateManyUserInputEnvelope
+    connect?: WithdrawDailyStatWhereUniqueInput | WithdrawDailyStatWhereUniqueInput[]
+  }
+
+  export type WithdrawRequestCreateNestedManyWithoutUserInput = {
+    create?: XOR<WithdrawRequestCreateWithoutUserInput, WithdrawRequestUncheckedCreateWithoutUserInput> | WithdrawRequestCreateWithoutUserInput[] | WithdrawRequestUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: WithdrawRequestCreateOrConnectWithoutUserInput | WithdrawRequestCreateOrConnectWithoutUserInput[]
+    createMany?: WithdrawRequestCreateManyUserInputEnvelope
+    connect?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
   }
 
   export type BankAccountUncheckedCreateNestedManyWithoutUserInput = {
@@ -25417,13 +32590,6 @@ export namespace Prisma {
     connectOrCreate?: BankAccountCreateOrConnectWithoutUserInput | BankAccountCreateOrConnectWithoutUserInput[]
     createMany?: BankAccountCreateManyUserInputEnvelope
     connect?: BankAccountWhereUniqueInput | BankAccountWhereUniqueInput[]
-  }
-
-  export type UserPositionUncheckedCreateNestedManyWithoutUserInput = {
-    create?: XOR<UserPositionCreateWithoutUserInput, UserPositionUncheckedCreateWithoutUserInput> | UserPositionCreateWithoutUserInput[] | UserPositionUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: UserPositionCreateOrConnectWithoutUserInput | UserPositionCreateOrConnectWithoutUserInput[]
-    createMany?: UserPositionCreateManyUserInputEnvelope
-    connect?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
   }
 
   export type HistoryUncheckedCreateNestedManyWithoutUserInput = {
@@ -25440,25 +32606,18 @@ export namespace Prisma {
     connect?: InquiryWhereUniqueInput | InquiryWhereUniqueInput[]
   }
 
-  export type MarketingConsentUncheckedCreateNestedManyWithoutUserInput = {
-    create?: XOR<MarketingConsentCreateWithoutUserInput, MarketingConsentUncheckedCreateWithoutUserInput> | MarketingConsentCreateWithoutUserInput[] | MarketingConsentUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: MarketingConsentCreateOrConnectWithoutUserInput | MarketingConsentCreateOrConnectWithoutUserInput[]
-    createMany?: MarketingConsentCreateManyUserInputEnvelope
-    connect?: MarketingConsentWhereUniqueInput | MarketingConsentWhereUniqueInput[]
-  }
-
-  export type SupportInquiryUncheckedCreateNestedManyWithoutUserInput = {
-    create?: XOR<SupportInquiryCreateWithoutUserInput, SupportInquiryUncheckedCreateWithoutUserInput> | SupportInquiryCreateWithoutUserInput[] | SupportInquiryUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: SupportInquiryCreateOrConnectWithoutUserInput | SupportInquiryCreateOrConnectWithoutUserInput[]
-    createMany?: SupportInquiryCreateManyUserInputEnvelope
-    connect?: SupportInquiryWhereUniqueInput | SupportInquiryWhereUniqueInput[]
-  }
-
   export type InquiryAttachmentUncheckedCreateNestedManyWithoutUploaderInput = {
     create?: XOR<InquiryAttachmentCreateWithoutUploaderInput, InquiryAttachmentUncheckedCreateWithoutUploaderInput> | InquiryAttachmentCreateWithoutUploaderInput[] | InquiryAttachmentUncheckedCreateWithoutUploaderInput[]
     connectOrCreate?: InquiryAttachmentCreateOrConnectWithoutUploaderInput | InquiryAttachmentCreateOrConnectWithoutUploaderInput[]
     createMany?: InquiryAttachmentCreateManyUploaderInputEnvelope
     connect?: InquiryAttachmentWhereUniqueInput | InquiryAttachmentWhereUniqueInput[]
+  }
+
+  export type MarketingConsentUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<MarketingConsentCreateWithoutUserInput, MarketingConsentUncheckedCreateWithoutUserInput> | MarketingConsentCreateWithoutUserInput[] | MarketingConsentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MarketingConsentCreateOrConnectWithoutUserInput | MarketingConsentCreateOrConnectWithoutUserInput[]
+    createMany?: MarketingConsentCreateManyUserInputEnvelope
+    connect?: MarketingConsentWhereUniqueInput | MarketingConsentWhereUniqueInput[]
   }
 
   export type OrderUncheckedCreateNestedManyWithoutUserInput = {
@@ -25468,28 +32627,39 @@ export namespace Prisma {
     connect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
   }
 
-  export type UserUpdateOneWithoutRefereesNestedInput = {
-    create?: XOR<UserCreateWithoutRefereesInput, UserUncheckedCreateWithoutRefereesInput>
-    connectOrCreate?: UserCreateOrConnectWithoutRefereesInput
-    upsert?: UserUpsertWithoutRefereesInput
-    disconnect?: UserWhereInput | boolean
-    delete?: UserWhereInput | boolean
-    connect?: UserWhereUniqueInput
-    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutRefereesInput, UserUpdateWithoutRefereesInput>, UserUncheckedUpdateWithoutRefereesInput>
+  export type SupportInquiryUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<SupportInquiryCreateWithoutUserInput, SupportInquiryUncheckedCreateWithoutUserInput> | SupportInquiryCreateWithoutUserInput[] | SupportInquiryUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SupportInquiryCreateOrConnectWithoutUserInput | SupportInquiryCreateOrConnectWithoutUserInput[]
+    createMany?: SupportInquiryCreateManyUserInputEnvelope
+    connect?: SupportInquiryWhereUniqueInput | SupportInquiryWhereUniqueInput[]
   }
 
-  export type UserUpdateManyWithoutReferrerNestedInput = {
+  export type UserUncheckedCreateNestedManyWithoutReferrerInput = {
     create?: XOR<UserCreateWithoutReferrerInput, UserUncheckedCreateWithoutReferrerInput> | UserCreateWithoutReferrerInput[] | UserUncheckedCreateWithoutReferrerInput[]
     connectOrCreate?: UserCreateOrConnectWithoutReferrerInput | UserCreateOrConnectWithoutReferrerInput[]
-    upsert?: UserUpsertWithWhereUniqueWithoutReferrerInput | UserUpsertWithWhereUniqueWithoutReferrerInput[]
     createMany?: UserCreateManyReferrerInputEnvelope
-    set?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    disconnect?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    delete?: UserWhereUniqueInput | UserWhereUniqueInput[]
     connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    update?: UserUpdateWithWhereUniqueWithoutReferrerInput | UserUpdateWithWhereUniqueWithoutReferrerInput[]
-    updateMany?: UserUpdateManyWithWhereWithoutReferrerInput | UserUpdateManyWithWhereWithoutReferrerInput[]
-    deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
+  }
+
+  export type UserPositionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<UserPositionCreateWithoutUserInput, UserPositionUncheckedCreateWithoutUserInput> | UserPositionCreateWithoutUserInput[] | UserPositionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserPositionCreateOrConnectWithoutUserInput | UserPositionCreateOrConnectWithoutUserInput[]
+    createMany?: UserPositionCreateManyUserInputEnvelope
+    connect?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
+  }
+
+  export type WithdrawDailyStatUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<WithdrawDailyStatCreateWithoutUserInput, WithdrawDailyStatUncheckedCreateWithoutUserInput> | WithdrawDailyStatCreateWithoutUserInput[] | WithdrawDailyStatUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: WithdrawDailyStatCreateOrConnectWithoutUserInput | WithdrawDailyStatCreateOrConnectWithoutUserInput[]
+    createMany?: WithdrawDailyStatCreateManyUserInputEnvelope
+    connect?: WithdrawDailyStatWhereUniqueInput | WithdrawDailyStatWhereUniqueInput[]
+  }
+
+  export type WithdrawRequestUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<WithdrawRequestCreateWithoutUserInput, WithdrawRequestUncheckedCreateWithoutUserInput> | WithdrawRequestCreateWithoutUserInput[] | WithdrawRequestUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: WithdrawRequestCreateOrConnectWithoutUserInput | WithdrawRequestCreateOrConnectWithoutUserInput[]
+    createMany?: WithdrawRequestCreateManyUserInputEnvelope
+    connect?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
   }
 
   export type BankAccountUpdateManyWithoutUserNestedInput = {
@@ -25504,20 +32674,6 @@ export namespace Prisma {
     update?: BankAccountUpdateWithWhereUniqueWithoutUserInput | BankAccountUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: BankAccountUpdateManyWithWhereWithoutUserInput | BankAccountUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: BankAccountScalarWhereInput | BankAccountScalarWhereInput[]
-  }
-
-  export type UserPositionUpdateManyWithoutUserNestedInput = {
-    create?: XOR<UserPositionCreateWithoutUserInput, UserPositionUncheckedCreateWithoutUserInput> | UserPositionCreateWithoutUserInput[] | UserPositionUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: UserPositionCreateOrConnectWithoutUserInput | UserPositionCreateOrConnectWithoutUserInput[]
-    upsert?: UserPositionUpsertWithWhereUniqueWithoutUserInput | UserPositionUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: UserPositionCreateManyUserInputEnvelope
-    set?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
-    disconnect?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
-    delete?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
-    connect?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
-    update?: UserPositionUpdateWithWhereUniqueWithoutUserInput | UserPositionUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: UserPositionUpdateManyWithWhereWithoutUserInput | UserPositionUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: UserPositionScalarWhereInput | UserPositionScalarWhereInput[]
   }
 
   export type HistoryUpdateManyWithoutUserNestedInput = {
@@ -25548,34 +32704,6 @@ export namespace Prisma {
     deleteMany?: InquiryScalarWhereInput | InquiryScalarWhereInput[]
   }
 
-  export type MarketingConsentUpdateManyWithoutUserNestedInput = {
-    create?: XOR<MarketingConsentCreateWithoutUserInput, MarketingConsentUncheckedCreateWithoutUserInput> | MarketingConsentCreateWithoutUserInput[] | MarketingConsentUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: MarketingConsentCreateOrConnectWithoutUserInput | MarketingConsentCreateOrConnectWithoutUserInput[]
-    upsert?: MarketingConsentUpsertWithWhereUniqueWithoutUserInput | MarketingConsentUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: MarketingConsentCreateManyUserInputEnvelope
-    set?: MarketingConsentWhereUniqueInput | MarketingConsentWhereUniqueInput[]
-    disconnect?: MarketingConsentWhereUniqueInput | MarketingConsentWhereUniqueInput[]
-    delete?: MarketingConsentWhereUniqueInput | MarketingConsentWhereUniqueInput[]
-    connect?: MarketingConsentWhereUniqueInput | MarketingConsentWhereUniqueInput[]
-    update?: MarketingConsentUpdateWithWhereUniqueWithoutUserInput | MarketingConsentUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: MarketingConsentUpdateManyWithWhereWithoutUserInput | MarketingConsentUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: MarketingConsentScalarWhereInput | MarketingConsentScalarWhereInput[]
-  }
-
-  export type SupportInquiryUpdateManyWithoutUserNestedInput = {
-    create?: XOR<SupportInquiryCreateWithoutUserInput, SupportInquiryUncheckedCreateWithoutUserInput> | SupportInquiryCreateWithoutUserInput[] | SupportInquiryUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: SupportInquiryCreateOrConnectWithoutUserInput | SupportInquiryCreateOrConnectWithoutUserInput[]
-    upsert?: SupportInquiryUpsertWithWhereUniqueWithoutUserInput | SupportInquiryUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: SupportInquiryCreateManyUserInputEnvelope
-    set?: SupportInquiryWhereUniqueInput | SupportInquiryWhereUniqueInput[]
-    disconnect?: SupportInquiryWhereUniqueInput | SupportInquiryWhereUniqueInput[]
-    delete?: SupportInquiryWhereUniqueInput | SupportInquiryWhereUniqueInput[]
-    connect?: SupportInquiryWhereUniqueInput | SupportInquiryWhereUniqueInput[]
-    update?: SupportInquiryUpdateWithWhereUniqueWithoutUserInput | SupportInquiryUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: SupportInquiryUpdateManyWithWhereWithoutUserInput | SupportInquiryUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: SupportInquiryScalarWhereInput | SupportInquiryScalarWhereInput[]
-  }
-
   export type InquiryAttachmentUpdateManyWithoutUploaderNestedInput = {
     create?: XOR<InquiryAttachmentCreateWithoutUploaderInput, InquiryAttachmentUncheckedCreateWithoutUploaderInput> | InquiryAttachmentCreateWithoutUploaderInput[] | InquiryAttachmentUncheckedCreateWithoutUploaderInput[]
     connectOrCreate?: InquiryAttachmentCreateOrConnectWithoutUploaderInput | InquiryAttachmentCreateOrConnectWithoutUploaderInput[]
@@ -25588,6 +32716,20 @@ export namespace Prisma {
     update?: InquiryAttachmentUpdateWithWhereUniqueWithoutUploaderInput | InquiryAttachmentUpdateWithWhereUniqueWithoutUploaderInput[]
     updateMany?: InquiryAttachmentUpdateManyWithWhereWithoutUploaderInput | InquiryAttachmentUpdateManyWithWhereWithoutUploaderInput[]
     deleteMany?: InquiryAttachmentScalarWhereInput | InquiryAttachmentScalarWhereInput[]
+  }
+
+  export type MarketingConsentUpdateManyWithoutUserNestedInput = {
+    create?: XOR<MarketingConsentCreateWithoutUserInput, MarketingConsentUncheckedCreateWithoutUserInput> | MarketingConsentCreateWithoutUserInput[] | MarketingConsentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MarketingConsentCreateOrConnectWithoutUserInput | MarketingConsentCreateOrConnectWithoutUserInput[]
+    upsert?: MarketingConsentUpsertWithWhereUniqueWithoutUserInput | MarketingConsentUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: MarketingConsentCreateManyUserInputEnvelope
+    set?: MarketingConsentWhereUniqueInput | MarketingConsentWhereUniqueInput[]
+    disconnect?: MarketingConsentWhereUniqueInput | MarketingConsentWhereUniqueInput[]
+    delete?: MarketingConsentWhereUniqueInput | MarketingConsentWhereUniqueInput[]
+    connect?: MarketingConsentWhereUniqueInput | MarketingConsentWhereUniqueInput[]
+    update?: MarketingConsentUpdateWithWhereUniqueWithoutUserInput | MarketingConsentUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: MarketingConsentUpdateManyWithWhereWithoutUserInput | MarketingConsentUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: MarketingConsentScalarWhereInput | MarketingConsentScalarWhereInput[]
   }
 
   export type OrderUpdateManyWithoutUserNestedInput = {
@@ -25604,7 +32746,31 @@ export namespace Prisma {
     deleteMany?: OrderScalarWhereInput | OrderScalarWhereInput[]
   }
 
-  export type UserUncheckedUpdateManyWithoutReferrerNestedInput = {
+  export type SupportInquiryUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SupportInquiryCreateWithoutUserInput, SupportInquiryUncheckedCreateWithoutUserInput> | SupportInquiryCreateWithoutUserInput[] | SupportInquiryUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SupportInquiryCreateOrConnectWithoutUserInput | SupportInquiryCreateOrConnectWithoutUserInput[]
+    upsert?: SupportInquiryUpsertWithWhereUniqueWithoutUserInput | SupportInquiryUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SupportInquiryCreateManyUserInputEnvelope
+    set?: SupportInquiryWhereUniqueInput | SupportInquiryWhereUniqueInput[]
+    disconnect?: SupportInquiryWhereUniqueInput | SupportInquiryWhereUniqueInput[]
+    delete?: SupportInquiryWhereUniqueInput | SupportInquiryWhereUniqueInput[]
+    connect?: SupportInquiryWhereUniqueInput | SupportInquiryWhereUniqueInput[]
+    update?: SupportInquiryUpdateWithWhereUniqueWithoutUserInput | SupportInquiryUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SupportInquiryUpdateManyWithWhereWithoutUserInput | SupportInquiryUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SupportInquiryScalarWhereInput | SupportInquiryScalarWhereInput[]
+  }
+
+  export type UserUpdateOneWithoutRefereesNestedInput = {
+    create?: XOR<UserCreateWithoutRefereesInput, UserUncheckedCreateWithoutRefereesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutRefereesInput
+    upsert?: UserUpsertWithoutRefereesInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutRefereesInput, UserUpdateWithoutRefereesInput>, UserUncheckedUpdateWithoutRefereesInput>
+  }
+
+  export type UserUpdateManyWithoutReferrerNestedInput = {
     create?: XOR<UserCreateWithoutReferrerInput, UserUncheckedCreateWithoutReferrerInput> | UserCreateWithoutReferrerInput[] | UserUncheckedCreateWithoutReferrerInput[]
     connectOrCreate?: UserCreateOrConnectWithoutReferrerInput | UserCreateOrConnectWithoutReferrerInput[]
     upsert?: UserUpsertWithWhereUniqueWithoutReferrerInput | UserUpsertWithWhereUniqueWithoutReferrerInput[]
@@ -25616,6 +32782,48 @@ export namespace Prisma {
     update?: UserUpdateWithWhereUniqueWithoutReferrerInput | UserUpdateWithWhereUniqueWithoutReferrerInput[]
     updateMany?: UserUpdateManyWithWhereWithoutReferrerInput | UserUpdateManyWithWhereWithoutReferrerInput[]
     deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
+  }
+
+  export type UserPositionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<UserPositionCreateWithoutUserInput, UserPositionUncheckedCreateWithoutUserInput> | UserPositionCreateWithoutUserInput[] | UserPositionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserPositionCreateOrConnectWithoutUserInput | UserPositionCreateOrConnectWithoutUserInput[]
+    upsert?: UserPositionUpsertWithWhereUniqueWithoutUserInput | UserPositionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: UserPositionCreateManyUserInputEnvelope
+    set?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
+    disconnect?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
+    delete?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
+    connect?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
+    update?: UserPositionUpdateWithWhereUniqueWithoutUserInput | UserPositionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: UserPositionUpdateManyWithWhereWithoutUserInput | UserPositionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: UserPositionScalarWhereInput | UserPositionScalarWhereInput[]
+  }
+
+  export type WithdrawDailyStatUpdateManyWithoutUserNestedInput = {
+    create?: XOR<WithdrawDailyStatCreateWithoutUserInput, WithdrawDailyStatUncheckedCreateWithoutUserInput> | WithdrawDailyStatCreateWithoutUserInput[] | WithdrawDailyStatUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: WithdrawDailyStatCreateOrConnectWithoutUserInput | WithdrawDailyStatCreateOrConnectWithoutUserInput[]
+    upsert?: WithdrawDailyStatUpsertWithWhereUniqueWithoutUserInput | WithdrawDailyStatUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: WithdrawDailyStatCreateManyUserInputEnvelope
+    set?: WithdrawDailyStatWhereUniqueInput | WithdrawDailyStatWhereUniqueInput[]
+    disconnect?: WithdrawDailyStatWhereUniqueInput | WithdrawDailyStatWhereUniqueInput[]
+    delete?: WithdrawDailyStatWhereUniqueInput | WithdrawDailyStatWhereUniqueInput[]
+    connect?: WithdrawDailyStatWhereUniqueInput | WithdrawDailyStatWhereUniqueInput[]
+    update?: WithdrawDailyStatUpdateWithWhereUniqueWithoutUserInput | WithdrawDailyStatUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: WithdrawDailyStatUpdateManyWithWhereWithoutUserInput | WithdrawDailyStatUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: WithdrawDailyStatScalarWhereInput | WithdrawDailyStatScalarWhereInput[]
+  }
+
+  export type WithdrawRequestUpdateManyWithoutUserNestedInput = {
+    create?: XOR<WithdrawRequestCreateWithoutUserInput, WithdrawRequestUncheckedCreateWithoutUserInput> | WithdrawRequestCreateWithoutUserInput[] | WithdrawRequestUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: WithdrawRequestCreateOrConnectWithoutUserInput | WithdrawRequestCreateOrConnectWithoutUserInput[]
+    upsert?: WithdrawRequestUpsertWithWhereUniqueWithoutUserInput | WithdrawRequestUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: WithdrawRequestCreateManyUserInputEnvelope
+    set?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    disconnect?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    delete?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    connect?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    update?: WithdrawRequestUpdateWithWhereUniqueWithoutUserInput | WithdrawRequestUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: WithdrawRequestUpdateManyWithWhereWithoutUserInput | WithdrawRequestUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: WithdrawRequestScalarWhereInput | WithdrawRequestScalarWhereInput[]
   }
 
   export type BankAccountUncheckedUpdateManyWithoutUserNestedInput = {
@@ -25630,20 +32838,6 @@ export namespace Prisma {
     update?: BankAccountUpdateWithWhereUniqueWithoutUserInput | BankAccountUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: BankAccountUpdateManyWithWhereWithoutUserInput | BankAccountUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: BankAccountScalarWhereInput | BankAccountScalarWhereInput[]
-  }
-
-  export type UserPositionUncheckedUpdateManyWithoutUserNestedInput = {
-    create?: XOR<UserPositionCreateWithoutUserInput, UserPositionUncheckedCreateWithoutUserInput> | UserPositionCreateWithoutUserInput[] | UserPositionUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: UserPositionCreateOrConnectWithoutUserInput | UserPositionCreateOrConnectWithoutUserInput[]
-    upsert?: UserPositionUpsertWithWhereUniqueWithoutUserInput | UserPositionUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: UserPositionCreateManyUserInputEnvelope
-    set?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
-    disconnect?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
-    delete?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
-    connect?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
-    update?: UserPositionUpdateWithWhereUniqueWithoutUserInput | UserPositionUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: UserPositionUpdateManyWithWhereWithoutUserInput | UserPositionUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: UserPositionScalarWhereInput | UserPositionScalarWhereInput[]
   }
 
   export type HistoryUncheckedUpdateManyWithoutUserNestedInput = {
@@ -25674,34 +32868,6 @@ export namespace Prisma {
     deleteMany?: InquiryScalarWhereInput | InquiryScalarWhereInput[]
   }
 
-  export type MarketingConsentUncheckedUpdateManyWithoutUserNestedInput = {
-    create?: XOR<MarketingConsentCreateWithoutUserInput, MarketingConsentUncheckedCreateWithoutUserInput> | MarketingConsentCreateWithoutUserInput[] | MarketingConsentUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: MarketingConsentCreateOrConnectWithoutUserInput | MarketingConsentCreateOrConnectWithoutUserInput[]
-    upsert?: MarketingConsentUpsertWithWhereUniqueWithoutUserInput | MarketingConsentUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: MarketingConsentCreateManyUserInputEnvelope
-    set?: MarketingConsentWhereUniqueInput | MarketingConsentWhereUniqueInput[]
-    disconnect?: MarketingConsentWhereUniqueInput | MarketingConsentWhereUniqueInput[]
-    delete?: MarketingConsentWhereUniqueInput | MarketingConsentWhereUniqueInput[]
-    connect?: MarketingConsentWhereUniqueInput | MarketingConsentWhereUniqueInput[]
-    update?: MarketingConsentUpdateWithWhereUniqueWithoutUserInput | MarketingConsentUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: MarketingConsentUpdateManyWithWhereWithoutUserInput | MarketingConsentUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: MarketingConsentScalarWhereInput | MarketingConsentScalarWhereInput[]
-  }
-
-  export type SupportInquiryUncheckedUpdateManyWithoutUserNestedInput = {
-    create?: XOR<SupportInquiryCreateWithoutUserInput, SupportInquiryUncheckedCreateWithoutUserInput> | SupportInquiryCreateWithoutUserInput[] | SupportInquiryUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: SupportInquiryCreateOrConnectWithoutUserInput | SupportInquiryCreateOrConnectWithoutUserInput[]
-    upsert?: SupportInquiryUpsertWithWhereUniqueWithoutUserInput | SupportInquiryUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: SupportInquiryCreateManyUserInputEnvelope
-    set?: SupportInquiryWhereUniqueInput | SupportInquiryWhereUniqueInput[]
-    disconnect?: SupportInquiryWhereUniqueInput | SupportInquiryWhereUniqueInput[]
-    delete?: SupportInquiryWhereUniqueInput | SupportInquiryWhereUniqueInput[]
-    connect?: SupportInquiryWhereUniqueInput | SupportInquiryWhereUniqueInput[]
-    update?: SupportInquiryUpdateWithWhereUniqueWithoutUserInput | SupportInquiryUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: SupportInquiryUpdateManyWithWhereWithoutUserInput | SupportInquiryUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: SupportInquiryScalarWhereInput | SupportInquiryScalarWhereInput[]
-  }
-
   export type InquiryAttachmentUncheckedUpdateManyWithoutUploaderNestedInput = {
     create?: XOR<InquiryAttachmentCreateWithoutUploaderInput, InquiryAttachmentUncheckedCreateWithoutUploaderInput> | InquiryAttachmentCreateWithoutUploaderInput[] | InquiryAttachmentUncheckedCreateWithoutUploaderInput[]
     connectOrCreate?: InquiryAttachmentCreateOrConnectWithoutUploaderInput | InquiryAttachmentCreateOrConnectWithoutUploaderInput[]
@@ -25714,6 +32880,20 @@ export namespace Prisma {
     update?: InquiryAttachmentUpdateWithWhereUniqueWithoutUploaderInput | InquiryAttachmentUpdateWithWhereUniqueWithoutUploaderInput[]
     updateMany?: InquiryAttachmentUpdateManyWithWhereWithoutUploaderInput | InquiryAttachmentUpdateManyWithWhereWithoutUploaderInput[]
     deleteMany?: InquiryAttachmentScalarWhereInput | InquiryAttachmentScalarWhereInput[]
+  }
+
+  export type MarketingConsentUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<MarketingConsentCreateWithoutUserInput, MarketingConsentUncheckedCreateWithoutUserInput> | MarketingConsentCreateWithoutUserInput[] | MarketingConsentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MarketingConsentCreateOrConnectWithoutUserInput | MarketingConsentCreateOrConnectWithoutUserInput[]
+    upsert?: MarketingConsentUpsertWithWhereUniqueWithoutUserInput | MarketingConsentUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: MarketingConsentCreateManyUserInputEnvelope
+    set?: MarketingConsentWhereUniqueInput | MarketingConsentWhereUniqueInput[]
+    disconnect?: MarketingConsentWhereUniqueInput | MarketingConsentWhereUniqueInput[]
+    delete?: MarketingConsentWhereUniqueInput | MarketingConsentWhereUniqueInput[]
+    connect?: MarketingConsentWhereUniqueInput | MarketingConsentWhereUniqueInput[]
+    update?: MarketingConsentUpdateWithWhereUniqueWithoutUserInput | MarketingConsentUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: MarketingConsentUpdateManyWithWhereWithoutUserInput | MarketingConsentUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: MarketingConsentScalarWhereInput | MarketingConsentScalarWhereInput[]
   }
 
   export type OrderUncheckedUpdateManyWithoutUserNestedInput = {
@@ -25730,16 +32910,126 @@ export namespace Prisma {
     deleteMany?: OrderScalarWhereInput | OrderScalarWhereInput[]
   }
 
-  export type UserCreateNestedOneWithoutPositionsInput = {
-    create?: XOR<UserCreateWithoutPositionsInput, UserUncheckedCreateWithoutPositionsInput>
-    connectOrCreate?: UserCreateOrConnectWithoutPositionsInput
-    connect?: UserWhereUniqueInput
+  export type SupportInquiryUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SupportInquiryCreateWithoutUserInput, SupportInquiryUncheckedCreateWithoutUserInput> | SupportInquiryCreateWithoutUserInput[] | SupportInquiryUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SupportInquiryCreateOrConnectWithoutUserInput | SupportInquiryCreateOrConnectWithoutUserInput[]
+    upsert?: SupportInquiryUpsertWithWhereUniqueWithoutUserInput | SupportInquiryUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SupportInquiryCreateManyUserInputEnvelope
+    set?: SupportInquiryWhereUniqueInput | SupportInquiryWhereUniqueInput[]
+    disconnect?: SupportInquiryWhereUniqueInput | SupportInquiryWhereUniqueInput[]
+    delete?: SupportInquiryWhereUniqueInput | SupportInquiryWhereUniqueInput[]
+    connect?: SupportInquiryWhereUniqueInput | SupportInquiryWhereUniqueInput[]
+    update?: SupportInquiryUpdateWithWhereUniqueWithoutUserInput | SupportInquiryUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SupportInquiryUpdateManyWithWhereWithoutUserInput | SupportInquiryUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SupportInquiryScalarWhereInput | SupportInquiryScalarWhereInput[]
+  }
+
+  export type UserUncheckedUpdateManyWithoutReferrerNestedInput = {
+    create?: XOR<UserCreateWithoutReferrerInput, UserUncheckedCreateWithoutReferrerInput> | UserCreateWithoutReferrerInput[] | UserUncheckedCreateWithoutReferrerInput[]
+    connectOrCreate?: UserCreateOrConnectWithoutReferrerInput | UserCreateOrConnectWithoutReferrerInput[]
+    upsert?: UserUpsertWithWhereUniqueWithoutReferrerInput | UserUpsertWithWhereUniqueWithoutReferrerInput[]
+    createMany?: UserCreateManyReferrerInputEnvelope
+    set?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    disconnect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    delete?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    update?: UserUpdateWithWhereUniqueWithoutReferrerInput | UserUpdateWithWhereUniqueWithoutReferrerInput[]
+    updateMany?: UserUpdateManyWithWhereWithoutReferrerInput | UserUpdateManyWithWhereWithoutReferrerInput[]
+    deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
+  }
+
+  export type UserPositionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<UserPositionCreateWithoutUserInput, UserPositionUncheckedCreateWithoutUserInput> | UserPositionCreateWithoutUserInput[] | UserPositionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserPositionCreateOrConnectWithoutUserInput | UserPositionCreateOrConnectWithoutUserInput[]
+    upsert?: UserPositionUpsertWithWhereUniqueWithoutUserInput | UserPositionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: UserPositionCreateManyUserInputEnvelope
+    set?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
+    disconnect?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
+    delete?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
+    connect?: UserPositionWhereUniqueInput | UserPositionWhereUniqueInput[]
+    update?: UserPositionUpdateWithWhereUniqueWithoutUserInput | UserPositionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: UserPositionUpdateManyWithWhereWithoutUserInput | UserPositionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: UserPositionScalarWhereInput | UserPositionScalarWhereInput[]
+  }
+
+  export type WithdrawDailyStatUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<WithdrawDailyStatCreateWithoutUserInput, WithdrawDailyStatUncheckedCreateWithoutUserInput> | WithdrawDailyStatCreateWithoutUserInput[] | WithdrawDailyStatUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: WithdrawDailyStatCreateOrConnectWithoutUserInput | WithdrawDailyStatCreateOrConnectWithoutUserInput[]
+    upsert?: WithdrawDailyStatUpsertWithWhereUniqueWithoutUserInput | WithdrawDailyStatUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: WithdrawDailyStatCreateManyUserInputEnvelope
+    set?: WithdrawDailyStatWhereUniqueInput | WithdrawDailyStatWhereUniqueInput[]
+    disconnect?: WithdrawDailyStatWhereUniqueInput | WithdrawDailyStatWhereUniqueInput[]
+    delete?: WithdrawDailyStatWhereUniqueInput | WithdrawDailyStatWhereUniqueInput[]
+    connect?: WithdrawDailyStatWhereUniqueInput | WithdrawDailyStatWhereUniqueInput[]
+    update?: WithdrawDailyStatUpdateWithWhereUniqueWithoutUserInput | WithdrawDailyStatUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: WithdrawDailyStatUpdateManyWithWhereWithoutUserInput | WithdrawDailyStatUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: WithdrawDailyStatScalarWhereInput | WithdrawDailyStatScalarWhereInput[]
+  }
+
+  export type WithdrawRequestUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<WithdrawRequestCreateWithoutUserInput, WithdrawRequestUncheckedCreateWithoutUserInput> | WithdrawRequestCreateWithoutUserInput[] | WithdrawRequestUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: WithdrawRequestCreateOrConnectWithoutUserInput | WithdrawRequestCreateOrConnectWithoutUserInput[]
+    upsert?: WithdrawRequestUpsertWithWhereUniqueWithoutUserInput | WithdrawRequestUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: WithdrawRequestCreateManyUserInputEnvelope
+    set?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    disconnect?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    delete?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    connect?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    update?: WithdrawRequestUpdateWithWhereUniqueWithoutUserInput | WithdrawRequestUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: WithdrawRequestUpdateManyWithWhereWithoutUserInput | WithdrawRequestUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: WithdrawRequestScalarWhereInput | WithdrawRequestScalarWhereInput[]
   }
 
   export type ProductCreateNestedOneWithoutPositionsInput = {
     create?: XOR<ProductCreateWithoutPositionsInput, ProductUncheckedCreateWithoutPositionsInput>
     connectOrCreate?: ProductCreateOrConnectWithoutPositionsInput
     connect?: ProductWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutPositionsInput = {
+    create?: XOR<UserCreateWithoutPositionsInput, UserUncheckedCreateWithoutPositionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPositionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type WithdrawRequestCreateNestedManyWithoutPositionInput = {
+    create?: XOR<WithdrawRequestCreateWithoutPositionInput, WithdrawRequestUncheckedCreateWithoutPositionInput> | WithdrawRequestCreateWithoutPositionInput[] | WithdrawRequestUncheckedCreateWithoutPositionInput[]
+    connectOrCreate?: WithdrawRequestCreateOrConnectWithoutPositionInput | WithdrawRequestCreateOrConnectWithoutPositionInput[]
+    createMany?: WithdrawRequestCreateManyPositionInputEnvelope
+    connect?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+  }
+
+  export type HistoryCreateNestedManyWithoutPositionInput = {
+    create?: XOR<HistoryCreateWithoutPositionInput, HistoryUncheckedCreateWithoutPositionInput> | HistoryCreateWithoutPositionInput[] | HistoryUncheckedCreateWithoutPositionInput[]
+    connectOrCreate?: HistoryCreateOrConnectWithoutPositionInput | HistoryCreateOrConnectWithoutPositionInput[]
+    createMany?: HistoryCreateManyPositionInputEnvelope
+    connect?: HistoryWhereUniqueInput | HistoryWhereUniqueInput[]
+  }
+
+  export type WithdrawRequestUncheckedCreateNestedManyWithoutPositionInput = {
+    create?: XOR<WithdrawRequestCreateWithoutPositionInput, WithdrawRequestUncheckedCreateWithoutPositionInput> | WithdrawRequestCreateWithoutPositionInput[] | WithdrawRequestUncheckedCreateWithoutPositionInput[]
+    connectOrCreate?: WithdrawRequestCreateOrConnectWithoutPositionInput | WithdrawRequestCreateOrConnectWithoutPositionInput[]
+    createMany?: WithdrawRequestCreateManyPositionInputEnvelope
+    connect?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+  }
+
+  export type HistoryUncheckedCreateNestedManyWithoutPositionInput = {
+    create?: XOR<HistoryCreateWithoutPositionInput, HistoryUncheckedCreateWithoutPositionInput> | HistoryCreateWithoutPositionInput[] | HistoryUncheckedCreateWithoutPositionInput[]
+    connectOrCreate?: HistoryCreateOrConnectWithoutPositionInput | HistoryCreateOrConnectWithoutPositionInput[]
+    createMany?: HistoryCreateManyPositionInputEnvelope
+    connect?: HistoryWhereUniqueInput | HistoryWhereUniqueInput[]
+  }
+
+  export type EnumPositionStatusFieldUpdateOperationsInput = {
+    set?: $Enums.PositionStatus
+  }
+
+  export type ProductUpdateOneRequiredWithoutPositionsNestedInput = {
+    create?: XOR<ProductCreateWithoutPositionsInput, ProductUncheckedCreateWithoutPositionsInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutPositionsInput
+    upsert?: ProductUpsertWithoutPositionsInput
+    connect?: ProductWhereUniqueInput
+    update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutPositionsInput, ProductUpdateWithoutPositionsInput>, ProductUncheckedUpdateWithoutPositionsInput>
   }
 
   export type UserUpdateOneRequiredWithoutPositionsNestedInput = {
@@ -25750,12 +33040,120 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPositionsInput, UserUpdateWithoutPositionsInput>, UserUncheckedUpdateWithoutPositionsInput>
   }
 
-  export type ProductUpdateOneRequiredWithoutPositionsNestedInput = {
-    create?: XOR<ProductCreateWithoutPositionsInput, ProductUncheckedCreateWithoutPositionsInput>
-    connectOrCreate?: ProductCreateOrConnectWithoutPositionsInput
-    upsert?: ProductUpsertWithoutPositionsInput
+  export type WithdrawRequestUpdateManyWithoutPositionNestedInput = {
+    create?: XOR<WithdrawRequestCreateWithoutPositionInput, WithdrawRequestUncheckedCreateWithoutPositionInput> | WithdrawRequestCreateWithoutPositionInput[] | WithdrawRequestUncheckedCreateWithoutPositionInput[]
+    connectOrCreate?: WithdrawRequestCreateOrConnectWithoutPositionInput | WithdrawRequestCreateOrConnectWithoutPositionInput[]
+    upsert?: WithdrawRequestUpsertWithWhereUniqueWithoutPositionInput | WithdrawRequestUpsertWithWhereUniqueWithoutPositionInput[]
+    createMany?: WithdrawRequestCreateManyPositionInputEnvelope
+    set?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    disconnect?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    delete?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    connect?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    update?: WithdrawRequestUpdateWithWhereUniqueWithoutPositionInput | WithdrawRequestUpdateWithWhereUniqueWithoutPositionInput[]
+    updateMany?: WithdrawRequestUpdateManyWithWhereWithoutPositionInput | WithdrawRequestUpdateManyWithWhereWithoutPositionInput[]
+    deleteMany?: WithdrawRequestScalarWhereInput | WithdrawRequestScalarWhereInput[]
+  }
+
+  export type HistoryUpdateManyWithoutPositionNestedInput = {
+    create?: XOR<HistoryCreateWithoutPositionInput, HistoryUncheckedCreateWithoutPositionInput> | HistoryCreateWithoutPositionInput[] | HistoryUncheckedCreateWithoutPositionInput[]
+    connectOrCreate?: HistoryCreateOrConnectWithoutPositionInput | HistoryCreateOrConnectWithoutPositionInput[]
+    upsert?: HistoryUpsertWithWhereUniqueWithoutPositionInput | HistoryUpsertWithWhereUniqueWithoutPositionInput[]
+    createMany?: HistoryCreateManyPositionInputEnvelope
+    set?: HistoryWhereUniqueInput | HistoryWhereUniqueInput[]
+    disconnect?: HistoryWhereUniqueInput | HistoryWhereUniqueInput[]
+    delete?: HistoryWhereUniqueInput | HistoryWhereUniqueInput[]
+    connect?: HistoryWhereUniqueInput | HistoryWhereUniqueInput[]
+    update?: HistoryUpdateWithWhereUniqueWithoutPositionInput | HistoryUpdateWithWhereUniqueWithoutPositionInput[]
+    updateMany?: HistoryUpdateManyWithWhereWithoutPositionInput | HistoryUpdateManyWithWhereWithoutPositionInput[]
+    deleteMany?: HistoryScalarWhereInput | HistoryScalarWhereInput[]
+  }
+
+  export type WithdrawRequestUncheckedUpdateManyWithoutPositionNestedInput = {
+    create?: XOR<WithdrawRequestCreateWithoutPositionInput, WithdrawRequestUncheckedCreateWithoutPositionInput> | WithdrawRequestCreateWithoutPositionInput[] | WithdrawRequestUncheckedCreateWithoutPositionInput[]
+    connectOrCreate?: WithdrawRequestCreateOrConnectWithoutPositionInput | WithdrawRequestCreateOrConnectWithoutPositionInput[]
+    upsert?: WithdrawRequestUpsertWithWhereUniqueWithoutPositionInput | WithdrawRequestUpsertWithWhereUniqueWithoutPositionInput[]
+    createMany?: WithdrawRequestCreateManyPositionInputEnvelope
+    set?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    disconnect?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    delete?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    connect?: WithdrawRequestWhereUniqueInput | WithdrawRequestWhereUniqueInput[]
+    update?: WithdrawRequestUpdateWithWhereUniqueWithoutPositionInput | WithdrawRequestUpdateWithWhereUniqueWithoutPositionInput[]
+    updateMany?: WithdrawRequestUpdateManyWithWhereWithoutPositionInput | WithdrawRequestUpdateManyWithWhereWithoutPositionInput[]
+    deleteMany?: WithdrawRequestScalarWhereInput | WithdrawRequestScalarWhereInput[]
+  }
+
+  export type HistoryUncheckedUpdateManyWithoutPositionNestedInput = {
+    create?: XOR<HistoryCreateWithoutPositionInput, HistoryUncheckedCreateWithoutPositionInput> | HistoryCreateWithoutPositionInput[] | HistoryUncheckedCreateWithoutPositionInput[]
+    connectOrCreate?: HistoryCreateOrConnectWithoutPositionInput | HistoryCreateOrConnectWithoutPositionInput[]
+    upsert?: HistoryUpsertWithWhereUniqueWithoutPositionInput | HistoryUpsertWithWhereUniqueWithoutPositionInput[]
+    createMany?: HistoryCreateManyPositionInputEnvelope
+    set?: HistoryWhereUniqueInput | HistoryWhereUniqueInput[]
+    disconnect?: HistoryWhereUniqueInput | HistoryWhereUniqueInput[]
+    delete?: HistoryWhereUniqueInput | HistoryWhereUniqueInput[]
+    connect?: HistoryWhereUniqueInput | HistoryWhereUniqueInput[]
+    update?: HistoryUpdateWithWhereUniqueWithoutPositionInput | HistoryUpdateWithWhereUniqueWithoutPositionInput[]
+    updateMany?: HistoryUpdateManyWithWhereWithoutPositionInput | HistoryUpdateManyWithWhereWithoutPositionInput[]
+    deleteMany?: HistoryScalarWhereInput | HistoryScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutWithdrawDailyStatsInput = {
+    create?: XOR<UserCreateWithoutWithdrawDailyStatsInput, UserUncheckedCreateWithoutWithdrawDailyStatsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutWithdrawDailyStatsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutWithdrawDailyStatsNestedInput = {
+    create?: XOR<UserCreateWithoutWithdrawDailyStatsInput, UserUncheckedCreateWithoutWithdrawDailyStatsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutWithdrawDailyStatsInput
+    upsert?: UserUpsertWithoutWithdrawDailyStatsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutWithdrawDailyStatsInput, UserUpdateWithoutWithdrawDailyStatsInput>, UserUncheckedUpdateWithoutWithdrawDailyStatsInput>
+  }
+
+  export type UserCreateNestedOneWithoutWithdrawRequestsInput = {
+    create?: XOR<UserCreateWithoutWithdrawRequestsInput, UserUncheckedCreateWithoutWithdrawRequestsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutWithdrawRequestsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ProductCreateNestedOneWithoutWithdrawRequestsInput = {
+    create?: XOR<ProductCreateWithoutWithdrawRequestsInput, ProductUncheckedCreateWithoutWithdrawRequestsInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutWithdrawRequestsInput
     connect?: ProductWhereUniqueInput
-    update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutPositionsInput, ProductUpdateWithoutPositionsInput>, ProductUncheckedUpdateWithoutPositionsInput>
+  }
+
+  export type UserPositionCreateNestedOneWithoutWithdrawRequestsInput = {
+    create?: XOR<UserPositionCreateWithoutWithdrawRequestsInput, UserPositionUncheckedCreateWithoutWithdrawRequestsInput>
+    connectOrCreate?: UserPositionCreateOrConnectWithoutWithdrawRequestsInput
+    connect?: UserPositionWhereUniqueInput
+  }
+
+  export type EnumWithdrawStatusFieldUpdateOperationsInput = {
+    set?: $Enums.WithdrawStatus
+  }
+
+  export type UserUpdateOneRequiredWithoutWithdrawRequestsNestedInput = {
+    create?: XOR<UserCreateWithoutWithdrawRequestsInput, UserUncheckedCreateWithoutWithdrawRequestsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutWithdrawRequestsInput
+    upsert?: UserUpsertWithoutWithdrawRequestsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutWithdrawRequestsInput, UserUpdateWithoutWithdrawRequestsInput>, UserUncheckedUpdateWithoutWithdrawRequestsInput>
+  }
+
+  export type ProductUpdateOneRequiredWithoutWithdrawRequestsNestedInput = {
+    create?: XOR<ProductCreateWithoutWithdrawRequestsInput, ProductUncheckedCreateWithoutWithdrawRequestsInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutWithdrawRequestsInput
+    upsert?: ProductUpsertWithoutWithdrawRequestsInput
+    connect?: ProductWhereUniqueInput
+    update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutWithdrawRequestsInput, ProductUpdateWithoutWithdrawRequestsInput>, ProductUncheckedUpdateWithoutWithdrawRequestsInput>
+  }
+
+  export type UserPositionUpdateOneRequiredWithoutWithdrawRequestsNestedInput = {
+    create?: XOR<UserPositionCreateWithoutWithdrawRequestsInput, UserPositionUncheckedCreateWithoutWithdrawRequestsInput>
+    connectOrCreate?: UserPositionCreateOrConnectWithoutWithdrawRequestsInput
+    upsert?: UserPositionUpsertWithoutWithdrawRequestsInput
+    connect?: UserPositionWhereUniqueInput
+    update?: XOR<XOR<UserPositionUpdateToOneWithWhereWithoutWithdrawRequestsInput, UserPositionUpdateWithoutWithdrawRequestsInput>, UserPositionUncheckedUpdateWithoutWithdrawRequestsInput>
   }
 
   export type NestedUuidFilter<$PrismaModel = never> = {
@@ -26256,6 +33654,40 @@ export namespace Prisma {
     not?: NestedFloatFilter<$PrismaModel> | number
   }
 
+  export type NestedEnumPositionStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.PositionStatus | EnumPositionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PositionStatus[] | ListEnumPositionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PositionStatus[] | ListEnumPositionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPositionStatusFilter<$PrismaModel> | $Enums.PositionStatus
+  }
+
+  export type NestedEnumPositionStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PositionStatus | EnumPositionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PositionStatus[] | ListEnumPositionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PositionStatus[] | ListEnumPositionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPositionStatusWithAggregatesFilter<$PrismaModel> | $Enums.PositionStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPositionStatusFilter<$PrismaModel>
+    _max?: NestedEnumPositionStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumWithdrawStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.WithdrawStatus | EnumWithdrawStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.WithdrawStatus[] | ListEnumWithdrawStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WithdrawStatus[] | ListEnumWithdrawStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumWithdrawStatusFilter<$PrismaModel> | $Enums.WithdrawStatus
+  }
+
+  export type NestedEnumWithdrawStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WithdrawStatus | EnumWithdrawStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.WithdrawStatus[] | ListEnumWithdrawStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WithdrawStatus[] | ListEnumWithdrawStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumWithdrawStatusWithAggregatesFilter<$PrismaModel> | $Enums.WithdrawStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWithdrawStatusFilter<$PrismaModel>
+    _max?: NestedEnumWithdrawStatusFilter<$PrismaModel>
+  }
+
   export type UserCreateWithoutBankAccountsInput = {
     id?: string
     createdAt?: Date | string
@@ -26274,15 +33706,17 @@ export namespace Prisma {
     postcode?: string | null
     referralCode: string
     deletedAt?: Date | string | null
+    histories?: HistoryCreateNestedManyWithoutUserInput
+    inquiries?: InquiryCreateNestedManyWithoutUserInput
+    InquiryAttachment?: InquiryAttachmentCreateNestedManyWithoutUploaderInput
+    marketingConsents?: MarketingConsentCreateNestedManyWithoutUserInput
+    Order?: OrderCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryCreateNestedManyWithoutUserInput
     referrer?: UserCreateNestedOneWithoutRefereesInput
     referees?: UserCreateNestedManyWithoutReferrerInput
     positions?: UserPositionCreateNestedManyWithoutUserInput
-    histories?: HistoryCreateNestedManyWithoutUserInput
-    inquiries?: InquiryCreateNestedManyWithoutUserInput
-    marketingConsents?: MarketingConsentCreateNestedManyWithoutUserInput
-    SupportInquiry?: SupportInquiryCreateNestedManyWithoutUserInput
-    InquiryAttachment?: InquiryAttachmentCreateNestedManyWithoutUploaderInput
-    Order?: OrderCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutBankAccountsInput = {
@@ -26304,14 +33738,16 @@ export namespace Prisma {
     referralCode: string
     referrerId?: string | null
     deletedAt?: Date | string | null
-    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
-    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
     histories?: HistoryUncheckedCreateNestedManyWithoutUserInput
     inquiries?: InquiryUncheckedCreateNestedManyWithoutUserInput
-    marketingConsents?: MarketingConsentUncheckedCreateNestedManyWithoutUserInput
-    SupportInquiry?: SupportInquiryUncheckedCreateNestedManyWithoutUserInput
     InquiryAttachment?: InquiryAttachmentUncheckedCreateNestedManyWithoutUploaderInput
+    marketingConsents?: MarketingConsentUncheckedCreateNestedManyWithoutUserInput
     Order?: OrderUncheckedCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryUncheckedCreateNestedManyWithoutUserInput
+    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
+    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutBankAccountsInput = {
@@ -26348,15 +33784,17 @@ export namespace Prisma {
     postcode?: NullableStringFieldUpdateOperationsInput | string | null
     referralCode?: StringFieldUpdateOperationsInput | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    histories?: HistoryUpdateManyWithoutUserNestedInput
+    inquiries?: InquiryUpdateManyWithoutUserNestedInput
+    InquiryAttachment?: InquiryAttachmentUpdateManyWithoutUploaderNestedInput
+    marketingConsents?: MarketingConsentUpdateManyWithoutUserNestedInput
+    Order?: OrderUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUpdateManyWithoutUserNestedInput
     referrer?: UserUpdateOneWithoutRefereesNestedInput
     referees?: UserUpdateManyWithoutReferrerNestedInput
     positions?: UserPositionUpdateManyWithoutUserNestedInput
-    histories?: HistoryUpdateManyWithoutUserNestedInput
-    inquiries?: InquiryUpdateManyWithoutUserNestedInput
-    marketingConsents?: MarketingConsentUpdateManyWithoutUserNestedInput
-    SupportInquiry?: SupportInquiryUpdateManyWithoutUserNestedInput
-    InquiryAttachment?: InquiryAttachmentUpdateManyWithoutUploaderNestedInput
-    Order?: OrderUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutBankAccountsInput = {
@@ -26378,14 +33816,67 @@ export namespace Prisma {
     referralCode?: StringFieldUpdateOperationsInput | string
     referrerId?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
-    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
     histories?: HistoryUncheckedUpdateManyWithoutUserNestedInput
     inquiries?: InquiryUncheckedUpdateManyWithoutUserNestedInput
-    marketingConsents?: MarketingConsentUncheckedUpdateManyWithoutUserNestedInput
-    SupportInquiry?: SupportInquiryUncheckedUpdateManyWithoutUserNestedInput
     InquiryAttachment?: InquiryAttachmentUncheckedUpdateManyWithoutUploaderNestedInput
+    marketingConsents?: MarketingConsentUncheckedUpdateManyWithoutUserNestedInput
     Order?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUncheckedUpdateManyWithoutUserNestedInput
+    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
+    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type ProductCreateWithoutHistoriesInput = {
+    id?: string
+    slug: string
+    name: string
+    description: string
+    isActive?: boolean
+    canWithdraw?: boolean
+    unit?: string
+    displayOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    stoppedAt?: Date | string | null
+    termDays?: number | null
+    openAt?: Date | string | null
+    closeAt?: Date | string | null
+    OrderItem?: OrderItemCreateNestedManyWithoutProductInput
+    metrics?: ProductMetricDailyCreateNestedManyWithoutProductInput
+    yieldTiers?: ProductYieldTierCreateNestedManyWithoutProductInput
+    positions?: UserPositionCreateNestedManyWithoutProductInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutProductInput
+    public?: ProductPublicCreateNestedOneWithoutProductInput
+  }
+
+  export type ProductUncheckedCreateWithoutHistoriesInput = {
+    id?: string
+    slug: string
+    name: string
+    description: string
+    isActive?: boolean
+    canWithdraw?: boolean
+    unit?: string
+    displayOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    stoppedAt?: Date | string | null
+    termDays?: number | null
+    openAt?: Date | string | null
+    closeAt?: Date | string | null
+    OrderItem?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    metrics?: ProductMetricDailyUncheckedCreateNestedManyWithoutProductInput
+    yieldTiers?: ProductYieldTierUncheckedCreateNestedManyWithoutProductInput
+    positions?: UserPositionUncheckedCreateNestedManyWithoutProductInput
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutProductInput
+    public?: ProductPublicUncheckedCreateNestedOneWithoutProductInput
+  }
+
+  export type ProductCreateOrConnectWithoutHistoriesInput = {
+    where: ProductWhereUniqueInput
+    create: XOR<ProductCreateWithoutHistoriesInput, ProductUncheckedCreateWithoutHistoriesInput>
   }
 
   export type UserCreateWithoutHistoriesInput = {
@@ -26406,15 +33897,17 @@ export namespace Prisma {
     postcode?: string | null
     referralCode: string
     deletedAt?: Date | string | null
+    bankAccounts?: BankAccountCreateNestedManyWithoutUserInput
+    inquiries?: InquiryCreateNestedManyWithoutUserInput
+    InquiryAttachment?: InquiryAttachmentCreateNestedManyWithoutUploaderInput
+    marketingConsents?: MarketingConsentCreateNestedManyWithoutUserInput
+    Order?: OrderCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryCreateNestedManyWithoutUserInput
     referrer?: UserCreateNestedOneWithoutRefereesInput
     referees?: UserCreateNestedManyWithoutReferrerInput
-    bankAccounts?: BankAccountCreateNestedManyWithoutUserInput
     positions?: UserPositionCreateNestedManyWithoutUserInput
-    inquiries?: InquiryCreateNestedManyWithoutUserInput
-    marketingConsents?: MarketingConsentCreateNestedManyWithoutUserInput
-    SupportInquiry?: SupportInquiryCreateNestedManyWithoutUserInput
-    InquiryAttachment?: InquiryAttachmentCreateNestedManyWithoutUploaderInput
-    Order?: OrderCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutHistoriesInput = {
@@ -26436,14 +33929,16 @@ export namespace Prisma {
     referralCode: string
     referrerId?: string | null
     deletedAt?: Date | string | null
-    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
     bankAccounts?: BankAccountUncheckedCreateNestedManyWithoutUserInput
-    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
     inquiries?: InquiryUncheckedCreateNestedManyWithoutUserInput
-    marketingConsents?: MarketingConsentUncheckedCreateNestedManyWithoutUserInput
-    SupportInquiry?: SupportInquiryUncheckedCreateNestedManyWithoutUserInput
     InquiryAttachment?: InquiryAttachmentUncheckedCreateNestedManyWithoutUploaderInput
+    marketingConsents?: MarketingConsentUncheckedCreateNestedManyWithoutUserInput
     Order?: OrderUncheckedCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryUncheckedCreateNestedManyWithoutUserInput
+    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
+    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutHistoriesInput = {
@@ -26451,37 +33946,104 @@ export namespace Prisma {
     create: XOR<UserCreateWithoutHistoriesInput, UserUncheckedCreateWithoutHistoriesInput>
   }
 
-  export type ProductCreateWithoutHistoriesInput = {
+  export type UserPositionCreateWithoutHistoriesInput = {
     id?: string
-    slug: string
-    name: string
-    description: string
-    isActive?: boolean
-    displayOrder?: number
     createdAt?: Date | string
     updatedAt?: Date | string
-    metrics?: ProductMetricDailyCreateNestedManyWithoutProductInput
-    positions?: UserPositionCreateNestedManyWithoutProductInput
-    OrderItem?: OrderItemCreateNestedManyWithoutProductInput
+    quantity: Decimal | DecimalJsLike | number | string
+    amount: Decimal | DecimalJsLike | number | string
+    startDate: Date | string
+    endDate: Date | string
+    status?: $Enums.PositionStatus
+    haltedAt?: Date | string | null
+    closedAt?: Date | string | null
+    accruedKrw?: number
+    availableKrw?: number
+    lastAccruedAt?: Date | string
+    product: ProductCreateNestedOneWithoutPositionsInput
+    user: UserCreateNestedOneWithoutPositionsInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutPositionInput
   }
 
-  export type ProductUncheckedCreateWithoutHistoriesInput = {
+  export type UserPositionUncheckedCreateWithoutHistoriesInput = {
     id?: string
-    slug: string
-    name: string
-    description: string
-    isActive?: boolean
-    displayOrder?: number
     createdAt?: Date | string
     updatedAt?: Date | string
-    metrics?: ProductMetricDailyUncheckedCreateNestedManyWithoutProductInput
-    positions?: UserPositionUncheckedCreateNestedManyWithoutProductInput
-    OrderItem?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    userId: string
+    productId: string
+    quantity: Decimal | DecimalJsLike | number | string
+    amount: Decimal | DecimalJsLike | number | string
+    startDate: Date | string
+    endDate: Date | string
+    status?: $Enums.PositionStatus
+    haltedAt?: Date | string | null
+    closedAt?: Date | string | null
+    accruedKrw?: number
+    availableKrw?: number
+    lastAccruedAt?: Date | string
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutPositionInput
   }
 
-  export type ProductCreateOrConnectWithoutHistoriesInput = {
-    where: ProductWhereUniqueInput
+  export type UserPositionCreateOrConnectWithoutHistoriesInput = {
+    where: UserPositionWhereUniqueInput
+    create: XOR<UserPositionCreateWithoutHistoriesInput, UserPositionUncheckedCreateWithoutHistoriesInput>
+  }
+
+  export type ProductUpsertWithoutHistoriesInput = {
+    update: XOR<ProductUpdateWithoutHistoriesInput, ProductUncheckedUpdateWithoutHistoriesInput>
     create: XOR<ProductCreateWithoutHistoriesInput, ProductUncheckedCreateWithoutHistoriesInput>
+    where?: ProductWhereInput
+  }
+
+  export type ProductUpdateToOneWithWhereWithoutHistoriesInput = {
+    where?: ProductWhereInput
+    data: XOR<ProductUpdateWithoutHistoriesInput, ProductUncheckedUpdateWithoutHistoriesInput>
+  }
+
+  export type ProductUpdateWithoutHistoriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    canWithdraw?: BoolFieldUpdateOperationsInput | boolean
+    unit?: StringFieldUpdateOperationsInput | string
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    stoppedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    termDays?: NullableIntFieldUpdateOperationsInput | number | null
+    openAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closeAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    OrderItem?: OrderItemUpdateManyWithoutProductNestedInput
+    metrics?: ProductMetricDailyUpdateManyWithoutProductNestedInput
+    yieldTiers?: ProductYieldTierUpdateManyWithoutProductNestedInput
+    positions?: UserPositionUpdateManyWithoutProductNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutProductNestedInput
+    public?: ProductPublicUpdateOneWithoutProductNestedInput
+  }
+
+  export type ProductUncheckedUpdateWithoutHistoriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    canWithdraw?: BoolFieldUpdateOperationsInput | boolean
+    unit?: StringFieldUpdateOperationsInput | string
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    stoppedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    termDays?: NullableIntFieldUpdateOperationsInput | number | null
+    openAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closeAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    OrderItem?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    metrics?: ProductMetricDailyUncheckedUpdateManyWithoutProductNestedInput
+    yieldTiers?: ProductYieldTierUncheckedUpdateManyWithoutProductNestedInput
+    positions?: UserPositionUncheckedUpdateManyWithoutProductNestedInput
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutProductNestedInput
+    public?: ProductPublicUncheckedUpdateOneWithoutProductNestedInput
   }
 
   export type UserUpsertWithoutHistoriesInput = {
@@ -26513,15 +34075,17 @@ export namespace Prisma {
     postcode?: NullableStringFieldUpdateOperationsInput | string | null
     referralCode?: StringFieldUpdateOperationsInput | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankAccounts?: BankAccountUpdateManyWithoutUserNestedInput
+    inquiries?: InquiryUpdateManyWithoutUserNestedInput
+    InquiryAttachment?: InquiryAttachmentUpdateManyWithoutUploaderNestedInput
+    marketingConsents?: MarketingConsentUpdateManyWithoutUserNestedInput
+    Order?: OrderUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUpdateManyWithoutUserNestedInput
     referrer?: UserUpdateOneWithoutRefereesNestedInput
     referees?: UserUpdateManyWithoutReferrerNestedInput
-    bankAccounts?: BankAccountUpdateManyWithoutUserNestedInput
     positions?: UserPositionUpdateManyWithoutUserNestedInput
-    inquiries?: InquiryUpdateManyWithoutUserNestedInput
-    marketingConsents?: MarketingConsentUpdateManyWithoutUserNestedInput
-    SupportInquiry?: SupportInquiryUpdateManyWithoutUserNestedInput
-    InquiryAttachment?: InquiryAttachmentUpdateManyWithoutUploaderNestedInput
-    Order?: OrderUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutHistoriesInput = {
@@ -26543,53 +34107,132 @@ export namespace Prisma {
     referralCode?: StringFieldUpdateOperationsInput | string
     referrerId?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
     bankAccounts?: BankAccountUncheckedUpdateManyWithoutUserNestedInput
-    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
     inquiries?: InquiryUncheckedUpdateManyWithoutUserNestedInput
-    marketingConsents?: MarketingConsentUncheckedUpdateManyWithoutUserNestedInput
-    SupportInquiry?: SupportInquiryUncheckedUpdateManyWithoutUserNestedInput
     InquiryAttachment?: InquiryAttachmentUncheckedUpdateManyWithoutUploaderNestedInput
+    marketingConsents?: MarketingConsentUncheckedUpdateManyWithoutUserNestedInput
     Order?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUncheckedUpdateManyWithoutUserNestedInput
+    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
+    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type ProductUpsertWithoutHistoriesInput = {
-    update: XOR<ProductUpdateWithoutHistoriesInput, ProductUncheckedUpdateWithoutHistoriesInput>
-    create: XOR<ProductCreateWithoutHistoriesInput, ProductUncheckedCreateWithoutHistoriesInput>
-    where?: ProductWhereInput
+  export type UserPositionUpsertWithoutHistoriesInput = {
+    update: XOR<UserPositionUpdateWithoutHistoriesInput, UserPositionUncheckedUpdateWithoutHistoriesInput>
+    create: XOR<UserPositionCreateWithoutHistoriesInput, UserPositionUncheckedCreateWithoutHistoriesInput>
+    where?: UserPositionWhereInput
   }
 
-  export type ProductUpdateToOneWithWhereWithoutHistoriesInput = {
-    where?: ProductWhereInput
-    data: XOR<ProductUpdateWithoutHistoriesInput, ProductUncheckedUpdateWithoutHistoriesInput>
+  export type UserPositionUpdateToOneWithWhereWithoutHistoriesInput = {
+    where?: UserPositionWhereInput
+    data: XOR<UserPositionUpdateWithoutHistoriesInput, UserPositionUncheckedUpdateWithoutHistoriesInput>
   }
 
-  export type ProductUpdateWithoutHistoriesInput = {
+  export type UserPositionUpdateWithoutHistoriesInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    displayOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    metrics?: ProductMetricDailyUpdateManyWithoutProductNestedInput
-    positions?: UserPositionUpdateManyWithoutProductNestedInput
-    OrderItem?: OrderItemUpdateManyWithoutProductNestedInput
+    quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPositionStatusFieldUpdateOperationsInput | $Enums.PositionStatus
+    haltedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accruedKrw?: IntFieldUpdateOperationsInput | number
+    availableKrw?: IntFieldUpdateOperationsInput | number
+    lastAccruedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    product?: ProductUpdateOneRequiredWithoutPositionsNestedInput
+    user?: UserUpdateOneRequiredWithoutPositionsNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutPositionNestedInput
   }
 
-  export type ProductUncheckedUpdateWithoutHistoriesInput = {
+  export type UserPositionUncheckedUpdateWithoutHistoriesInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    displayOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    metrics?: ProductMetricDailyUncheckedUpdateManyWithoutProductNestedInput
-    positions?: UserPositionUncheckedUpdateManyWithoutProductNestedInput
-    OrderItem?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    userId?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPositionStatusFieldUpdateOperationsInput | $Enums.PositionStatus
+    haltedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accruedKrw?: IntFieldUpdateOperationsInput | number
+    availableKrw?: IntFieldUpdateOperationsInput | number
+    lastAccruedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutPositionNestedInput
+  }
+
+  export type UserCreateWithoutInquiriesInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    email: string
+    role?: string
+    passwordHash: string
+    name: string
+    phone: string
+    marketingOptIn?: boolean
+    emailVerifiedAt?: Date | string | null
+    phoneVerifiedAt?: Date | string | null
+    dob?: Date | string | null
+    address?: string | null
+    addressDetail?: string | null
+    postcode?: string | null
+    referralCode: string
+    deletedAt?: Date | string | null
+    bankAccounts?: BankAccountCreateNestedManyWithoutUserInput
+    histories?: HistoryCreateNestedManyWithoutUserInput
+    InquiryAttachment?: InquiryAttachmentCreateNestedManyWithoutUploaderInput
+    marketingConsents?: MarketingConsentCreateNestedManyWithoutUserInput
+    Order?: OrderCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryCreateNestedManyWithoutUserInput
+    referrer?: UserCreateNestedOneWithoutRefereesInput
+    referees?: UserCreateNestedManyWithoutReferrerInput
+    positions?: UserPositionCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutInquiriesInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    email: string
+    role?: string
+    passwordHash: string
+    name: string
+    phone: string
+    marketingOptIn?: boolean
+    emailVerifiedAt?: Date | string | null
+    phoneVerifiedAt?: Date | string | null
+    dob?: Date | string | null
+    address?: string | null
+    addressDetail?: string | null
+    postcode?: string | null
+    referralCode: string
+    referrerId?: string | null
+    deletedAt?: Date | string | null
+    bankAccounts?: BankAccountUncheckedCreateNestedManyWithoutUserInput
+    histories?: HistoryUncheckedCreateNestedManyWithoutUserInput
+    InquiryAttachment?: InquiryAttachmentUncheckedCreateNestedManyWithoutUploaderInput
+    marketingConsents?: MarketingConsentUncheckedCreateNestedManyWithoutUserInput
+    Order?: OrderUncheckedCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryUncheckedCreateNestedManyWithoutUserInput
+    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
+    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutInquiriesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutInquiriesInput, UserUncheckedCreateWithoutInquiriesInput>
   }
 
   export type InquiryAttachmentCreateWithoutInquiryInput = {
@@ -26634,67 +34277,77 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type UserCreateWithoutInquiriesInput = {
-    id?: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    email: string
-    role?: string
-    passwordHash: string
-    name: string
-    phone: string
-    marketingOptIn?: boolean
-    emailVerifiedAt?: Date | string | null
-    phoneVerifiedAt?: Date | string | null
-    dob?: Date | string | null
-    address?: string | null
-    addressDetail?: string | null
-    postcode?: string | null
-    referralCode: string
-    deletedAt?: Date | string | null
-    referrer?: UserCreateNestedOneWithoutRefereesInput
-    referees?: UserCreateNestedManyWithoutReferrerInput
-    bankAccounts?: BankAccountCreateNestedManyWithoutUserInput
-    positions?: UserPositionCreateNestedManyWithoutUserInput
-    histories?: HistoryCreateNestedManyWithoutUserInput
-    marketingConsents?: MarketingConsentCreateNestedManyWithoutUserInput
-    SupportInquiry?: SupportInquiryCreateNestedManyWithoutUserInput
-    InquiryAttachment?: InquiryAttachmentCreateNestedManyWithoutUploaderInput
-    Order?: OrderCreateNestedManyWithoutUserInput
-  }
-
-  export type UserUncheckedCreateWithoutInquiriesInput = {
-    id?: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    email: string
-    role?: string
-    passwordHash: string
-    name: string
-    phone: string
-    marketingOptIn?: boolean
-    emailVerifiedAt?: Date | string | null
-    phoneVerifiedAt?: Date | string | null
-    dob?: Date | string | null
-    address?: string | null
-    addressDetail?: string | null
-    postcode?: string | null
-    referralCode: string
-    referrerId?: string | null
-    deletedAt?: Date | string | null
-    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
-    bankAccounts?: BankAccountUncheckedCreateNestedManyWithoutUserInput
-    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
-    histories?: HistoryUncheckedCreateNestedManyWithoutUserInput
-    marketingConsents?: MarketingConsentUncheckedCreateNestedManyWithoutUserInput
-    SupportInquiry?: SupportInquiryUncheckedCreateNestedManyWithoutUserInput
-    InquiryAttachment?: InquiryAttachmentUncheckedCreateNestedManyWithoutUploaderInput
-    Order?: OrderUncheckedCreateNestedManyWithoutUserInput
-  }
-
-  export type UserCreateOrConnectWithoutInquiriesInput = {
-    where: UserWhereUniqueInput
+  export type UserUpsertWithoutInquiriesInput = {
+    update: XOR<UserUpdateWithoutInquiriesInput, UserUncheckedUpdateWithoutInquiriesInput>
     create: XOR<UserCreateWithoutInquiriesInput, UserUncheckedCreateWithoutInquiriesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutInquiriesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutInquiriesInput, UserUncheckedUpdateWithoutInquiriesInput>
+  }
+
+  export type UserUpdateWithoutInquiriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
+    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
+    postcode?: NullableStringFieldUpdateOperationsInput | string | null
+    referralCode?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankAccounts?: BankAccountUpdateManyWithoutUserNestedInput
+    histories?: HistoryUpdateManyWithoutUserNestedInput
+    InquiryAttachment?: InquiryAttachmentUpdateManyWithoutUploaderNestedInput
+    marketingConsents?: MarketingConsentUpdateManyWithoutUserNestedInput
+    Order?: OrderUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUpdateManyWithoutUserNestedInput
+    referrer?: UserUpdateOneWithoutRefereesNestedInput
+    referees?: UserUpdateManyWithoutReferrerNestedInput
+    positions?: UserPositionUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutInquiriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
+    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
+    postcode?: NullableStringFieldUpdateOperationsInput | string | null
+    referralCode?: StringFieldUpdateOperationsInput | string
+    referrerId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankAccounts?: BankAccountUncheckedUpdateManyWithoutUserNestedInput
+    histories?: HistoryUncheckedUpdateManyWithoutUserNestedInput
+    InquiryAttachment?: InquiryAttachmentUncheckedUpdateManyWithoutUploaderNestedInput
+    marketingConsents?: MarketingConsentUncheckedUpdateManyWithoutUserNestedInput
+    Order?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUncheckedUpdateManyWithoutUserNestedInput
+    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
+    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type InquiryAttachmentUpsertWithWhereUniqueWithoutInquiryInput = {
@@ -26731,75 +34384,6 @@ export namespace Prisma {
     scanStatus?: EnumScanStatusFilter<"InquiryAttachment"> | $Enums.ScanStatus
     scannedAt?: DateTimeNullableFilter<"InquiryAttachment"> | Date | string | null
     uploaderUserId?: UuidNullableFilter<"InquiryAttachment"> | string | null
-  }
-
-  export type UserUpsertWithoutInquiriesInput = {
-    update: XOR<UserUpdateWithoutInquiriesInput, UserUncheckedUpdateWithoutInquiriesInput>
-    create: XOR<UserCreateWithoutInquiriesInput, UserUncheckedCreateWithoutInquiriesInput>
-    where?: UserWhereInput
-  }
-
-  export type UserUpdateToOneWithWhereWithoutInquiriesInput = {
-    where?: UserWhereInput
-    data: XOR<UserUpdateWithoutInquiriesInput, UserUncheckedUpdateWithoutInquiriesInput>
-  }
-
-  export type UserUpdateWithoutInquiriesInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    email?: StringFieldUpdateOperationsInput | string
-    role?: StringFieldUpdateOperationsInput | string
-    passwordHash?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
-    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    address?: NullableStringFieldUpdateOperationsInput | string | null
-    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
-    postcode?: NullableStringFieldUpdateOperationsInput | string | null
-    referralCode?: StringFieldUpdateOperationsInput | string
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    referrer?: UserUpdateOneWithoutRefereesNestedInput
-    referees?: UserUpdateManyWithoutReferrerNestedInput
-    bankAccounts?: BankAccountUpdateManyWithoutUserNestedInput
-    positions?: UserPositionUpdateManyWithoutUserNestedInput
-    histories?: HistoryUpdateManyWithoutUserNestedInput
-    marketingConsents?: MarketingConsentUpdateManyWithoutUserNestedInput
-    SupportInquiry?: SupportInquiryUpdateManyWithoutUserNestedInput
-    InquiryAttachment?: InquiryAttachmentUpdateManyWithoutUploaderNestedInput
-    Order?: OrderUpdateManyWithoutUserNestedInput
-  }
-
-  export type UserUncheckedUpdateWithoutInquiriesInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    email?: StringFieldUpdateOperationsInput | string
-    role?: StringFieldUpdateOperationsInput | string
-    passwordHash?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
-    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    address?: NullableStringFieldUpdateOperationsInput | string | null
-    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
-    postcode?: NullableStringFieldUpdateOperationsInput | string | null
-    referralCode?: StringFieldUpdateOperationsInput | string
-    referrerId?: NullableStringFieldUpdateOperationsInput | string | null
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
-    bankAccounts?: BankAccountUncheckedUpdateManyWithoutUserNestedInput
-    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
-    histories?: HistoryUncheckedUpdateManyWithoutUserNestedInput
-    marketingConsents?: MarketingConsentUncheckedUpdateManyWithoutUserNestedInput
-    SupportInquiry?: SupportInquiryUncheckedUpdateManyWithoutUserNestedInput
-    InquiryAttachment?: InquiryAttachmentUncheckedUpdateManyWithoutUploaderNestedInput
-    Order?: OrderUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type InquiryCreateWithoutAttachmentsInput = {
@@ -26853,15 +34437,17 @@ export namespace Prisma {
     postcode?: string | null
     referralCode: string
     deletedAt?: Date | string | null
-    referrer?: UserCreateNestedOneWithoutRefereesInput
-    referees?: UserCreateNestedManyWithoutReferrerInput
     bankAccounts?: BankAccountCreateNestedManyWithoutUserInput
-    positions?: UserPositionCreateNestedManyWithoutUserInput
     histories?: HistoryCreateNestedManyWithoutUserInput
     inquiries?: InquiryCreateNestedManyWithoutUserInput
     marketingConsents?: MarketingConsentCreateNestedManyWithoutUserInput
-    SupportInquiry?: SupportInquiryCreateNestedManyWithoutUserInput
     Order?: OrderCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryCreateNestedManyWithoutUserInput
+    referrer?: UserCreateNestedOneWithoutRefereesInput
+    referees?: UserCreateNestedManyWithoutReferrerInput
+    positions?: UserPositionCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutInquiryAttachmentInput = {
@@ -26883,14 +34469,16 @@ export namespace Prisma {
     referralCode: string
     referrerId?: string | null
     deletedAt?: Date | string | null
-    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
     bankAccounts?: BankAccountUncheckedCreateNestedManyWithoutUserInput
-    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
     histories?: HistoryUncheckedCreateNestedManyWithoutUserInput
     inquiries?: InquiryUncheckedCreateNestedManyWithoutUserInput
     marketingConsents?: MarketingConsentUncheckedCreateNestedManyWithoutUserInput
-    SupportInquiry?: SupportInquiryUncheckedCreateNestedManyWithoutUserInput
     Order?: OrderUncheckedCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryUncheckedCreateNestedManyWithoutUserInput
+    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
+    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutInquiryAttachmentInput = {
@@ -26966,15 +34554,17 @@ export namespace Prisma {
     postcode?: NullableStringFieldUpdateOperationsInput | string | null
     referralCode?: StringFieldUpdateOperationsInput | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    referrer?: UserUpdateOneWithoutRefereesNestedInput
-    referees?: UserUpdateManyWithoutReferrerNestedInput
     bankAccounts?: BankAccountUpdateManyWithoutUserNestedInput
-    positions?: UserPositionUpdateManyWithoutUserNestedInput
     histories?: HistoryUpdateManyWithoutUserNestedInput
     inquiries?: InquiryUpdateManyWithoutUserNestedInput
     marketingConsents?: MarketingConsentUpdateManyWithoutUserNestedInput
-    SupportInquiry?: SupportInquiryUpdateManyWithoutUserNestedInput
     Order?: OrderUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUpdateManyWithoutUserNestedInput
+    referrer?: UserUpdateOneWithoutRefereesNestedInput
+    referees?: UserUpdateManyWithoutReferrerNestedInput
+    positions?: UserPositionUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInquiryAttachmentInput = {
@@ -26996,14 +34586,16 @@ export namespace Prisma {
     referralCode?: StringFieldUpdateOperationsInput | string
     referrerId?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
     bankAccounts?: BankAccountUncheckedUpdateManyWithoutUserNestedInput
-    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
     histories?: HistoryUncheckedUpdateManyWithoutUserNestedInput
     inquiries?: InquiryUncheckedUpdateManyWithoutUserNestedInput
     marketingConsents?: MarketingConsentUncheckedUpdateManyWithoutUserNestedInput
-    SupportInquiry?: SupportInquiryUncheckedUpdateManyWithoutUserNestedInput
     Order?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUncheckedUpdateManyWithoutUserNestedInput
+    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
+    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutMarketingConsentsInput = {
@@ -27024,15 +34616,17 @@ export namespace Prisma {
     postcode?: string | null
     referralCode: string
     deletedAt?: Date | string | null
-    referrer?: UserCreateNestedOneWithoutRefereesInput
-    referees?: UserCreateNestedManyWithoutReferrerInput
     bankAccounts?: BankAccountCreateNestedManyWithoutUserInput
-    positions?: UserPositionCreateNestedManyWithoutUserInput
     histories?: HistoryCreateNestedManyWithoutUserInput
     inquiries?: InquiryCreateNestedManyWithoutUserInput
-    SupportInquiry?: SupportInquiryCreateNestedManyWithoutUserInput
     InquiryAttachment?: InquiryAttachmentCreateNestedManyWithoutUploaderInput
     Order?: OrderCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryCreateNestedManyWithoutUserInput
+    referrer?: UserCreateNestedOneWithoutRefereesInput
+    referees?: UserCreateNestedManyWithoutReferrerInput
+    positions?: UserPositionCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutMarketingConsentsInput = {
@@ -27054,14 +34648,16 @@ export namespace Prisma {
     referralCode: string
     referrerId?: string | null
     deletedAt?: Date | string | null
-    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
     bankAccounts?: BankAccountUncheckedCreateNestedManyWithoutUserInput
-    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
     histories?: HistoryUncheckedCreateNestedManyWithoutUserInput
     inquiries?: InquiryUncheckedCreateNestedManyWithoutUserInput
-    SupportInquiry?: SupportInquiryUncheckedCreateNestedManyWithoutUserInput
     InquiryAttachment?: InquiryAttachmentUncheckedCreateNestedManyWithoutUploaderInput
     Order?: OrderUncheckedCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryUncheckedCreateNestedManyWithoutUserInput
+    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
+    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutMarketingConsentsInput = {
@@ -27098,15 +34694,17 @@ export namespace Prisma {
     postcode?: NullableStringFieldUpdateOperationsInput | string | null
     referralCode?: StringFieldUpdateOperationsInput | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    referrer?: UserUpdateOneWithoutRefereesNestedInput
-    referees?: UserUpdateManyWithoutReferrerNestedInput
     bankAccounts?: BankAccountUpdateManyWithoutUserNestedInput
-    positions?: UserPositionUpdateManyWithoutUserNestedInput
     histories?: HistoryUpdateManyWithoutUserNestedInput
     inquiries?: InquiryUpdateManyWithoutUserNestedInput
-    SupportInquiry?: SupportInquiryUpdateManyWithoutUserNestedInput
     InquiryAttachment?: InquiryAttachmentUpdateManyWithoutUploaderNestedInput
     Order?: OrderUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUpdateManyWithoutUserNestedInput
+    referrer?: UserUpdateOneWithoutRefereesNestedInput
+    referees?: UserUpdateManyWithoutReferrerNestedInput
+    positions?: UserPositionUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMarketingConsentsInput = {
@@ -27128,14 +34726,16 @@ export namespace Prisma {
     referralCode?: StringFieldUpdateOperationsInput | string
     referrerId?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
     bankAccounts?: BankAccountUncheckedUpdateManyWithoutUserNestedInput
-    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
     histories?: HistoryUncheckedUpdateManyWithoutUserNestedInput
     inquiries?: InquiryUncheckedUpdateManyWithoutUserNestedInput
-    SupportInquiry?: SupportInquiryUncheckedUpdateManyWithoutUserNestedInput
     InquiryAttachment?: InquiryAttachmentUncheckedUpdateManyWithoutUploaderNestedInput
     Order?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUncheckedUpdateManyWithoutUserNestedInput
+    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
+    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutOrderInput = {
@@ -27156,15 +34756,17 @@ export namespace Prisma {
     postcode?: string | null
     referralCode: string
     deletedAt?: Date | string | null
-    referrer?: UserCreateNestedOneWithoutRefereesInput
-    referees?: UserCreateNestedManyWithoutReferrerInput
     bankAccounts?: BankAccountCreateNestedManyWithoutUserInput
-    positions?: UserPositionCreateNestedManyWithoutUserInput
     histories?: HistoryCreateNestedManyWithoutUserInput
     inquiries?: InquiryCreateNestedManyWithoutUserInput
+    InquiryAttachment?: InquiryAttachmentCreateNestedManyWithoutUploaderInput
     marketingConsents?: MarketingConsentCreateNestedManyWithoutUserInput
     SupportInquiry?: SupportInquiryCreateNestedManyWithoutUserInput
-    InquiryAttachment?: InquiryAttachmentCreateNestedManyWithoutUploaderInput
+    referrer?: UserCreateNestedOneWithoutRefereesInput
+    referees?: UserCreateNestedManyWithoutReferrerInput
+    positions?: UserPositionCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutOrderInput = {
@@ -27186,47 +34788,21 @@ export namespace Prisma {
     referralCode: string
     referrerId?: string | null
     deletedAt?: Date | string | null
-    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
     bankAccounts?: BankAccountUncheckedCreateNestedManyWithoutUserInput
-    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
     histories?: HistoryUncheckedCreateNestedManyWithoutUserInput
     inquiries?: InquiryUncheckedCreateNestedManyWithoutUserInput
+    InquiryAttachment?: InquiryAttachmentUncheckedCreateNestedManyWithoutUploaderInput
     marketingConsents?: MarketingConsentUncheckedCreateNestedManyWithoutUserInput
     SupportInquiry?: SupportInquiryUncheckedCreateNestedManyWithoutUserInput
-    InquiryAttachment?: InquiryAttachmentUncheckedCreateNestedManyWithoutUploaderInput
+    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
+    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutOrderInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutOrderInput, UserUncheckedCreateWithoutOrderInput>
-  }
-
-  export type OrderItemCreateWithoutOrderInput = {
-    id?: string
-    createdAt?: Date | string
-    productNameSnapshot: string
-    quantity: number
-    unitPriceCents: number
-    product: ProductCreateNestedOneWithoutOrderItemInput
-  }
-
-  export type OrderItemUncheckedCreateWithoutOrderInput = {
-    id?: string
-    createdAt?: Date | string
-    productId: string
-    productNameSnapshot: string
-    quantity: number
-    unitPriceCents: number
-  }
-
-  export type OrderItemCreateOrConnectWithoutOrderInput = {
-    where: OrderItemWhereUniqueInput
-    create: XOR<OrderItemCreateWithoutOrderInput, OrderItemUncheckedCreateWithoutOrderInput>
-  }
-
-  export type OrderItemCreateManyOrderInputEnvelope = {
-    data: OrderItemCreateManyOrderInput | OrderItemCreateManyOrderInput[]
-    skipDuplicates?: boolean
   }
 
   export type OrderDocumentCreateWithoutOrderInput = {
@@ -27263,6 +34839,34 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type OrderItemCreateWithoutOrderInput = {
+    id?: string
+    createdAt?: Date | string
+    productNameSnapshot: string
+    quantity: number
+    unitPriceCents: number
+    product: ProductCreateNestedOneWithoutOrderItemInput
+  }
+
+  export type OrderItemUncheckedCreateWithoutOrderInput = {
+    id?: string
+    createdAt?: Date | string
+    productId: string
+    productNameSnapshot: string
+    quantity: number
+    unitPriceCents: number
+  }
+
+  export type OrderItemCreateOrConnectWithoutOrderInput = {
+    where: OrderItemWhereUniqueInput
+    create: XOR<OrderItemCreateWithoutOrderInput, OrderItemUncheckedCreateWithoutOrderInput>
+  }
+
+  export type OrderItemCreateManyOrderInputEnvelope = {
+    data: OrderItemCreateManyOrderInput | OrderItemCreateManyOrderInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutOrderInput = {
     update: XOR<UserUpdateWithoutOrderInput, UserUncheckedUpdateWithoutOrderInput>
     create: XOR<UserCreateWithoutOrderInput, UserUncheckedCreateWithoutOrderInput>
@@ -27292,15 +34896,17 @@ export namespace Prisma {
     postcode?: NullableStringFieldUpdateOperationsInput | string | null
     referralCode?: StringFieldUpdateOperationsInput | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    referrer?: UserUpdateOneWithoutRefereesNestedInput
-    referees?: UserUpdateManyWithoutReferrerNestedInput
     bankAccounts?: BankAccountUpdateManyWithoutUserNestedInput
-    positions?: UserPositionUpdateManyWithoutUserNestedInput
     histories?: HistoryUpdateManyWithoutUserNestedInput
     inquiries?: InquiryUpdateManyWithoutUserNestedInput
+    InquiryAttachment?: InquiryAttachmentUpdateManyWithoutUploaderNestedInput
     marketingConsents?: MarketingConsentUpdateManyWithoutUserNestedInput
     SupportInquiry?: SupportInquiryUpdateManyWithoutUserNestedInput
-    InquiryAttachment?: InquiryAttachmentUpdateManyWithoutUploaderNestedInput
+    referrer?: UserUpdateOneWithoutRefereesNestedInput
+    referees?: UserUpdateManyWithoutReferrerNestedInput
+    positions?: UserPositionUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrderInput = {
@@ -27322,43 +34928,16 @@ export namespace Prisma {
     referralCode?: StringFieldUpdateOperationsInput | string
     referrerId?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
     bankAccounts?: BankAccountUncheckedUpdateManyWithoutUserNestedInput
-    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
     histories?: HistoryUncheckedUpdateManyWithoutUserNestedInput
     inquiries?: InquiryUncheckedUpdateManyWithoutUserNestedInput
+    InquiryAttachment?: InquiryAttachmentUncheckedUpdateManyWithoutUploaderNestedInput
     marketingConsents?: MarketingConsentUncheckedUpdateManyWithoutUserNestedInput
     SupportInquiry?: SupportInquiryUncheckedUpdateManyWithoutUserNestedInput
-    InquiryAttachment?: InquiryAttachmentUncheckedUpdateManyWithoutUploaderNestedInput
-  }
-
-  export type OrderItemUpsertWithWhereUniqueWithoutOrderInput = {
-    where: OrderItemWhereUniqueInput
-    update: XOR<OrderItemUpdateWithoutOrderInput, OrderItemUncheckedUpdateWithoutOrderInput>
-    create: XOR<OrderItemCreateWithoutOrderInput, OrderItemUncheckedCreateWithoutOrderInput>
-  }
-
-  export type OrderItemUpdateWithWhereUniqueWithoutOrderInput = {
-    where: OrderItemWhereUniqueInput
-    data: XOR<OrderItemUpdateWithoutOrderInput, OrderItemUncheckedUpdateWithoutOrderInput>
-  }
-
-  export type OrderItemUpdateManyWithWhereWithoutOrderInput = {
-    where: OrderItemScalarWhereInput
-    data: XOR<OrderItemUpdateManyMutationInput, OrderItemUncheckedUpdateManyWithoutOrderInput>
-  }
-
-  export type OrderItemScalarWhereInput = {
-    AND?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
-    OR?: OrderItemScalarWhereInput[]
-    NOT?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
-    id?: UuidFilter<"OrderItem"> | string
-    createdAt?: DateTimeFilter<"OrderItem"> | Date | string
-    orderId?: UuidFilter<"OrderItem"> | string
-    productId?: UuidFilter<"OrderItem"> | string
-    productNameSnapshot?: StringFilter<"OrderItem"> | string
-    quantity?: IntFilter<"OrderItem"> | number
-    unitPriceCents?: IntFilter<"OrderItem"> | number
+    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
+    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type OrderDocumentUpsertWithWhereUniqueWithoutOrderInput = {
@@ -27393,6 +34972,35 @@ export namespace Prisma {
     signedAt?: DateTimeNullableFilter<"OrderDocument"> | Date | string | null
   }
 
+  export type OrderItemUpsertWithWhereUniqueWithoutOrderInput = {
+    where: OrderItemWhereUniqueInput
+    update: XOR<OrderItemUpdateWithoutOrderInput, OrderItemUncheckedUpdateWithoutOrderInput>
+    create: XOR<OrderItemCreateWithoutOrderInput, OrderItemUncheckedCreateWithoutOrderInput>
+  }
+
+  export type OrderItemUpdateWithWhereUniqueWithoutOrderInput = {
+    where: OrderItemWhereUniqueInput
+    data: XOR<OrderItemUpdateWithoutOrderInput, OrderItemUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type OrderItemUpdateManyWithWhereWithoutOrderInput = {
+    where: OrderItemScalarWhereInput
+    data: XOR<OrderItemUpdateManyMutationInput, OrderItemUncheckedUpdateManyWithoutOrderInput>
+  }
+
+  export type OrderItemScalarWhereInput = {
+    AND?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
+    OR?: OrderItemScalarWhereInput[]
+    NOT?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
+    id?: UuidFilter<"OrderItem"> | string
+    createdAt?: DateTimeFilter<"OrderItem"> | Date | string
+    orderId?: UuidFilter<"OrderItem"> | string
+    productId?: UuidFilter<"OrderItem"> | string
+    productNameSnapshot?: StringFilter<"OrderItem"> | string
+    quantity?: IntFilter<"OrderItem"> | number
+    unitPriceCents?: IntFilter<"OrderItem"> | number
+  }
+
   export type OrderCreateWithoutItemsInput = {
     id?: string
     createdAt?: Date | string
@@ -27400,14 +35008,8 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     totalCents: number
     paidAt?: Date | string | null
-    paidBy?: string | null
     paymentDueAt?: Date | string
-    approvedAt?: Date | string | null
-    approvedBy?: string | null
-    rejectReason?: string | null
-    cancelYn?: boolean
-    cancelAt?: Date | string | null
-    cancelBy?: string | null
+    idempotencyKey?: string | null
     contractNo: string
     contractDate: Date | string
     completedAt?: Date | string | null
@@ -27418,7 +35020,13 @@ export namespace Prisma {
     addressSnapshot: string
     signatureSvg?: string | null
     signatureHash?: string | null
-    idempotencyKey?: string | null
+    approvedAt?: Date | string | null
+    approvedBy?: string | null
+    paidBy?: string | null
+    rejectReason?: string | null
+    cancelAt?: Date | string | null
+    cancelBy?: string | null
+    cancelYn?: boolean
     user: UserCreateNestedOneWithoutOrderInput
     documents?: OrderDocumentCreateNestedManyWithoutOrderInput
   }
@@ -27431,14 +35039,8 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     totalCents: number
     paidAt?: Date | string | null
-    paidBy?: string | null
     paymentDueAt?: Date | string
-    approvedAt?: Date | string | null
-    approvedBy?: string | null
-    rejectReason?: string | null
-    cancelYn?: boolean
-    cancelAt?: Date | string | null
-    cancelBy?: string | null
+    idempotencyKey?: string | null
     contractNo: string
     contractDate: Date | string
     completedAt?: Date | string | null
@@ -27449,7 +35051,13 @@ export namespace Prisma {
     addressSnapshot: string
     signatureSvg?: string | null
     signatureHash?: string | null
-    idempotencyKey?: string | null
+    approvedAt?: Date | string | null
+    approvedBy?: string | null
+    paidBy?: string | null
+    rejectReason?: string | null
+    cancelAt?: Date | string | null
+    cancelBy?: string | null
+    cancelYn?: boolean
     documents?: OrderDocumentUncheckedCreateNestedManyWithoutOrderInput
   }
 
@@ -27464,12 +35072,21 @@ export namespace Prisma {
     name: string
     description: string
     isActive?: boolean
+    canWithdraw?: boolean
+    unit?: string
     displayOrder?: number
     createdAt?: Date | string
     updatedAt?: Date | string
-    metrics?: ProductMetricDailyCreateNestedManyWithoutProductInput
-    positions?: UserPositionCreateNestedManyWithoutProductInput
+    stoppedAt?: Date | string | null
+    termDays?: number | null
+    openAt?: Date | string | null
+    closeAt?: Date | string | null
     histories?: HistoryCreateNestedManyWithoutProductInput
+    metrics?: ProductMetricDailyCreateNestedManyWithoutProductInput
+    yieldTiers?: ProductYieldTierCreateNestedManyWithoutProductInput
+    positions?: UserPositionCreateNestedManyWithoutProductInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutProductInput
+    public?: ProductPublicCreateNestedOneWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutOrderItemInput = {
@@ -27478,12 +35095,21 @@ export namespace Prisma {
     name: string
     description: string
     isActive?: boolean
+    canWithdraw?: boolean
+    unit?: string
     displayOrder?: number
     createdAt?: Date | string
     updatedAt?: Date | string
-    metrics?: ProductMetricDailyUncheckedCreateNestedManyWithoutProductInput
-    positions?: UserPositionUncheckedCreateNestedManyWithoutProductInput
+    stoppedAt?: Date | string | null
+    termDays?: number | null
+    openAt?: Date | string | null
+    closeAt?: Date | string | null
     histories?: HistoryUncheckedCreateNestedManyWithoutProductInput
+    metrics?: ProductMetricDailyUncheckedCreateNestedManyWithoutProductInput
+    yieldTiers?: ProductYieldTierUncheckedCreateNestedManyWithoutProductInput
+    positions?: UserPositionUncheckedCreateNestedManyWithoutProductInput
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutProductInput
+    public?: ProductPublicUncheckedCreateNestedOneWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutOrderItemInput = {
@@ -27509,14 +35135,8 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     totalCents?: IntFieldUpdateOperationsInput | number
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDueAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
-    cancelYn?: BoolFieldUpdateOperationsInput | boolean
-    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractNo?: StringFieldUpdateOperationsInput | string
     contractDate?: DateTimeFieldUpdateOperationsInput | Date | string
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -27527,7 +35147,13 @@ export namespace Prisma {
     addressSnapshot?: StringFieldUpdateOperationsInput | string
     signatureSvg?: NullableStringFieldUpdateOperationsInput | string | null
     signatureHash?: NullableStringFieldUpdateOperationsInput | string | null
-    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelYn?: BoolFieldUpdateOperationsInput | boolean
     user?: UserUpdateOneRequiredWithoutOrderNestedInput
     documents?: OrderDocumentUpdateManyWithoutOrderNestedInput
   }
@@ -27540,14 +35166,8 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     totalCents?: IntFieldUpdateOperationsInput | number
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDueAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
-    cancelYn?: BoolFieldUpdateOperationsInput | boolean
-    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractNo?: StringFieldUpdateOperationsInput | string
     contractDate?: DateTimeFieldUpdateOperationsInput | Date | string
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -27558,7 +35178,13 @@ export namespace Prisma {
     addressSnapshot?: StringFieldUpdateOperationsInput | string
     signatureSvg?: NullableStringFieldUpdateOperationsInput | string | null
     signatureHash?: NullableStringFieldUpdateOperationsInput | string | null
-    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelYn?: BoolFieldUpdateOperationsInput | boolean
     documents?: OrderDocumentUncheckedUpdateManyWithoutOrderNestedInput
   }
 
@@ -27579,12 +35205,21 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    canWithdraw?: BoolFieldUpdateOperationsInput | boolean
+    unit?: StringFieldUpdateOperationsInput | string
     displayOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    metrics?: ProductMetricDailyUpdateManyWithoutProductNestedInput
-    positions?: UserPositionUpdateManyWithoutProductNestedInput
+    stoppedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    termDays?: NullableIntFieldUpdateOperationsInput | number | null
+    openAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closeAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     histories?: HistoryUpdateManyWithoutProductNestedInput
+    metrics?: ProductMetricDailyUpdateManyWithoutProductNestedInput
+    yieldTiers?: ProductYieldTierUpdateManyWithoutProductNestedInput
+    positions?: UserPositionUpdateManyWithoutProductNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutProductNestedInput
+    public?: ProductPublicUpdateOneWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutOrderItemInput = {
@@ -27593,12 +35228,21 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    canWithdraw?: BoolFieldUpdateOperationsInput | boolean
+    unit?: StringFieldUpdateOperationsInput | string
     displayOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    metrics?: ProductMetricDailyUncheckedUpdateManyWithoutProductNestedInput
-    positions?: UserPositionUncheckedUpdateManyWithoutProductNestedInput
+    stoppedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    termDays?: NullableIntFieldUpdateOperationsInput | number | null
+    openAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closeAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     histories?: HistoryUncheckedUpdateManyWithoutProductNestedInput
+    metrics?: ProductMetricDailyUncheckedUpdateManyWithoutProductNestedInput
+    yieldTiers?: ProductYieldTierUncheckedUpdateManyWithoutProductNestedInput
+    positions?: UserPositionUncheckedUpdateManyWithoutProductNestedInput
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutProductNestedInput
+    public?: ProductPublicUncheckedUpdateOneWithoutProductNestedInput
   }
 
   export type OrderCreateWithoutDocumentsInput = {
@@ -27608,14 +35252,8 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     totalCents: number
     paidAt?: Date | string | null
-    paidBy?: string | null
     paymentDueAt?: Date | string
-    approvedAt?: Date | string | null
-    approvedBy?: string | null
-    rejectReason?: string | null
-    cancelYn?: boolean
-    cancelAt?: Date | string | null
-    cancelBy?: string | null
+    idempotencyKey?: string | null
     contractNo: string
     contractDate: Date | string
     completedAt?: Date | string | null
@@ -27626,7 +35264,13 @@ export namespace Prisma {
     addressSnapshot: string
     signatureSvg?: string | null
     signatureHash?: string | null
-    idempotencyKey?: string | null
+    approvedAt?: Date | string | null
+    approvedBy?: string | null
+    paidBy?: string | null
+    rejectReason?: string | null
+    cancelAt?: Date | string | null
+    cancelBy?: string | null
+    cancelYn?: boolean
     user: UserCreateNestedOneWithoutOrderInput
     items?: OrderItemCreateNestedManyWithoutOrderInput
   }
@@ -27639,14 +35283,8 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     totalCents: number
     paidAt?: Date | string | null
-    paidBy?: string | null
     paymentDueAt?: Date | string
-    approvedAt?: Date | string | null
-    approvedBy?: string | null
-    rejectReason?: string | null
-    cancelYn?: boolean
-    cancelAt?: Date | string | null
-    cancelBy?: string | null
+    idempotencyKey?: string | null
     contractNo: string
     contractDate: Date | string
     completedAt?: Date | string | null
@@ -27657,7 +35295,13 @@ export namespace Prisma {
     addressSnapshot: string
     signatureSvg?: string | null
     signatureHash?: string | null
-    idempotencyKey?: string | null
+    approvedAt?: Date | string | null
+    approvedBy?: string | null
+    paidBy?: string | null
+    rejectReason?: string | null
+    cancelAt?: Date | string | null
+    cancelBy?: string | null
+    cancelYn?: boolean
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
   }
 
@@ -27684,14 +35328,8 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     totalCents?: IntFieldUpdateOperationsInput | number
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDueAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
-    cancelYn?: BoolFieldUpdateOperationsInput | boolean
-    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractNo?: StringFieldUpdateOperationsInput | string
     contractDate?: DateTimeFieldUpdateOperationsInput | Date | string
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -27702,7 +35340,13 @@ export namespace Prisma {
     addressSnapshot?: StringFieldUpdateOperationsInput | string
     signatureSvg?: NullableStringFieldUpdateOperationsInput | string | null
     signatureHash?: NullableStringFieldUpdateOperationsInput | string | null
-    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelYn?: BoolFieldUpdateOperationsInput | boolean
     user?: UserUpdateOneRequiredWithoutOrderNestedInput
     items?: OrderItemUpdateManyWithoutOrderNestedInput
   }
@@ -27715,14 +35359,8 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     totalCents?: IntFieldUpdateOperationsInput | number
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDueAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
-    cancelYn?: BoolFieldUpdateOperationsInput | boolean
-    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractNo?: StringFieldUpdateOperationsInput | string
     contractDate?: DateTimeFieldUpdateOperationsInput | Date | string
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -27733,64 +35371,14 @@ export namespace Prisma {
     addressSnapshot?: StringFieldUpdateOperationsInput | string
     signatureSvg?: NullableStringFieldUpdateOperationsInput | string | null
     signatureHash?: NullableStringFieldUpdateOperationsInput | string | null
-    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelYn?: BoolFieldUpdateOperationsInput | boolean
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
-  }
-
-  export type ProductMetricDailyCreateWithoutProductInput = {
-    id?: string
-    date: Date | string
-    totalBalance: Decimal | DecimalJsLike | number | string
-    roi: Decimal | DecimalJsLike | number | string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type ProductMetricDailyUncheckedCreateWithoutProductInput = {
-    id?: string
-    date: Date | string
-    totalBalance: Decimal | DecimalJsLike | number | string
-    roi: Decimal | DecimalJsLike | number | string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type ProductMetricDailyCreateOrConnectWithoutProductInput = {
-    where: ProductMetricDailyWhereUniqueInput
-    create: XOR<ProductMetricDailyCreateWithoutProductInput, ProductMetricDailyUncheckedCreateWithoutProductInput>
-  }
-
-  export type ProductMetricDailyCreateManyProductInputEnvelope = {
-    data: ProductMetricDailyCreateManyProductInput | ProductMetricDailyCreateManyProductInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type UserPositionCreateWithoutProductInput = {
-    id?: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    quantity: Decimal | DecimalJsLike | number | string
-    amount: Decimal | DecimalJsLike | number | string
-    user: UserCreateNestedOneWithoutPositionsInput
-  }
-
-  export type UserPositionUncheckedCreateWithoutProductInput = {
-    id?: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    userId: string
-    quantity: Decimal | DecimalJsLike | number | string
-    amount: Decimal | DecimalJsLike | number | string
-  }
-
-  export type UserPositionCreateOrConnectWithoutProductInput = {
-    where: UserPositionWhereUniqueInput
-    create: XOR<UserPositionCreateWithoutProductInput, UserPositionUncheckedCreateWithoutProductInput>
-  }
-
-  export type UserPositionCreateManyProductInputEnvelope = {
-    data: UserPositionCreateManyProductInput | UserPositionCreateManyProductInput[]
-    skipDuplicates?: boolean
   }
 
   export type HistoryCreateWithoutProductInput = {
@@ -27809,6 +35397,7 @@ export namespace Prisma {
     requestedAt?: Date | string
     processedAt?: Date | string | null
     user: UserCreateNestedOneWithoutHistoriesInput
+    position?: UserPositionCreateNestedOneWithoutHistoriesInput
   }
 
   export type HistoryUncheckedCreateWithoutProductInput = {
@@ -27816,6 +35405,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     userId: string
+    positionId?: string | null
     kind: $Enums.HistoryKind
     status?: $Enums.HistoryStatus
     amount: Decimal | DecimalJsLike | number | string
@@ -27867,62 +35457,191 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type ProductMetricDailyUpsertWithWhereUniqueWithoutProductInput = {
+  export type ProductMetricDailyCreateWithoutProductInput = {
+    id?: string
+    date: Date | string
+    totalBalance: Decimal | DecimalJsLike | number | string
+    roi: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductMetricDailyUncheckedCreateWithoutProductInput = {
+    id?: string
+    date: Date | string
+    totalBalance: Decimal | DecimalJsLike | number | string
+    roi: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductMetricDailyCreateOrConnectWithoutProductInput = {
     where: ProductMetricDailyWhereUniqueInput
-    update: XOR<ProductMetricDailyUpdateWithoutProductInput, ProductMetricDailyUncheckedUpdateWithoutProductInput>
     create: XOR<ProductMetricDailyCreateWithoutProductInput, ProductMetricDailyUncheckedCreateWithoutProductInput>
   }
 
-  export type ProductMetricDailyUpdateWithWhereUniqueWithoutProductInput = {
-    where: ProductMetricDailyWhereUniqueInput
-    data: XOR<ProductMetricDailyUpdateWithoutProductInput, ProductMetricDailyUncheckedUpdateWithoutProductInput>
+  export type ProductMetricDailyCreateManyProductInputEnvelope = {
+    data: ProductMetricDailyCreateManyProductInput | ProductMetricDailyCreateManyProductInput[]
+    skipDuplicates?: boolean
   }
 
-  export type ProductMetricDailyUpdateManyWithWhereWithoutProductInput = {
-    where: ProductMetricDailyScalarWhereInput
-    data: XOR<ProductMetricDailyUpdateManyMutationInput, ProductMetricDailyUncheckedUpdateManyWithoutProductInput>
+  export type ProductYieldTierCreateWithoutProductInput = {
+    id?: string
+    minDays: number
+    aprBps: number
+    priority?: number
   }
 
-  export type ProductMetricDailyScalarWhereInput = {
-    AND?: ProductMetricDailyScalarWhereInput | ProductMetricDailyScalarWhereInput[]
-    OR?: ProductMetricDailyScalarWhereInput[]
-    NOT?: ProductMetricDailyScalarWhereInput | ProductMetricDailyScalarWhereInput[]
-    id?: UuidFilter<"ProductMetricDaily"> | string
-    productId?: UuidFilter<"ProductMetricDaily"> | string
-    date?: DateTimeFilter<"ProductMetricDaily"> | Date | string
-    totalBalance?: DecimalFilter<"ProductMetricDaily"> | Decimal | DecimalJsLike | number | string
-    roi?: DecimalFilter<"ProductMetricDaily"> | Decimal | DecimalJsLike | number | string
-    createdAt?: DateTimeFilter<"ProductMetricDaily"> | Date | string
-    updatedAt?: DateTimeFilter<"ProductMetricDaily"> | Date | string
+  export type ProductYieldTierUncheckedCreateWithoutProductInput = {
+    id?: string
+    minDays: number
+    aprBps: number
+    priority?: number
   }
 
-  export type UserPositionUpsertWithWhereUniqueWithoutProductInput = {
+  export type ProductYieldTierCreateOrConnectWithoutProductInput = {
+    where: ProductYieldTierWhereUniqueInput
+    create: XOR<ProductYieldTierCreateWithoutProductInput, ProductYieldTierUncheckedCreateWithoutProductInput>
+  }
+
+  export type ProductYieldTierCreateManyProductInputEnvelope = {
+    data: ProductYieldTierCreateManyProductInput | ProductYieldTierCreateManyProductInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserPositionCreateWithoutProductInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    quantity: Decimal | DecimalJsLike | number | string
+    amount: Decimal | DecimalJsLike | number | string
+    startDate: Date | string
+    endDate: Date | string
+    status?: $Enums.PositionStatus
+    haltedAt?: Date | string | null
+    closedAt?: Date | string | null
+    accruedKrw?: number
+    availableKrw?: number
+    lastAccruedAt?: Date | string
+    user: UserCreateNestedOneWithoutPositionsInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutPositionInput
+    histories?: HistoryCreateNestedManyWithoutPositionInput
+  }
+
+  export type UserPositionUncheckedCreateWithoutProductInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    userId: string
+    quantity: Decimal | DecimalJsLike | number | string
+    amount: Decimal | DecimalJsLike | number | string
+    startDate: Date | string
+    endDate: Date | string
+    status?: $Enums.PositionStatus
+    haltedAt?: Date | string | null
+    closedAt?: Date | string | null
+    accruedKrw?: number
+    availableKrw?: number
+    lastAccruedAt?: Date | string
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutPositionInput
+    histories?: HistoryUncheckedCreateNestedManyWithoutPositionInput
+  }
+
+  export type UserPositionCreateOrConnectWithoutProductInput = {
     where: UserPositionWhereUniqueInput
-    update: XOR<UserPositionUpdateWithoutProductInput, UserPositionUncheckedUpdateWithoutProductInput>
     create: XOR<UserPositionCreateWithoutProductInput, UserPositionUncheckedCreateWithoutProductInput>
   }
 
-  export type UserPositionUpdateWithWhereUniqueWithoutProductInput = {
-    where: UserPositionWhereUniqueInput
-    data: XOR<UserPositionUpdateWithoutProductInput, UserPositionUncheckedUpdateWithoutProductInput>
+  export type UserPositionCreateManyProductInputEnvelope = {
+    data: UserPositionCreateManyProductInput | UserPositionCreateManyProductInput[]
+    skipDuplicates?: boolean
   }
 
-  export type UserPositionUpdateManyWithWhereWithoutProductInput = {
-    where: UserPositionScalarWhereInput
-    data: XOR<UserPositionUpdateManyMutationInput, UserPositionUncheckedUpdateManyWithoutProductInput>
+  export type WithdrawRequestCreateWithoutProductInput = {
+    id?: string
+    unit: string
+    amount: number
+    fee: number
+    receive: number
+    bank: string
+    account: string
+    holder: string
+    status?: $Enums.WithdrawStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    approvedAt?: Date | string | null
+    rejectedAt?: Date | string | null
+    canceledAt?: Date | string | null
+    completedAt?: Date | string | null
+    beforeAmount?: Decimal | DecimalJsLike | number | string | null
+    afterAmount?: Decimal | DecimalJsLike | number | string | null
+    user: UserCreateNestedOneWithoutWithdrawRequestsInput
+    position: UserPositionCreateNestedOneWithoutWithdrawRequestsInput
   }
 
-  export type UserPositionScalarWhereInput = {
-    AND?: UserPositionScalarWhereInput | UserPositionScalarWhereInput[]
-    OR?: UserPositionScalarWhereInput[]
-    NOT?: UserPositionScalarWhereInput | UserPositionScalarWhereInput[]
-    id?: UuidFilter<"UserPosition"> | string
-    createdAt?: DateTimeFilter<"UserPosition"> | Date | string
-    updatedAt?: DateTimeFilter<"UserPosition"> | Date | string
-    userId?: UuidFilter<"UserPosition"> | string
-    productId?: UuidFilter<"UserPosition"> | string
-    quantity?: DecimalFilter<"UserPosition"> | Decimal | DecimalJsLike | number | string
-    amount?: DecimalFilter<"UserPosition"> | Decimal | DecimalJsLike | number | string
+  export type WithdrawRequestUncheckedCreateWithoutProductInput = {
+    id?: string
+    userId: string
+    positionId: string
+    unit: string
+    amount: number
+    fee: number
+    receive: number
+    bank: string
+    account: string
+    holder: string
+    status?: $Enums.WithdrawStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    approvedAt?: Date | string | null
+    rejectedAt?: Date | string | null
+    canceledAt?: Date | string | null
+    completedAt?: Date | string | null
+    beforeAmount?: Decimal | DecimalJsLike | number | string | null
+    afterAmount?: Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type WithdrawRequestCreateOrConnectWithoutProductInput = {
+    where: WithdrawRequestWhereUniqueInput
+    create: XOR<WithdrawRequestCreateWithoutProductInput, WithdrawRequestUncheckedCreateWithoutProductInput>
+  }
+
+  export type WithdrawRequestCreateManyProductInputEnvelope = {
+    data: WithdrawRequestCreateManyProductInput | WithdrawRequestCreateManyProductInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProductPublicCreateWithoutProductInput = {
+    shortDesc: string
+    longDesc: string
+    aprBps: number
+    minAmount: number
+    saleStartAt: Date | string
+    saleEndAt: Date | string
+    thumbnailUrl: string
+    targetAmount?: number
+    raisedAmount?: number
+    displayOrder?: number
+    updatedAt?: Date | string
+  }
+
+  export type ProductPublicUncheckedCreateWithoutProductInput = {
+    shortDesc: string
+    longDesc: string
+    aprBps: number
+    minAmount: number
+    saleStartAt: Date | string
+    saleEndAt: Date | string
+    thumbnailUrl: string
+    targetAmount?: number
+    raisedAmount?: number
+    displayOrder?: number
+    updatedAt?: Date | string
+  }
+
+  export type ProductPublicCreateOrConnectWithoutProductInput = {
+    where: ProductPublicWhereUniqueInput
+    create: XOR<ProductPublicCreateWithoutProductInput, ProductPublicUncheckedCreateWithoutProductInput>
   }
 
   export type HistoryUpsertWithWhereUniqueWithoutProductInput = {
@@ -27950,6 +35669,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"History"> | Date | string
     userId?: UuidFilter<"History"> | string
     productId?: UuidNullableFilter<"History"> | string | null
+    positionId?: UuidNullableFilter<"History"> | string | null
     kind?: EnumHistoryKindFilter<"History"> | $Enums.HistoryKind
     status?: EnumHistoryStatusFilter<"History"> | $Enums.HistoryStatus
     amount?: DecimalFilter<"History"> | Decimal | DecimalJsLike | number | string
@@ -27979,18 +35699,201 @@ export namespace Prisma {
     data: XOR<OrderItemUpdateManyMutationInput, OrderItemUncheckedUpdateManyWithoutProductInput>
   }
 
+  export type ProductMetricDailyUpsertWithWhereUniqueWithoutProductInput = {
+    where: ProductMetricDailyWhereUniqueInput
+    update: XOR<ProductMetricDailyUpdateWithoutProductInput, ProductMetricDailyUncheckedUpdateWithoutProductInput>
+    create: XOR<ProductMetricDailyCreateWithoutProductInput, ProductMetricDailyUncheckedCreateWithoutProductInput>
+  }
+
+  export type ProductMetricDailyUpdateWithWhereUniqueWithoutProductInput = {
+    where: ProductMetricDailyWhereUniqueInput
+    data: XOR<ProductMetricDailyUpdateWithoutProductInput, ProductMetricDailyUncheckedUpdateWithoutProductInput>
+  }
+
+  export type ProductMetricDailyUpdateManyWithWhereWithoutProductInput = {
+    where: ProductMetricDailyScalarWhereInput
+    data: XOR<ProductMetricDailyUpdateManyMutationInput, ProductMetricDailyUncheckedUpdateManyWithoutProductInput>
+  }
+
+  export type ProductMetricDailyScalarWhereInput = {
+    AND?: ProductMetricDailyScalarWhereInput | ProductMetricDailyScalarWhereInput[]
+    OR?: ProductMetricDailyScalarWhereInput[]
+    NOT?: ProductMetricDailyScalarWhereInput | ProductMetricDailyScalarWhereInput[]
+    id?: UuidFilter<"ProductMetricDaily"> | string
+    productId?: UuidFilter<"ProductMetricDaily"> | string
+    date?: DateTimeFilter<"ProductMetricDaily"> | Date | string
+    totalBalance?: DecimalFilter<"ProductMetricDaily"> | Decimal | DecimalJsLike | number | string
+    roi?: DecimalFilter<"ProductMetricDaily"> | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFilter<"ProductMetricDaily"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductMetricDaily"> | Date | string
+  }
+
+  export type ProductYieldTierUpsertWithWhereUniqueWithoutProductInput = {
+    where: ProductYieldTierWhereUniqueInput
+    update: XOR<ProductYieldTierUpdateWithoutProductInput, ProductYieldTierUncheckedUpdateWithoutProductInput>
+    create: XOR<ProductYieldTierCreateWithoutProductInput, ProductYieldTierUncheckedCreateWithoutProductInput>
+  }
+
+  export type ProductYieldTierUpdateWithWhereUniqueWithoutProductInput = {
+    where: ProductYieldTierWhereUniqueInput
+    data: XOR<ProductYieldTierUpdateWithoutProductInput, ProductYieldTierUncheckedUpdateWithoutProductInput>
+  }
+
+  export type ProductYieldTierUpdateManyWithWhereWithoutProductInput = {
+    where: ProductYieldTierScalarWhereInput
+    data: XOR<ProductYieldTierUpdateManyMutationInput, ProductYieldTierUncheckedUpdateManyWithoutProductInput>
+  }
+
+  export type ProductYieldTierScalarWhereInput = {
+    AND?: ProductYieldTierScalarWhereInput | ProductYieldTierScalarWhereInput[]
+    OR?: ProductYieldTierScalarWhereInput[]
+    NOT?: ProductYieldTierScalarWhereInput | ProductYieldTierScalarWhereInput[]
+    id?: UuidFilter<"ProductYieldTier"> | string
+    productId?: UuidFilter<"ProductYieldTier"> | string
+    minDays?: IntFilter<"ProductYieldTier"> | number
+    aprBps?: IntFilter<"ProductYieldTier"> | number
+    priority?: IntFilter<"ProductYieldTier"> | number
+  }
+
+  export type UserPositionUpsertWithWhereUniqueWithoutProductInput = {
+    where: UserPositionWhereUniqueInput
+    update: XOR<UserPositionUpdateWithoutProductInput, UserPositionUncheckedUpdateWithoutProductInput>
+    create: XOR<UserPositionCreateWithoutProductInput, UserPositionUncheckedCreateWithoutProductInput>
+  }
+
+  export type UserPositionUpdateWithWhereUniqueWithoutProductInput = {
+    where: UserPositionWhereUniqueInput
+    data: XOR<UserPositionUpdateWithoutProductInput, UserPositionUncheckedUpdateWithoutProductInput>
+  }
+
+  export type UserPositionUpdateManyWithWhereWithoutProductInput = {
+    where: UserPositionScalarWhereInput
+    data: XOR<UserPositionUpdateManyMutationInput, UserPositionUncheckedUpdateManyWithoutProductInput>
+  }
+
+  export type UserPositionScalarWhereInput = {
+    AND?: UserPositionScalarWhereInput | UserPositionScalarWhereInput[]
+    OR?: UserPositionScalarWhereInput[]
+    NOT?: UserPositionScalarWhereInput | UserPositionScalarWhereInput[]
+    id?: UuidFilter<"UserPosition"> | string
+    createdAt?: DateTimeFilter<"UserPosition"> | Date | string
+    updatedAt?: DateTimeFilter<"UserPosition"> | Date | string
+    userId?: UuidFilter<"UserPosition"> | string
+    productId?: UuidFilter<"UserPosition"> | string
+    quantity?: DecimalFilter<"UserPosition"> | Decimal | DecimalJsLike | number | string
+    amount?: DecimalFilter<"UserPosition"> | Decimal | DecimalJsLike | number | string
+    startDate?: DateTimeFilter<"UserPosition"> | Date | string
+    endDate?: DateTimeFilter<"UserPosition"> | Date | string
+    status?: EnumPositionStatusFilter<"UserPosition"> | $Enums.PositionStatus
+    haltedAt?: DateTimeNullableFilter<"UserPosition"> | Date | string | null
+    closedAt?: DateTimeNullableFilter<"UserPosition"> | Date | string | null
+    accruedKrw?: IntFilter<"UserPosition"> | number
+    availableKrw?: IntFilter<"UserPosition"> | number
+    lastAccruedAt?: DateTimeFilter<"UserPosition"> | Date | string
+  }
+
+  export type WithdrawRequestUpsertWithWhereUniqueWithoutProductInput = {
+    where: WithdrawRequestWhereUniqueInput
+    update: XOR<WithdrawRequestUpdateWithoutProductInput, WithdrawRequestUncheckedUpdateWithoutProductInput>
+    create: XOR<WithdrawRequestCreateWithoutProductInput, WithdrawRequestUncheckedCreateWithoutProductInput>
+  }
+
+  export type WithdrawRequestUpdateWithWhereUniqueWithoutProductInput = {
+    where: WithdrawRequestWhereUniqueInput
+    data: XOR<WithdrawRequestUpdateWithoutProductInput, WithdrawRequestUncheckedUpdateWithoutProductInput>
+  }
+
+  export type WithdrawRequestUpdateManyWithWhereWithoutProductInput = {
+    where: WithdrawRequestScalarWhereInput
+    data: XOR<WithdrawRequestUpdateManyMutationInput, WithdrawRequestUncheckedUpdateManyWithoutProductInput>
+  }
+
+  export type WithdrawRequestScalarWhereInput = {
+    AND?: WithdrawRequestScalarWhereInput | WithdrawRequestScalarWhereInput[]
+    OR?: WithdrawRequestScalarWhereInput[]
+    NOT?: WithdrawRequestScalarWhereInput | WithdrawRequestScalarWhereInput[]
+    id?: StringFilter<"WithdrawRequest"> | string
+    userId?: UuidFilter<"WithdrawRequest"> | string
+    productId?: UuidFilter<"WithdrawRequest"> | string
+    positionId?: UuidFilter<"WithdrawRequest"> | string
+    unit?: StringFilter<"WithdrawRequest"> | string
+    amount?: IntFilter<"WithdrawRequest"> | number
+    fee?: IntFilter<"WithdrawRequest"> | number
+    receive?: IntFilter<"WithdrawRequest"> | number
+    bank?: StringFilter<"WithdrawRequest"> | string
+    account?: StringFilter<"WithdrawRequest"> | string
+    holder?: StringFilter<"WithdrawRequest"> | string
+    status?: EnumWithdrawStatusFilter<"WithdrawRequest"> | $Enums.WithdrawStatus
+    createdAt?: DateTimeFilter<"WithdrawRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"WithdrawRequest"> | Date | string
+    approvedAt?: DateTimeNullableFilter<"WithdrawRequest"> | Date | string | null
+    rejectedAt?: DateTimeNullableFilter<"WithdrawRequest"> | Date | string | null
+    canceledAt?: DateTimeNullableFilter<"WithdrawRequest"> | Date | string | null
+    completedAt?: DateTimeNullableFilter<"WithdrawRequest"> | Date | string | null
+    beforeAmount?: DecimalNullableFilter<"WithdrawRequest"> | Decimal | DecimalJsLike | number | string | null
+    afterAmount?: DecimalNullableFilter<"WithdrawRequest"> | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type ProductPublicUpsertWithoutProductInput = {
+    update: XOR<ProductPublicUpdateWithoutProductInput, ProductPublicUncheckedUpdateWithoutProductInput>
+    create: XOR<ProductPublicCreateWithoutProductInput, ProductPublicUncheckedCreateWithoutProductInput>
+    where?: ProductPublicWhereInput
+  }
+
+  export type ProductPublicUpdateToOneWithWhereWithoutProductInput = {
+    where?: ProductPublicWhereInput
+    data: XOR<ProductPublicUpdateWithoutProductInput, ProductPublicUncheckedUpdateWithoutProductInput>
+  }
+
+  export type ProductPublicUpdateWithoutProductInput = {
+    shortDesc?: StringFieldUpdateOperationsInput | string
+    longDesc?: StringFieldUpdateOperationsInput | string
+    aprBps?: IntFieldUpdateOperationsInput | number
+    minAmount?: IntFieldUpdateOperationsInput | number
+    saleStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    saleEndAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    thumbnailUrl?: StringFieldUpdateOperationsInput | string
+    targetAmount?: IntFieldUpdateOperationsInput | number
+    raisedAmount?: IntFieldUpdateOperationsInput | number
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductPublicUncheckedUpdateWithoutProductInput = {
+    shortDesc?: StringFieldUpdateOperationsInput | string
+    longDesc?: StringFieldUpdateOperationsInput | string
+    aprBps?: IntFieldUpdateOperationsInput | number
+    minAmount?: IntFieldUpdateOperationsInput | number
+    saleStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    saleEndAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    thumbnailUrl?: StringFieldUpdateOperationsInput | string
+    targetAmount?: IntFieldUpdateOperationsInput | number
+    raisedAmount?: IntFieldUpdateOperationsInput | number
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ProductCreateWithoutMetricsInput = {
     id?: string
     slug: string
     name: string
     description: string
     isActive?: boolean
+    canWithdraw?: boolean
+    unit?: string
     displayOrder?: number
     createdAt?: Date | string
     updatedAt?: Date | string
-    positions?: UserPositionCreateNestedManyWithoutProductInput
+    stoppedAt?: Date | string | null
+    termDays?: number | null
+    openAt?: Date | string | null
+    closeAt?: Date | string | null
     histories?: HistoryCreateNestedManyWithoutProductInput
     OrderItem?: OrderItemCreateNestedManyWithoutProductInput
+    yieldTiers?: ProductYieldTierCreateNestedManyWithoutProductInput
+    positions?: UserPositionCreateNestedManyWithoutProductInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutProductInput
+    public?: ProductPublicCreateNestedOneWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutMetricsInput = {
@@ -27999,12 +35902,21 @@ export namespace Prisma {
     name: string
     description: string
     isActive?: boolean
+    canWithdraw?: boolean
+    unit?: string
     displayOrder?: number
     createdAt?: Date | string
     updatedAt?: Date | string
-    positions?: UserPositionUncheckedCreateNestedManyWithoutProductInput
+    stoppedAt?: Date | string | null
+    termDays?: number | null
+    openAt?: Date | string | null
+    closeAt?: Date | string | null
     histories?: HistoryUncheckedCreateNestedManyWithoutProductInput
     OrderItem?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    yieldTiers?: ProductYieldTierUncheckedCreateNestedManyWithoutProductInput
+    positions?: UserPositionUncheckedCreateNestedManyWithoutProductInput
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutProductInput
+    public?: ProductPublicUncheckedCreateNestedOneWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutMetricsInput = {
@@ -28029,12 +35941,21 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    canWithdraw?: BoolFieldUpdateOperationsInput | boolean
+    unit?: StringFieldUpdateOperationsInput | string
     displayOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    positions?: UserPositionUpdateManyWithoutProductNestedInput
+    stoppedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    termDays?: NullableIntFieldUpdateOperationsInput | number | null
+    openAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closeAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     histories?: HistoryUpdateManyWithoutProductNestedInput
     OrderItem?: OrderItemUpdateManyWithoutProductNestedInput
+    yieldTiers?: ProductYieldTierUpdateManyWithoutProductNestedInput
+    positions?: UserPositionUpdateManyWithoutProductNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutProductNestedInput
+    public?: ProductPublicUpdateOneWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutMetricsInput = {
@@ -28043,75 +35964,237 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    canWithdraw?: BoolFieldUpdateOperationsInput | boolean
+    unit?: StringFieldUpdateOperationsInput | string
     displayOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    positions?: UserPositionUncheckedUpdateManyWithoutProductNestedInput
+    stoppedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    termDays?: NullableIntFieldUpdateOperationsInput | number | null
+    openAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closeAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     histories?: HistoryUncheckedUpdateManyWithoutProductNestedInput
     OrderItem?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    yieldTiers?: ProductYieldTierUncheckedUpdateManyWithoutProductNestedInput
+    positions?: UserPositionUncheckedUpdateManyWithoutProductNestedInput
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutProductNestedInput
+    public?: ProductPublicUncheckedUpdateOneWithoutProductNestedInput
   }
 
-  export type UserCreateWithoutSupportInquiryInput = {
+  export type ProductCreateWithoutPublicInput = {
     id?: string
+    slug: string
+    name: string
+    description: string
+    isActive?: boolean
+    canWithdraw?: boolean
+    unit?: string
+    displayOrder?: number
     createdAt?: Date | string
     updatedAt?: Date | string
-    email: string
-    role?: string
-    passwordHash: string
-    name: string
-    phone: string
-    marketingOptIn?: boolean
-    emailVerifiedAt?: Date | string | null
-    phoneVerifiedAt?: Date | string | null
-    dob?: Date | string | null
-    address?: string | null
-    addressDetail?: string | null
-    postcode?: string | null
-    referralCode: string
-    deletedAt?: Date | string | null
-    referrer?: UserCreateNestedOneWithoutRefereesInput
-    referees?: UserCreateNestedManyWithoutReferrerInput
-    bankAccounts?: BankAccountCreateNestedManyWithoutUserInput
-    positions?: UserPositionCreateNestedManyWithoutUserInput
-    histories?: HistoryCreateNestedManyWithoutUserInput
-    inquiries?: InquiryCreateNestedManyWithoutUserInput
-    marketingConsents?: MarketingConsentCreateNestedManyWithoutUserInput
-    InquiryAttachment?: InquiryAttachmentCreateNestedManyWithoutUploaderInput
-    Order?: OrderCreateNestedManyWithoutUserInput
+    stoppedAt?: Date | string | null
+    termDays?: number | null
+    openAt?: Date | string | null
+    closeAt?: Date | string | null
+    histories?: HistoryCreateNestedManyWithoutProductInput
+    OrderItem?: OrderItemCreateNestedManyWithoutProductInput
+    metrics?: ProductMetricDailyCreateNestedManyWithoutProductInput
+    yieldTiers?: ProductYieldTierCreateNestedManyWithoutProductInput
+    positions?: UserPositionCreateNestedManyWithoutProductInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutProductInput
   }
 
-  export type UserUncheckedCreateWithoutSupportInquiryInput = {
+  export type ProductUncheckedCreateWithoutPublicInput = {
     id?: string
+    slug: string
+    name: string
+    description: string
+    isActive?: boolean
+    canWithdraw?: boolean
+    unit?: string
+    displayOrder?: number
     createdAt?: Date | string
     updatedAt?: Date | string
-    email: string
-    role?: string
-    passwordHash: string
-    name: string
-    phone: string
-    marketingOptIn?: boolean
-    emailVerifiedAt?: Date | string | null
-    phoneVerifiedAt?: Date | string | null
-    dob?: Date | string | null
-    address?: string | null
-    addressDetail?: string | null
-    postcode?: string | null
-    referralCode: string
-    referrerId?: string | null
-    deletedAt?: Date | string | null
-    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
-    bankAccounts?: BankAccountUncheckedCreateNestedManyWithoutUserInput
-    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
-    histories?: HistoryUncheckedCreateNestedManyWithoutUserInput
-    inquiries?: InquiryUncheckedCreateNestedManyWithoutUserInput
-    marketingConsents?: MarketingConsentUncheckedCreateNestedManyWithoutUserInput
-    InquiryAttachment?: InquiryAttachmentUncheckedCreateNestedManyWithoutUploaderInput
-    Order?: OrderUncheckedCreateNestedManyWithoutUserInput
+    stoppedAt?: Date | string | null
+    termDays?: number | null
+    openAt?: Date | string | null
+    closeAt?: Date | string | null
+    histories?: HistoryUncheckedCreateNestedManyWithoutProductInput
+    OrderItem?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    metrics?: ProductMetricDailyUncheckedCreateNestedManyWithoutProductInput
+    yieldTiers?: ProductYieldTierUncheckedCreateNestedManyWithoutProductInput
+    positions?: UserPositionUncheckedCreateNestedManyWithoutProductInput
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutProductInput
   }
 
-  export type UserCreateOrConnectWithoutSupportInquiryInput = {
-    where: UserWhereUniqueInput
-    create: XOR<UserCreateWithoutSupportInquiryInput, UserUncheckedCreateWithoutSupportInquiryInput>
+  export type ProductCreateOrConnectWithoutPublicInput = {
+    where: ProductWhereUniqueInput
+    create: XOR<ProductCreateWithoutPublicInput, ProductUncheckedCreateWithoutPublicInput>
+  }
+
+  export type ProductUpsertWithoutPublicInput = {
+    update: XOR<ProductUpdateWithoutPublicInput, ProductUncheckedUpdateWithoutPublicInput>
+    create: XOR<ProductCreateWithoutPublicInput, ProductUncheckedCreateWithoutPublicInput>
+    where?: ProductWhereInput
+  }
+
+  export type ProductUpdateToOneWithWhereWithoutPublicInput = {
+    where?: ProductWhereInput
+    data: XOR<ProductUpdateWithoutPublicInput, ProductUncheckedUpdateWithoutPublicInput>
+  }
+
+  export type ProductUpdateWithoutPublicInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    canWithdraw?: BoolFieldUpdateOperationsInput | boolean
+    unit?: StringFieldUpdateOperationsInput | string
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    stoppedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    termDays?: NullableIntFieldUpdateOperationsInput | number | null
+    openAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closeAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    histories?: HistoryUpdateManyWithoutProductNestedInput
+    OrderItem?: OrderItemUpdateManyWithoutProductNestedInput
+    metrics?: ProductMetricDailyUpdateManyWithoutProductNestedInput
+    yieldTiers?: ProductYieldTierUpdateManyWithoutProductNestedInput
+    positions?: UserPositionUpdateManyWithoutProductNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductUncheckedUpdateWithoutPublicInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    canWithdraw?: BoolFieldUpdateOperationsInput | boolean
+    unit?: StringFieldUpdateOperationsInput | string
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    stoppedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    termDays?: NullableIntFieldUpdateOperationsInput | number | null
+    openAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closeAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    histories?: HistoryUncheckedUpdateManyWithoutProductNestedInput
+    OrderItem?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    metrics?: ProductMetricDailyUncheckedUpdateManyWithoutProductNestedInput
+    yieldTiers?: ProductYieldTierUncheckedUpdateManyWithoutProductNestedInput
+    positions?: UserPositionUncheckedUpdateManyWithoutProductNestedInput
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductCreateWithoutYieldTiersInput = {
+    id?: string
+    slug: string
+    name: string
+    description: string
+    isActive?: boolean
+    canWithdraw?: boolean
+    unit?: string
+    displayOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    stoppedAt?: Date | string | null
+    termDays?: number | null
+    openAt?: Date | string | null
+    closeAt?: Date | string | null
+    histories?: HistoryCreateNestedManyWithoutProductInput
+    OrderItem?: OrderItemCreateNestedManyWithoutProductInput
+    metrics?: ProductMetricDailyCreateNestedManyWithoutProductInput
+    positions?: UserPositionCreateNestedManyWithoutProductInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutProductInput
+    public?: ProductPublicCreateNestedOneWithoutProductInput
+  }
+
+  export type ProductUncheckedCreateWithoutYieldTiersInput = {
+    id?: string
+    slug: string
+    name: string
+    description: string
+    isActive?: boolean
+    canWithdraw?: boolean
+    unit?: string
+    displayOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    stoppedAt?: Date | string | null
+    termDays?: number | null
+    openAt?: Date | string | null
+    closeAt?: Date | string | null
+    histories?: HistoryUncheckedCreateNestedManyWithoutProductInput
+    OrderItem?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    metrics?: ProductMetricDailyUncheckedCreateNestedManyWithoutProductInput
+    positions?: UserPositionUncheckedCreateNestedManyWithoutProductInput
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutProductInput
+    public?: ProductPublicUncheckedCreateNestedOneWithoutProductInput
+  }
+
+  export type ProductCreateOrConnectWithoutYieldTiersInput = {
+    where: ProductWhereUniqueInput
+    create: XOR<ProductCreateWithoutYieldTiersInput, ProductUncheckedCreateWithoutYieldTiersInput>
+  }
+
+  export type ProductUpsertWithoutYieldTiersInput = {
+    update: XOR<ProductUpdateWithoutYieldTiersInput, ProductUncheckedUpdateWithoutYieldTiersInput>
+    create: XOR<ProductCreateWithoutYieldTiersInput, ProductUncheckedCreateWithoutYieldTiersInput>
+    where?: ProductWhereInput
+  }
+
+  export type ProductUpdateToOneWithWhereWithoutYieldTiersInput = {
+    where?: ProductWhereInput
+    data: XOR<ProductUpdateWithoutYieldTiersInput, ProductUncheckedUpdateWithoutYieldTiersInput>
+  }
+
+  export type ProductUpdateWithoutYieldTiersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    canWithdraw?: BoolFieldUpdateOperationsInput | boolean
+    unit?: StringFieldUpdateOperationsInput | string
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    stoppedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    termDays?: NullableIntFieldUpdateOperationsInput | number | null
+    openAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closeAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    histories?: HistoryUpdateManyWithoutProductNestedInput
+    OrderItem?: OrderItemUpdateManyWithoutProductNestedInput
+    metrics?: ProductMetricDailyUpdateManyWithoutProductNestedInput
+    positions?: UserPositionUpdateManyWithoutProductNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutProductNestedInput
+    public?: ProductPublicUpdateOneWithoutProductNestedInput
+  }
+
+  export type ProductUncheckedUpdateWithoutYieldTiersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    canWithdraw?: BoolFieldUpdateOperationsInput | boolean
+    unit?: StringFieldUpdateOperationsInput | string
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    stoppedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    termDays?: NullableIntFieldUpdateOperationsInput | number | null
+    openAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closeAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    histories?: HistoryUncheckedUpdateManyWithoutProductNestedInput
+    OrderItem?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    metrics?: ProductMetricDailyUncheckedUpdateManyWithoutProductNestedInput
+    positions?: UserPositionUncheckedUpdateManyWithoutProductNestedInput
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutProductNestedInput
+    public?: ProductPublicUncheckedUpdateOneWithoutProductNestedInput
   }
 
   export type SupportFileCreateWithoutInquiryInput = {
@@ -28150,73 +36233,71 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type UserUpsertWithoutSupportInquiryInput = {
-    update: XOR<UserUpdateWithoutSupportInquiryInput, UserUncheckedUpdateWithoutSupportInquiryInput>
+  export type UserCreateWithoutSupportInquiryInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    email: string
+    role?: string
+    passwordHash: string
+    name: string
+    phone: string
+    marketingOptIn?: boolean
+    emailVerifiedAt?: Date | string | null
+    phoneVerifiedAt?: Date | string | null
+    dob?: Date | string | null
+    address?: string | null
+    addressDetail?: string | null
+    postcode?: string | null
+    referralCode: string
+    deletedAt?: Date | string | null
+    bankAccounts?: BankAccountCreateNestedManyWithoutUserInput
+    histories?: HistoryCreateNestedManyWithoutUserInput
+    inquiries?: InquiryCreateNestedManyWithoutUserInput
+    InquiryAttachment?: InquiryAttachmentCreateNestedManyWithoutUploaderInput
+    marketingConsents?: MarketingConsentCreateNestedManyWithoutUserInput
+    Order?: OrderCreateNestedManyWithoutUserInput
+    referrer?: UserCreateNestedOneWithoutRefereesInput
+    referees?: UserCreateNestedManyWithoutReferrerInput
+    positions?: UserPositionCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutSupportInquiryInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    email: string
+    role?: string
+    passwordHash: string
+    name: string
+    phone: string
+    marketingOptIn?: boolean
+    emailVerifiedAt?: Date | string | null
+    phoneVerifiedAt?: Date | string | null
+    dob?: Date | string | null
+    address?: string | null
+    addressDetail?: string | null
+    postcode?: string | null
+    referralCode: string
+    referrerId?: string | null
+    deletedAt?: Date | string | null
+    bankAccounts?: BankAccountUncheckedCreateNestedManyWithoutUserInput
+    histories?: HistoryUncheckedCreateNestedManyWithoutUserInput
+    inquiries?: InquiryUncheckedCreateNestedManyWithoutUserInput
+    InquiryAttachment?: InquiryAttachmentUncheckedCreateNestedManyWithoutUploaderInput
+    marketingConsents?: MarketingConsentUncheckedCreateNestedManyWithoutUserInput
+    Order?: OrderUncheckedCreateNestedManyWithoutUserInput
+    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
+    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutSupportInquiryInput = {
+    where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutSupportInquiryInput, UserUncheckedCreateWithoutSupportInquiryInput>
-    where?: UserWhereInput
-  }
-
-  export type UserUpdateToOneWithWhereWithoutSupportInquiryInput = {
-    where?: UserWhereInput
-    data: XOR<UserUpdateWithoutSupportInquiryInput, UserUncheckedUpdateWithoutSupportInquiryInput>
-  }
-
-  export type UserUpdateWithoutSupportInquiryInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    email?: StringFieldUpdateOperationsInput | string
-    role?: StringFieldUpdateOperationsInput | string
-    passwordHash?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
-    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    address?: NullableStringFieldUpdateOperationsInput | string | null
-    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
-    postcode?: NullableStringFieldUpdateOperationsInput | string | null
-    referralCode?: StringFieldUpdateOperationsInput | string
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    referrer?: UserUpdateOneWithoutRefereesNestedInput
-    referees?: UserUpdateManyWithoutReferrerNestedInput
-    bankAccounts?: BankAccountUpdateManyWithoutUserNestedInput
-    positions?: UserPositionUpdateManyWithoutUserNestedInput
-    histories?: HistoryUpdateManyWithoutUserNestedInput
-    inquiries?: InquiryUpdateManyWithoutUserNestedInput
-    marketingConsents?: MarketingConsentUpdateManyWithoutUserNestedInput
-    InquiryAttachment?: InquiryAttachmentUpdateManyWithoutUploaderNestedInput
-    Order?: OrderUpdateManyWithoutUserNestedInput
-  }
-
-  export type UserUncheckedUpdateWithoutSupportInquiryInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    email?: StringFieldUpdateOperationsInput | string
-    role?: StringFieldUpdateOperationsInput | string
-    passwordHash?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
-    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    address?: NullableStringFieldUpdateOperationsInput | string | null
-    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
-    postcode?: NullableStringFieldUpdateOperationsInput | string | null
-    referralCode?: StringFieldUpdateOperationsInput | string
-    referrerId?: NullableStringFieldUpdateOperationsInput | string | null
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
-    bankAccounts?: BankAccountUncheckedUpdateManyWithoutUserNestedInput
-    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
-    histories?: HistoryUncheckedUpdateManyWithoutUserNestedInput
-    inquiries?: InquiryUncheckedUpdateManyWithoutUserNestedInput
-    marketingConsents?: MarketingConsentUncheckedUpdateManyWithoutUserNestedInput
-    InquiryAttachment?: InquiryAttachmentUncheckedUpdateManyWithoutUploaderNestedInput
-    Order?: OrderUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SupportFileUpsertWithWhereUniqueWithoutInquiryInput = {
@@ -28250,6 +36331,79 @@ export namespace Prisma {
     scanStatus?: EnumScanStatusFilter<"SupportFile"> | $Enums.ScanStatus
     scannedAt?: DateTimeNullableFilter<"SupportFile"> | Date | string | null
     checksumSHA256?: StringNullableFilter<"SupportFile"> | string | null
+  }
+
+  export type UserUpsertWithoutSupportInquiryInput = {
+    update: XOR<UserUpdateWithoutSupportInquiryInput, UserUncheckedUpdateWithoutSupportInquiryInput>
+    create: XOR<UserCreateWithoutSupportInquiryInput, UserUncheckedCreateWithoutSupportInquiryInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutSupportInquiryInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutSupportInquiryInput, UserUncheckedUpdateWithoutSupportInquiryInput>
+  }
+
+  export type UserUpdateWithoutSupportInquiryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
+    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
+    postcode?: NullableStringFieldUpdateOperationsInput | string | null
+    referralCode?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankAccounts?: BankAccountUpdateManyWithoutUserNestedInput
+    histories?: HistoryUpdateManyWithoutUserNestedInput
+    inquiries?: InquiryUpdateManyWithoutUserNestedInput
+    InquiryAttachment?: InquiryAttachmentUpdateManyWithoutUploaderNestedInput
+    marketingConsents?: MarketingConsentUpdateManyWithoutUserNestedInput
+    Order?: OrderUpdateManyWithoutUserNestedInput
+    referrer?: UserUpdateOneWithoutRefereesNestedInput
+    referees?: UserUpdateManyWithoutReferrerNestedInput
+    positions?: UserPositionUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutSupportInquiryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
+    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
+    postcode?: NullableStringFieldUpdateOperationsInput | string | null
+    referralCode?: StringFieldUpdateOperationsInput | string
+    referrerId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankAccounts?: BankAccountUncheckedUpdateManyWithoutUserNestedInput
+    histories?: HistoryUncheckedUpdateManyWithoutUserNestedInput
+    inquiries?: InquiryUncheckedUpdateManyWithoutUserNestedInput
+    InquiryAttachment?: InquiryAttachmentUncheckedUpdateManyWithoutUploaderNestedInput
+    marketingConsents?: MarketingConsentUncheckedUpdateManyWithoutUserNestedInput
+    Order?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
+    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SupportInquiryCreateWithoutFilesInput = {
@@ -28332,137 +36486,6 @@ export namespace Prisma {
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
-  export type UserCreateWithoutRefereesInput = {
-    id?: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    email: string
-    role?: string
-    passwordHash: string
-    name: string
-    phone: string
-    marketingOptIn?: boolean
-    emailVerifiedAt?: Date | string | null
-    phoneVerifiedAt?: Date | string | null
-    dob?: Date | string | null
-    address?: string | null
-    addressDetail?: string | null
-    postcode?: string | null
-    referralCode: string
-    deletedAt?: Date | string | null
-    referrer?: UserCreateNestedOneWithoutRefereesInput
-    bankAccounts?: BankAccountCreateNestedManyWithoutUserInput
-    positions?: UserPositionCreateNestedManyWithoutUserInput
-    histories?: HistoryCreateNestedManyWithoutUserInput
-    inquiries?: InquiryCreateNestedManyWithoutUserInput
-    marketingConsents?: MarketingConsentCreateNestedManyWithoutUserInput
-    SupportInquiry?: SupportInquiryCreateNestedManyWithoutUserInput
-    InquiryAttachment?: InquiryAttachmentCreateNestedManyWithoutUploaderInput
-    Order?: OrderCreateNestedManyWithoutUserInput
-  }
-
-  export type UserUncheckedCreateWithoutRefereesInput = {
-    id?: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    email: string
-    role?: string
-    passwordHash: string
-    name: string
-    phone: string
-    marketingOptIn?: boolean
-    emailVerifiedAt?: Date | string | null
-    phoneVerifiedAt?: Date | string | null
-    dob?: Date | string | null
-    address?: string | null
-    addressDetail?: string | null
-    postcode?: string | null
-    referralCode: string
-    referrerId?: string | null
-    deletedAt?: Date | string | null
-    bankAccounts?: BankAccountUncheckedCreateNestedManyWithoutUserInput
-    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
-    histories?: HistoryUncheckedCreateNestedManyWithoutUserInput
-    inquiries?: InquiryUncheckedCreateNestedManyWithoutUserInput
-    marketingConsents?: MarketingConsentUncheckedCreateNestedManyWithoutUserInput
-    SupportInquiry?: SupportInquiryUncheckedCreateNestedManyWithoutUserInput
-    InquiryAttachment?: InquiryAttachmentUncheckedCreateNestedManyWithoutUploaderInput
-    Order?: OrderUncheckedCreateNestedManyWithoutUserInput
-  }
-
-  export type UserCreateOrConnectWithoutRefereesInput = {
-    where: UserWhereUniqueInput
-    create: XOR<UserCreateWithoutRefereesInput, UserUncheckedCreateWithoutRefereesInput>
-  }
-
-  export type UserCreateWithoutReferrerInput = {
-    id?: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    email: string
-    role?: string
-    passwordHash: string
-    name: string
-    phone: string
-    marketingOptIn?: boolean
-    emailVerifiedAt?: Date | string | null
-    phoneVerifiedAt?: Date | string | null
-    dob?: Date | string | null
-    address?: string | null
-    addressDetail?: string | null
-    postcode?: string | null
-    referralCode: string
-    deletedAt?: Date | string | null
-    referees?: UserCreateNestedManyWithoutReferrerInput
-    bankAccounts?: BankAccountCreateNestedManyWithoutUserInput
-    positions?: UserPositionCreateNestedManyWithoutUserInput
-    histories?: HistoryCreateNestedManyWithoutUserInput
-    inquiries?: InquiryCreateNestedManyWithoutUserInput
-    marketingConsents?: MarketingConsentCreateNestedManyWithoutUserInput
-    SupportInquiry?: SupportInquiryCreateNestedManyWithoutUserInput
-    InquiryAttachment?: InquiryAttachmentCreateNestedManyWithoutUploaderInput
-    Order?: OrderCreateNestedManyWithoutUserInput
-  }
-
-  export type UserUncheckedCreateWithoutReferrerInput = {
-    id?: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    email: string
-    role?: string
-    passwordHash: string
-    name: string
-    phone: string
-    marketingOptIn?: boolean
-    emailVerifiedAt?: Date | string | null
-    phoneVerifiedAt?: Date | string | null
-    dob?: Date | string | null
-    address?: string | null
-    addressDetail?: string | null
-    postcode?: string | null
-    referralCode: string
-    deletedAt?: Date | string | null
-    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
-    bankAccounts?: BankAccountUncheckedCreateNestedManyWithoutUserInput
-    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
-    histories?: HistoryUncheckedCreateNestedManyWithoutUserInput
-    inquiries?: InquiryUncheckedCreateNestedManyWithoutUserInput
-    marketingConsents?: MarketingConsentUncheckedCreateNestedManyWithoutUserInput
-    SupportInquiry?: SupportInquiryUncheckedCreateNestedManyWithoutUserInput
-    InquiryAttachment?: InquiryAttachmentUncheckedCreateNestedManyWithoutUploaderInput
-    Order?: OrderUncheckedCreateNestedManyWithoutUserInput
-  }
-
-  export type UserCreateOrConnectWithoutReferrerInput = {
-    where: UserWhereUniqueInput
-    create: XOR<UserCreateWithoutReferrerInput, UserUncheckedCreateWithoutReferrerInput>
-  }
-
-  export type UserCreateManyReferrerInputEnvelope = {
-    data: UserCreateManyReferrerInput | UserCreateManyReferrerInput[]
-    skipDuplicates?: boolean
-  }
-
   export type BankAccountCreateWithoutUserInput = {
     id?: string
     createdAt?: Date | string
@@ -28521,34 +36544,6 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type UserPositionCreateWithoutUserInput = {
-    id?: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    quantity: Decimal | DecimalJsLike | number | string
-    amount: Decimal | DecimalJsLike | number | string
-    product: ProductCreateNestedOneWithoutPositionsInput
-  }
-
-  export type UserPositionUncheckedCreateWithoutUserInput = {
-    id?: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    productId: string
-    quantity: Decimal | DecimalJsLike | number | string
-    amount: Decimal | DecimalJsLike | number | string
-  }
-
-  export type UserPositionCreateOrConnectWithoutUserInput = {
-    where: UserPositionWhereUniqueInput
-    create: XOR<UserPositionCreateWithoutUserInput, UserPositionUncheckedCreateWithoutUserInput>
-  }
-
-  export type UserPositionCreateManyUserInputEnvelope = {
-    data: UserPositionCreateManyUserInput | UserPositionCreateManyUserInput[]
-    skipDuplicates?: boolean
-  }
-
   export type HistoryCreateWithoutUserInput = {
     id?: string
     createdAt?: Date | string
@@ -28565,6 +36560,7 @@ export namespace Prisma {
     requestedAt?: Date | string
     processedAt?: Date | string | null
     product?: ProductCreateNestedOneWithoutHistoriesInput
+    position?: UserPositionCreateNestedOneWithoutHistoriesInput
   }
 
   export type HistoryUncheckedCreateWithoutUserInput = {
@@ -28572,6 +36568,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     productId?: string | null
+    positionId?: string | null
     kind: $Enums.HistoryKind
     status?: $Enums.HistoryStatus
     amount: Decimal | DecimalJsLike | number | string
@@ -28633,6 +36630,48 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type InquiryAttachmentCreateWithoutUploaderInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    fileName: string
+    fileUrl: string
+    fileSize?: number | null
+    mimeType?: string | null
+    checksumSHA256?: string | null
+    status?: $Enums.AttachmentStatus
+    isInline?: boolean
+    scanStatus?: $Enums.ScanStatus
+    scannedAt?: Date | string | null
+    inquiry: InquiryCreateNestedOneWithoutAttachmentsInput
+  }
+
+  export type InquiryAttachmentUncheckedCreateWithoutUploaderInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    inquiryId: string
+    fileName: string
+    fileUrl: string
+    fileSize?: number | null
+    mimeType?: string | null
+    checksumSHA256?: string | null
+    status?: $Enums.AttachmentStatus
+    isInline?: boolean
+    scanStatus?: $Enums.ScanStatus
+    scannedAt?: Date | string | null
+  }
+
+  export type InquiryAttachmentCreateOrConnectWithoutUploaderInput = {
+    where: InquiryAttachmentWhereUniqueInput
+    create: XOR<InquiryAttachmentCreateWithoutUploaderInput, InquiryAttachmentUncheckedCreateWithoutUploaderInput>
+  }
+
+  export type InquiryAttachmentCreateManyUploaderInputEnvelope = {
+    data: InquiryAttachmentCreateManyUploaderInput | InquiryAttachmentCreateManyUploaderInput[]
+    skipDuplicates?: boolean
+  }
+
   export type MarketingConsentCreateWithoutUserInput = {
     id?: string
     createdAt?: Date | string
@@ -28666,6 +36705,76 @@ export namespace Prisma {
 
   export type MarketingConsentCreateManyUserInputEnvelope = {
     data: MarketingConsentCreateManyUserInput | MarketingConsentCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OrderCreateWithoutUserInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    status?: $Enums.OrderStatus
+    totalCents: number
+    paidAt?: Date | string | null
+    paymentDueAt?: Date | string
+    idempotencyKey?: string | null
+    contractNo: string
+    contractDate: Date | string
+    completedAt?: Date | string | null
+    nameSnapshot: string
+    birthSnapshot: Date | string
+    emailSnapshot: string
+    phoneSnapshot: string
+    addressSnapshot: string
+    signatureSvg?: string | null
+    signatureHash?: string | null
+    approvedAt?: Date | string | null
+    approvedBy?: string | null
+    paidBy?: string | null
+    rejectReason?: string | null
+    cancelAt?: Date | string | null
+    cancelBy?: string | null
+    cancelYn?: boolean
+    documents?: OrderDocumentCreateNestedManyWithoutOrderInput
+    items?: OrderItemCreateNestedManyWithoutOrderInput
+  }
+
+  export type OrderUncheckedCreateWithoutUserInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    status?: $Enums.OrderStatus
+    totalCents: number
+    paidAt?: Date | string | null
+    paymentDueAt?: Date | string
+    idempotencyKey?: string | null
+    contractNo: string
+    contractDate: Date | string
+    completedAt?: Date | string | null
+    nameSnapshot: string
+    birthSnapshot: Date | string
+    emailSnapshot: string
+    phoneSnapshot: string
+    addressSnapshot: string
+    signatureSvg?: string | null
+    signatureHash?: string | null
+    approvedAt?: Date | string | null
+    approvedBy?: string | null
+    paidBy?: string | null
+    rejectReason?: string | null
+    cancelAt?: Date | string | null
+    cancelBy?: string | null
+    cancelYn?: boolean
+    documents?: OrderDocumentUncheckedCreateNestedManyWithoutOrderInput
+    items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
+  }
+
+  export type OrderCreateOrConnectWithoutUserInput = {
+    where: OrderWhereUniqueInput
+    create: XOR<OrderCreateWithoutUserInput, OrderUncheckedCreateWithoutUserInput>
+  }
+
+  export type OrderCreateManyUserInputEnvelope = {
+    data: OrderCreateManyUserInput | OrderCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -28711,225 +36820,269 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type InquiryAttachmentCreateWithoutUploaderInput = {
+  export type UserCreateWithoutRefereesInput = {
     id?: string
     createdAt?: Date | string
     updatedAt?: Date | string
-    fileName: string
-    fileUrl: string
-    fileSize?: number | null
-    mimeType?: string | null
-    checksumSHA256?: string | null
-    status?: $Enums.AttachmentStatus
-    isInline?: boolean
-    scanStatus?: $Enums.ScanStatus
-    scannedAt?: Date | string | null
-    inquiry: InquiryCreateNestedOneWithoutAttachmentsInput
+    email: string
+    role?: string
+    passwordHash: string
+    name: string
+    phone: string
+    marketingOptIn?: boolean
+    emailVerifiedAt?: Date | string | null
+    phoneVerifiedAt?: Date | string | null
+    dob?: Date | string | null
+    address?: string | null
+    addressDetail?: string | null
+    postcode?: string | null
+    referralCode: string
+    deletedAt?: Date | string | null
+    bankAccounts?: BankAccountCreateNestedManyWithoutUserInput
+    histories?: HistoryCreateNestedManyWithoutUserInput
+    inquiries?: InquiryCreateNestedManyWithoutUserInput
+    InquiryAttachment?: InquiryAttachmentCreateNestedManyWithoutUploaderInput
+    marketingConsents?: MarketingConsentCreateNestedManyWithoutUserInput
+    Order?: OrderCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryCreateNestedManyWithoutUserInput
+    referrer?: UserCreateNestedOneWithoutRefereesInput
+    positions?: UserPositionCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutUserInput
   }
 
-  export type InquiryAttachmentUncheckedCreateWithoutUploaderInput = {
+  export type UserUncheckedCreateWithoutRefereesInput = {
     id?: string
     createdAt?: Date | string
     updatedAt?: Date | string
-    inquiryId: string
-    fileName: string
-    fileUrl: string
-    fileSize?: number | null
-    mimeType?: string | null
-    checksumSHA256?: string | null
-    status?: $Enums.AttachmentStatus
-    isInline?: boolean
-    scanStatus?: $Enums.ScanStatus
-    scannedAt?: Date | string | null
+    email: string
+    role?: string
+    passwordHash: string
+    name: string
+    phone: string
+    marketingOptIn?: boolean
+    emailVerifiedAt?: Date | string | null
+    phoneVerifiedAt?: Date | string | null
+    dob?: Date | string | null
+    address?: string | null
+    addressDetail?: string | null
+    postcode?: string | null
+    referralCode: string
+    referrerId?: string | null
+    deletedAt?: Date | string | null
+    bankAccounts?: BankAccountUncheckedCreateNestedManyWithoutUserInput
+    histories?: HistoryUncheckedCreateNestedManyWithoutUserInput
+    inquiries?: InquiryUncheckedCreateNestedManyWithoutUserInput
+    InquiryAttachment?: InquiryAttachmentUncheckedCreateNestedManyWithoutUploaderInput
+    marketingConsents?: MarketingConsentUncheckedCreateNestedManyWithoutUserInput
+    Order?: OrderUncheckedCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryUncheckedCreateNestedManyWithoutUserInput
+    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type InquiryAttachmentCreateOrConnectWithoutUploaderInput = {
-    where: InquiryAttachmentWhereUniqueInput
-    create: XOR<InquiryAttachmentCreateWithoutUploaderInput, InquiryAttachmentUncheckedCreateWithoutUploaderInput>
-  }
-
-  export type InquiryAttachmentCreateManyUploaderInputEnvelope = {
-    data: InquiryAttachmentCreateManyUploaderInput | InquiryAttachmentCreateManyUploaderInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type OrderCreateWithoutUserInput = {
-    id?: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    status?: $Enums.OrderStatus
-    totalCents: number
-    paidAt?: Date | string | null
-    paidBy?: string | null
-    paymentDueAt?: Date | string
-    approvedAt?: Date | string | null
-    approvedBy?: string | null
-    rejectReason?: string | null
-    cancelYn?: boolean
-    cancelAt?: Date | string | null
-    cancelBy?: string | null
-    contractNo: string
-    contractDate: Date | string
-    completedAt?: Date | string | null
-    nameSnapshot: string
-    birthSnapshot: Date | string
-    emailSnapshot: string
-    phoneSnapshot: string
-    addressSnapshot: string
-    signatureSvg?: string | null
-    signatureHash?: string | null
-    idempotencyKey?: string | null
-    items?: OrderItemCreateNestedManyWithoutOrderInput
-    documents?: OrderDocumentCreateNestedManyWithoutOrderInput
-  }
-
-  export type OrderUncheckedCreateWithoutUserInput = {
-    id?: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    status?: $Enums.OrderStatus
-    totalCents: number
-    paidAt?: Date | string | null
-    paidBy?: string | null
-    paymentDueAt?: Date | string
-    approvedAt?: Date | string | null
-    approvedBy?: string | null
-    rejectReason?: string | null
-    cancelYn?: boolean
-    cancelAt?: Date | string | null
-    cancelBy?: string | null
-    contractNo: string
-    contractDate: Date | string
-    completedAt?: Date | string | null
-    nameSnapshot: string
-    birthSnapshot: Date | string
-    emailSnapshot: string
-    phoneSnapshot: string
-    addressSnapshot: string
-    signatureSvg?: string | null
-    signatureHash?: string | null
-    idempotencyKey?: string | null
-    items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
-    documents?: OrderDocumentUncheckedCreateNestedManyWithoutOrderInput
-  }
-
-  export type OrderCreateOrConnectWithoutUserInput = {
-    where: OrderWhereUniqueInput
-    create: XOR<OrderCreateWithoutUserInput, OrderUncheckedCreateWithoutUserInput>
-  }
-
-  export type OrderCreateManyUserInputEnvelope = {
-    data: OrderCreateManyUserInput | OrderCreateManyUserInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type UserUpsertWithoutRefereesInput = {
-    update: XOR<UserUpdateWithoutRefereesInput, UserUncheckedUpdateWithoutRefereesInput>
-    create: XOR<UserCreateWithoutRefereesInput, UserUncheckedCreateWithoutRefereesInput>
-    where?: UserWhereInput
-  }
-
-  export type UserUpdateToOneWithWhereWithoutRefereesInput = {
-    where?: UserWhereInput
-    data: XOR<UserUpdateWithoutRefereesInput, UserUncheckedUpdateWithoutRefereesInput>
-  }
-
-  export type UserUpdateWithoutRefereesInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    email?: StringFieldUpdateOperationsInput | string
-    role?: StringFieldUpdateOperationsInput | string
-    passwordHash?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
-    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    address?: NullableStringFieldUpdateOperationsInput | string | null
-    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
-    postcode?: NullableStringFieldUpdateOperationsInput | string | null
-    referralCode?: StringFieldUpdateOperationsInput | string
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    referrer?: UserUpdateOneWithoutRefereesNestedInput
-    bankAccounts?: BankAccountUpdateManyWithoutUserNestedInput
-    positions?: UserPositionUpdateManyWithoutUserNestedInput
-    histories?: HistoryUpdateManyWithoutUserNestedInput
-    inquiries?: InquiryUpdateManyWithoutUserNestedInput
-    marketingConsents?: MarketingConsentUpdateManyWithoutUserNestedInput
-    SupportInquiry?: SupportInquiryUpdateManyWithoutUserNestedInput
-    InquiryAttachment?: InquiryAttachmentUpdateManyWithoutUploaderNestedInput
-    Order?: OrderUpdateManyWithoutUserNestedInput
-  }
-
-  export type UserUncheckedUpdateWithoutRefereesInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    email?: StringFieldUpdateOperationsInput | string
-    role?: StringFieldUpdateOperationsInput | string
-    passwordHash?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
-    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    address?: NullableStringFieldUpdateOperationsInput | string | null
-    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
-    postcode?: NullableStringFieldUpdateOperationsInput | string | null
-    referralCode?: StringFieldUpdateOperationsInput | string
-    referrerId?: NullableStringFieldUpdateOperationsInput | string | null
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    bankAccounts?: BankAccountUncheckedUpdateManyWithoutUserNestedInput
-    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
-    histories?: HistoryUncheckedUpdateManyWithoutUserNestedInput
-    inquiries?: InquiryUncheckedUpdateManyWithoutUserNestedInput
-    marketingConsents?: MarketingConsentUncheckedUpdateManyWithoutUserNestedInput
-    SupportInquiry?: SupportInquiryUncheckedUpdateManyWithoutUserNestedInput
-    InquiryAttachment?: InquiryAttachmentUncheckedUpdateManyWithoutUploaderNestedInput
-    Order?: OrderUncheckedUpdateManyWithoutUserNestedInput
-  }
-
-  export type UserUpsertWithWhereUniqueWithoutReferrerInput = {
+  export type UserCreateOrConnectWithoutRefereesInput = {
     where: UserWhereUniqueInput
-    update: XOR<UserUpdateWithoutReferrerInput, UserUncheckedUpdateWithoutReferrerInput>
+    create: XOR<UserCreateWithoutRefereesInput, UserUncheckedCreateWithoutRefereesInput>
+  }
+
+  export type UserCreateWithoutReferrerInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    email: string
+    role?: string
+    passwordHash: string
+    name: string
+    phone: string
+    marketingOptIn?: boolean
+    emailVerifiedAt?: Date | string | null
+    phoneVerifiedAt?: Date | string | null
+    dob?: Date | string | null
+    address?: string | null
+    addressDetail?: string | null
+    postcode?: string | null
+    referralCode: string
+    deletedAt?: Date | string | null
+    bankAccounts?: BankAccountCreateNestedManyWithoutUserInput
+    histories?: HistoryCreateNestedManyWithoutUserInput
+    inquiries?: InquiryCreateNestedManyWithoutUserInput
+    InquiryAttachment?: InquiryAttachmentCreateNestedManyWithoutUploaderInput
+    marketingConsents?: MarketingConsentCreateNestedManyWithoutUserInput
+    Order?: OrderCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryCreateNestedManyWithoutUserInput
+    referees?: UserCreateNestedManyWithoutReferrerInput
+    positions?: UserPositionCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutReferrerInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    email: string
+    role?: string
+    passwordHash: string
+    name: string
+    phone: string
+    marketingOptIn?: boolean
+    emailVerifiedAt?: Date | string | null
+    phoneVerifiedAt?: Date | string | null
+    dob?: Date | string | null
+    address?: string | null
+    addressDetail?: string | null
+    postcode?: string | null
+    referralCode: string
+    deletedAt?: Date | string | null
+    bankAccounts?: BankAccountUncheckedCreateNestedManyWithoutUserInput
+    histories?: HistoryUncheckedCreateNestedManyWithoutUserInput
+    inquiries?: InquiryUncheckedCreateNestedManyWithoutUserInput
+    InquiryAttachment?: InquiryAttachmentUncheckedCreateNestedManyWithoutUploaderInput
+    marketingConsents?: MarketingConsentUncheckedCreateNestedManyWithoutUserInput
+    Order?: OrderUncheckedCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryUncheckedCreateNestedManyWithoutUserInput
+    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
+    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutReferrerInput = {
+    where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutReferrerInput, UserUncheckedCreateWithoutReferrerInput>
   }
 
-  export type UserUpdateWithWhereUniqueWithoutReferrerInput = {
-    where: UserWhereUniqueInput
-    data: XOR<UserUpdateWithoutReferrerInput, UserUncheckedUpdateWithoutReferrerInput>
+  export type UserCreateManyReferrerInputEnvelope = {
+    data: UserCreateManyReferrerInput | UserCreateManyReferrerInput[]
+    skipDuplicates?: boolean
   }
 
-  export type UserUpdateManyWithWhereWithoutReferrerInput = {
-    where: UserScalarWhereInput
-    data: XOR<UserUpdateManyMutationInput, UserUncheckedUpdateManyWithoutReferrerInput>
+  export type UserPositionCreateWithoutUserInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    quantity: Decimal | DecimalJsLike | number | string
+    amount: Decimal | DecimalJsLike | number | string
+    startDate: Date | string
+    endDate: Date | string
+    status?: $Enums.PositionStatus
+    haltedAt?: Date | string | null
+    closedAt?: Date | string | null
+    accruedKrw?: number
+    availableKrw?: number
+    lastAccruedAt?: Date | string
+    product: ProductCreateNestedOneWithoutPositionsInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutPositionInput
+    histories?: HistoryCreateNestedManyWithoutPositionInput
   }
 
-  export type UserScalarWhereInput = {
-    AND?: UserScalarWhereInput | UserScalarWhereInput[]
-    OR?: UserScalarWhereInput[]
-    NOT?: UserScalarWhereInput | UserScalarWhereInput[]
-    id?: UuidFilter<"User"> | string
-    createdAt?: DateTimeFilter<"User"> | Date | string
-    updatedAt?: DateTimeFilter<"User"> | Date | string
-    email?: StringFilter<"User"> | string
-    role?: StringFilter<"User"> | string
-    passwordHash?: StringFilter<"User"> | string
-    name?: StringFilter<"User"> | string
-    phone?: StringFilter<"User"> | string
-    marketingOptIn?: BoolFilter<"User"> | boolean
-    emailVerifiedAt?: DateTimeNullableFilter<"User"> | Date | string | null
-    phoneVerifiedAt?: DateTimeNullableFilter<"User"> | Date | string | null
-    dob?: DateTimeNullableFilter<"User"> | Date | string | null
-    address?: StringNullableFilter<"User"> | string | null
-    addressDetail?: StringNullableFilter<"User"> | string | null
-    postcode?: StringNullableFilter<"User"> | string | null
-    referralCode?: StringFilter<"User"> | string
-    referrerId?: UuidNullableFilter<"User"> | string | null
-    deletedAt?: DateTimeNullableFilter<"User"> | Date | string | null
+  export type UserPositionUncheckedCreateWithoutUserInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    productId: string
+    quantity: Decimal | DecimalJsLike | number | string
+    amount: Decimal | DecimalJsLike | number | string
+    startDate: Date | string
+    endDate: Date | string
+    status?: $Enums.PositionStatus
+    haltedAt?: Date | string | null
+    closedAt?: Date | string | null
+    accruedKrw?: number
+    availableKrw?: number
+    lastAccruedAt?: Date | string
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutPositionInput
+    histories?: HistoryUncheckedCreateNestedManyWithoutPositionInput
+  }
+
+  export type UserPositionCreateOrConnectWithoutUserInput = {
+    where: UserPositionWhereUniqueInput
+    create: XOR<UserPositionCreateWithoutUserInput, UserPositionUncheckedCreateWithoutUserInput>
+  }
+
+  export type UserPositionCreateManyUserInputEnvelope = {
+    data: UserPositionCreateManyUserInput | UserPositionCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type WithdrawDailyStatCreateWithoutUserInput = {
+    id: string
+    yyyymmdd: string
+    count?: number
+    updatedAt?: Date | string
+  }
+
+  export type WithdrawDailyStatUncheckedCreateWithoutUserInput = {
+    id: string
+    yyyymmdd: string
+    count?: number
+    updatedAt?: Date | string
+  }
+
+  export type WithdrawDailyStatCreateOrConnectWithoutUserInput = {
+    where: WithdrawDailyStatWhereUniqueInput
+    create: XOR<WithdrawDailyStatCreateWithoutUserInput, WithdrawDailyStatUncheckedCreateWithoutUserInput>
+  }
+
+  export type WithdrawDailyStatCreateManyUserInputEnvelope = {
+    data: WithdrawDailyStatCreateManyUserInput | WithdrawDailyStatCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type WithdrawRequestCreateWithoutUserInput = {
+    id?: string
+    unit: string
+    amount: number
+    fee: number
+    receive: number
+    bank: string
+    account: string
+    holder: string
+    status?: $Enums.WithdrawStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    approvedAt?: Date | string | null
+    rejectedAt?: Date | string | null
+    canceledAt?: Date | string | null
+    completedAt?: Date | string | null
+    beforeAmount?: Decimal | DecimalJsLike | number | string | null
+    afterAmount?: Decimal | DecimalJsLike | number | string | null
+    product: ProductCreateNestedOneWithoutWithdrawRequestsInput
+    position: UserPositionCreateNestedOneWithoutWithdrawRequestsInput
+  }
+
+  export type WithdrawRequestUncheckedCreateWithoutUserInput = {
+    id?: string
+    productId: string
+    positionId: string
+    unit: string
+    amount: number
+    fee: number
+    receive: number
+    bank: string
+    account: string
+    holder: string
+    status?: $Enums.WithdrawStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    approvedAt?: Date | string | null
+    rejectedAt?: Date | string | null
+    canceledAt?: Date | string | null
+    completedAt?: Date | string | null
+    beforeAmount?: Decimal | DecimalJsLike | number | string | null
+    afterAmount?: Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type WithdrawRequestCreateOrConnectWithoutUserInput = {
+    where: WithdrawRequestWhereUniqueInput
+    create: XOR<WithdrawRequestCreateWithoutUserInput, WithdrawRequestUncheckedCreateWithoutUserInput>
+  }
+
+  export type WithdrawRequestCreateManyUserInputEnvelope = {
+    data: WithdrawRequestCreateManyUserInput | WithdrawRequestCreateManyUserInput[]
+    skipDuplicates?: boolean
   }
 
   export type BankAccountUpsertWithWhereUniqueWithoutUserInput = {
@@ -28974,22 +37127,6 @@ export namespace Prisma {
     verifiedBy?: StringNullableFilter<"BankAccount"> | string | null
     verificationRef?: StringNullableFilter<"BankAccount"> | string | null
     metadata?: JsonNullableFilter<"BankAccount">
-  }
-
-  export type UserPositionUpsertWithWhereUniqueWithoutUserInput = {
-    where: UserPositionWhereUniqueInput
-    update: XOR<UserPositionUpdateWithoutUserInput, UserPositionUncheckedUpdateWithoutUserInput>
-    create: XOR<UserPositionCreateWithoutUserInput, UserPositionUncheckedCreateWithoutUserInput>
-  }
-
-  export type UserPositionUpdateWithWhereUniqueWithoutUserInput = {
-    where: UserPositionWhereUniqueInput
-    data: XOR<UserPositionUpdateWithoutUserInput, UserPositionUncheckedUpdateWithoutUserInput>
-  }
-
-  export type UserPositionUpdateManyWithWhereWithoutUserInput = {
-    where: UserPositionScalarWhereInput
-    data: XOR<UserPositionUpdateManyMutationInput, UserPositionUncheckedUpdateManyWithoutUserInput>
   }
 
   export type HistoryUpsertWithWhereUniqueWithoutUserInput = {
@@ -29041,6 +37178,22 @@ export namespace Prisma {
     assigneeId?: UuidNullableFilter<"Inquiry"> | string | null
   }
 
+  export type InquiryAttachmentUpsertWithWhereUniqueWithoutUploaderInput = {
+    where: InquiryAttachmentWhereUniqueInput
+    update: XOR<InquiryAttachmentUpdateWithoutUploaderInput, InquiryAttachmentUncheckedUpdateWithoutUploaderInput>
+    create: XOR<InquiryAttachmentCreateWithoutUploaderInput, InquiryAttachmentUncheckedCreateWithoutUploaderInput>
+  }
+
+  export type InquiryAttachmentUpdateWithWhereUniqueWithoutUploaderInput = {
+    where: InquiryAttachmentWhereUniqueInput
+    data: XOR<InquiryAttachmentUpdateWithoutUploaderInput, InquiryAttachmentUncheckedUpdateWithoutUploaderInput>
+  }
+
+  export type InquiryAttachmentUpdateManyWithWhereWithoutUploaderInput = {
+    where: InquiryAttachmentScalarWhereInput
+    data: XOR<InquiryAttachmentUpdateManyMutationInput, InquiryAttachmentUncheckedUpdateManyWithoutUploaderInput>
+  }
+
   export type MarketingConsentUpsertWithWhereUniqueWithoutUserInput = {
     where: MarketingConsentWhereUniqueInput
     update: XOR<MarketingConsentUpdateWithoutUserInput, MarketingConsentUncheckedUpdateWithoutUserInput>
@@ -29072,6 +37225,54 @@ export namespace Prisma {
     ipAddress?: StringNullableFilter<"MarketingConsent"> | string | null
     userAgent?: StringNullableFilter<"MarketingConsent"> | string | null
     locale?: StringNullableFilter<"MarketingConsent"> | string | null
+  }
+
+  export type OrderUpsertWithWhereUniqueWithoutUserInput = {
+    where: OrderWhereUniqueInput
+    update: XOR<OrderUpdateWithoutUserInput, OrderUncheckedUpdateWithoutUserInput>
+    create: XOR<OrderCreateWithoutUserInput, OrderUncheckedCreateWithoutUserInput>
+  }
+
+  export type OrderUpdateWithWhereUniqueWithoutUserInput = {
+    where: OrderWhereUniqueInput
+    data: XOR<OrderUpdateWithoutUserInput, OrderUncheckedUpdateWithoutUserInput>
+  }
+
+  export type OrderUpdateManyWithWhereWithoutUserInput = {
+    where: OrderScalarWhereInput
+    data: XOR<OrderUpdateManyMutationInput, OrderUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type OrderScalarWhereInput = {
+    AND?: OrderScalarWhereInput | OrderScalarWhereInput[]
+    OR?: OrderScalarWhereInput[]
+    NOT?: OrderScalarWhereInput | OrderScalarWhereInput[]
+    id?: UuidFilter<"Order"> | string
+    createdAt?: DateTimeFilter<"Order"> | Date | string
+    updatedAt?: DateTimeFilter<"Order"> | Date | string
+    userId?: UuidFilter<"Order"> | string
+    status?: EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
+    totalCents?: IntFilter<"Order"> | number
+    paidAt?: DateTimeNullableFilter<"Order"> | Date | string | null
+    paymentDueAt?: DateTimeFilter<"Order"> | Date | string
+    idempotencyKey?: StringNullableFilter<"Order"> | string | null
+    contractNo?: StringFilter<"Order"> | string
+    contractDate?: DateTimeFilter<"Order"> | Date | string
+    completedAt?: DateTimeNullableFilter<"Order"> | Date | string | null
+    nameSnapshot?: StringFilter<"Order"> | string
+    birthSnapshot?: DateTimeFilter<"Order"> | Date | string
+    emailSnapshot?: StringFilter<"Order"> | string
+    phoneSnapshot?: StringFilter<"Order"> | string
+    addressSnapshot?: StringFilter<"Order"> | string
+    signatureSvg?: StringNullableFilter<"Order"> | string | null
+    signatureHash?: StringNullableFilter<"Order"> | string | null
+    approvedAt?: DateTimeNullableFilter<"Order"> | Date | string | null
+    approvedBy?: StringNullableFilter<"Order"> | string | null
+    paidBy?: StringNullableFilter<"Order"> | string | null
+    rejectReason?: StringNullableFilter<"Order"> | string | null
+    cancelAt?: DateTimeNullableFilter<"Order"> | Date | string | null
+    cancelBy?: StringNullableFilter<"Order"> | string | null
+    cancelYn?: BoolFilter<"Order"> | boolean
   }
 
   export type SupportInquiryUpsertWithWhereUniqueWithoutUserInput = {
@@ -29109,68 +37310,227 @@ export namespace Prisma {
     userAgent?: StringNullableFilter<"SupportInquiry"> | string | null
   }
 
-  export type InquiryAttachmentUpsertWithWhereUniqueWithoutUploaderInput = {
-    where: InquiryAttachmentWhereUniqueInput
-    update: XOR<InquiryAttachmentUpdateWithoutUploaderInput, InquiryAttachmentUncheckedUpdateWithoutUploaderInput>
-    create: XOR<InquiryAttachmentCreateWithoutUploaderInput, InquiryAttachmentUncheckedCreateWithoutUploaderInput>
+  export type UserUpsertWithoutRefereesInput = {
+    update: XOR<UserUpdateWithoutRefereesInput, UserUncheckedUpdateWithoutRefereesInput>
+    create: XOR<UserCreateWithoutRefereesInput, UserUncheckedCreateWithoutRefereesInput>
+    where?: UserWhereInput
   }
 
-  export type InquiryAttachmentUpdateWithWhereUniqueWithoutUploaderInput = {
-    where: InquiryAttachmentWhereUniqueInput
-    data: XOR<InquiryAttachmentUpdateWithoutUploaderInput, InquiryAttachmentUncheckedUpdateWithoutUploaderInput>
+  export type UserUpdateToOneWithWhereWithoutRefereesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutRefereesInput, UserUncheckedUpdateWithoutRefereesInput>
   }
 
-  export type InquiryAttachmentUpdateManyWithWhereWithoutUploaderInput = {
-    where: InquiryAttachmentScalarWhereInput
-    data: XOR<InquiryAttachmentUpdateManyMutationInput, InquiryAttachmentUncheckedUpdateManyWithoutUploaderInput>
+  export type UserUpdateWithoutRefereesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
+    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
+    postcode?: NullableStringFieldUpdateOperationsInput | string | null
+    referralCode?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankAccounts?: BankAccountUpdateManyWithoutUserNestedInput
+    histories?: HistoryUpdateManyWithoutUserNestedInput
+    inquiries?: InquiryUpdateManyWithoutUserNestedInput
+    InquiryAttachment?: InquiryAttachmentUpdateManyWithoutUploaderNestedInput
+    marketingConsents?: MarketingConsentUpdateManyWithoutUserNestedInput
+    Order?: OrderUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUpdateManyWithoutUserNestedInput
+    referrer?: UserUpdateOneWithoutRefereesNestedInput
+    positions?: UserPositionUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutUserNestedInput
   }
 
-  export type OrderUpsertWithWhereUniqueWithoutUserInput = {
-    where: OrderWhereUniqueInput
-    update: XOR<OrderUpdateWithoutUserInput, OrderUncheckedUpdateWithoutUserInput>
-    create: XOR<OrderCreateWithoutUserInput, OrderUncheckedCreateWithoutUserInput>
+  export type UserUncheckedUpdateWithoutRefereesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
+    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
+    postcode?: NullableStringFieldUpdateOperationsInput | string | null
+    referralCode?: StringFieldUpdateOperationsInput | string
+    referrerId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankAccounts?: BankAccountUncheckedUpdateManyWithoutUserNestedInput
+    histories?: HistoryUncheckedUpdateManyWithoutUserNestedInput
+    inquiries?: InquiryUncheckedUpdateManyWithoutUserNestedInput
+    InquiryAttachment?: InquiryAttachmentUncheckedUpdateManyWithoutUploaderNestedInput
+    marketingConsents?: MarketingConsentUncheckedUpdateManyWithoutUserNestedInput
+    Order?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUncheckedUpdateManyWithoutUserNestedInput
+    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type OrderUpdateWithWhereUniqueWithoutUserInput = {
-    where: OrderWhereUniqueInput
-    data: XOR<OrderUpdateWithoutUserInput, OrderUncheckedUpdateWithoutUserInput>
+  export type UserUpsertWithWhereUniqueWithoutReferrerInput = {
+    where: UserWhereUniqueInput
+    update: XOR<UserUpdateWithoutReferrerInput, UserUncheckedUpdateWithoutReferrerInput>
+    create: XOR<UserCreateWithoutReferrerInput, UserUncheckedCreateWithoutReferrerInput>
   }
 
-  export type OrderUpdateManyWithWhereWithoutUserInput = {
-    where: OrderScalarWhereInput
-    data: XOR<OrderUpdateManyMutationInput, OrderUncheckedUpdateManyWithoutUserInput>
+  export type UserUpdateWithWhereUniqueWithoutReferrerInput = {
+    where: UserWhereUniqueInput
+    data: XOR<UserUpdateWithoutReferrerInput, UserUncheckedUpdateWithoutReferrerInput>
   }
 
-  export type OrderScalarWhereInput = {
-    AND?: OrderScalarWhereInput | OrderScalarWhereInput[]
-    OR?: OrderScalarWhereInput[]
-    NOT?: OrderScalarWhereInput | OrderScalarWhereInput[]
-    id?: UuidFilter<"Order"> | string
-    createdAt?: DateTimeFilter<"Order"> | Date | string
-    updatedAt?: DateTimeFilter<"Order"> | Date | string
-    userId?: UuidFilter<"Order"> | string
-    status?: EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
-    totalCents?: IntFilter<"Order"> | number
-    paidAt?: DateTimeNullableFilter<"Order"> | Date | string | null
-    paidBy?: StringNullableFilter<"Order"> | string | null
-    paymentDueAt?: DateTimeFilter<"Order"> | Date | string
-    approvedAt?: DateTimeNullableFilter<"Order"> | Date | string | null
-    approvedBy?: StringNullableFilter<"Order"> | string | null
-    rejectReason?: StringNullableFilter<"Order"> | string | null
-    cancelYn?: BoolFilter<"Order"> | boolean
-    cancelAt?: DateTimeNullableFilter<"Order"> | Date | string | null
-    cancelBy?: StringNullableFilter<"Order"> | string | null
-    contractNo?: StringFilter<"Order"> | string
-    contractDate?: DateTimeFilter<"Order"> | Date | string
-    completedAt?: DateTimeNullableFilter<"Order"> | Date | string | null
-    nameSnapshot?: StringFilter<"Order"> | string
-    birthSnapshot?: DateTimeFilter<"Order"> | Date | string
-    emailSnapshot?: StringFilter<"Order"> | string
-    phoneSnapshot?: StringFilter<"Order"> | string
-    addressSnapshot?: StringFilter<"Order"> | string
-    signatureSvg?: StringNullableFilter<"Order"> | string | null
-    signatureHash?: StringNullableFilter<"Order"> | string | null
-    idempotencyKey?: StringNullableFilter<"Order"> | string | null
+  export type UserUpdateManyWithWhereWithoutReferrerInput = {
+    where: UserScalarWhereInput
+    data: XOR<UserUpdateManyMutationInput, UserUncheckedUpdateManyWithoutReferrerInput>
+  }
+
+  export type UserScalarWhereInput = {
+    AND?: UserScalarWhereInput | UserScalarWhereInput[]
+    OR?: UserScalarWhereInput[]
+    NOT?: UserScalarWhereInput | UserScalarWhereInput[]
+    id?: UuidFilter<"User"> | string
+    createdAt?: DateTimeFilter<"User"> | Date | string
+    updatedAt?: DateTimeFilter<"User"> | Date | string
+    email?: StringFilter<"User"> | string
+    role?: StringFilter<"User"> | string
+    passwordHash?: StringFilter<"User"> | string
+    name?: StringFilter<"User"> | string
+    phone?: StringFilter<"User"> | string
+    marketingOptIn?: BoolFilter<"User"> | boolean
+    emailVerifiedAt?: DateTimeNullableFilter<"User"> | Date | string | null
+    phoneVerifiedAt?: DateTimeNullableFilter<"User"> | Date | string | null
+    dob?: DateTimeNullableFilter<"User"> | Date | string | null
+    address?: StringNullableFilter<"User"> | string | null
+    addressDetail?: StringNullableFilter<"User"> | string | null
+    postcode?: StringNullableFilter<"User"> | string | null
+    referralCode?: StringFilter<"User"> | string
+    referrerId?: UuidNullableFilter<"User"> | string | null
+    deletedAt?: DateTimeNullableFilter<"User"> | Date | string | null
+  }
+
+  export type UserPositionUpsertWithWhereUniqueWithoutUserInput = {
+    where: UserPositionWhereUniqueInput
+    update: XOR<UserPositionUpdateWithoutUserInput, UserPositionUncheckedUpdateWithoutUserInput>
+    create: XOR<UserPositionCreateWithoutUserInput, UserPositionUncheckedCreateWithoutUserInput>
+  }
+
+  export type UserPositionUpdateWithWhereUniqueWithoutUserInput = {
+    where: UserPositionWhereUniqueInput
+    data: XOR<UserPositionUpdateWithoutUserInput, UserPositionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type UserPositionUpdateManyWithWhereWithoutUserInput = {
+    where: UserPositionScalarWhereInput
+    data: XOR<UserPositionUpdateManyMutationInput, UserPositionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type WithdrawDailyStatUpsertWithWhereUniqueWithoutUserInput = {
+    where: WithdrawDailyStatWhereUniqueInput
+    update: XOR<WithdrawDailyStatUpdateWithoutUserInput, WithdrawDailyStatUncheckedUpdateWithoutUserInput>
+    create: XOR<WithdrawDailyStatCreateWithoutUserInput, WithdrawDailyStatUncheckedCreateWithoutUserInput>
+  }
+
+  export type WithdrawDailyStatUpdateWithWhereUniqueWithoutUserInput = {
+    where: WithdrawDailyStatWhereUniqueInput
+    data: XOR<WithdrawDailyStatUpdateWithoutUserInput, WithdrawDailyStatUncheckedUpdateWithoutUserInput>
+  }
+
+  export type WithdrawDailyStatUpdateManyWithWhereWithoutUserInput = {
+    where: WithdrawDailyStatScalarWhereInput
+    data: XOR<WithdrawDailyStatUpdateManyMutationInput, WithdrawDailyStatUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type WithdrawDailyStatScalarWhereInput = {
+    AND?: WithdrawDailyStatScalarWhereInput | WithdrawDailyStatScalarWhereInput[]
+    OR?: WithdrawDailyStatScalarWhereInput[]
+    NOT?: WithdrawDailyStatScalarWhereInput | WithdrawDailyStatScalarWhereInput[]
+    id?: StringFilter<"WithdrawDailyStat"> | string
+    userId?: UuidFilter<"WithdrawDailyStat"> | string
+    yyyymmdd?: StringFilter<"WithdrawDailyStat"> | string
+    count?: IntFilter<"WithdrawDailyStat"> | number
+    updatedAt?: DateTimeFilter<"WithdrawDailyStat"> | Date | string
+  }
+
+  export type WithdrawRequestUpsertWithWhereUniqueWithoutUserInput = {
+    where: WithdrawRequestWhereUniqueInput
+    update: XOR<WithdrawRequestUpdateWithoutUserInput, WithdrawRequestUncheckedUpdateWithoutUserInput>
+    create: XOR<WithdrawRequestCreateWithoutUserInput, WithdrawRequestUncheckedCreateWithoutUserInput>
+  }
+
+  export type WithdrawRequestUpdateWithWhereUniqueWithoutUserInput = {
+    where: WithdrawRequestWhereUniqueInput
+    data: XOR<WithdrawRequestUpdateWithoutUserInput, WithdrawRequestUncheckedUpdateWithoutUserInput>
+  }
+
+  export type WithdrawRequestUpdateManyWithWhereWithoutUserInput = {
+    where: WithdrawRequestScalarWhereInput
+    data: XOR<WithdrawRequestUpdateManyMutationInput, WithdrawRequestUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type ProductCreateWithoutPositionsInput = {
+    id?: string
+    slug: string
+    name: string
+    description: string
+    isActive?: boolean
+    canWithdraw?: boolean
+    unit?: string
+    displayOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    stoppedAt?: Date | string | null
+    termDays?: number | null
+    openAt?: Date | string | null
+    closeAt?: Date | string | null
+    histories?: HistoryCreateNestedManyWithoutProductInput
+    OrderItem?: OrderItemCreateNestedManyWithoutProductInput
+    metrics?: ProductMetricDailyCreateNestedManyWithoutProductInput
+    yieldTiers?: ProductYieldTierCreateNestedManyWithoutProductInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutProductInput
+    public?: ProductPublicCreateNestedOneWithoutProductInput
+  }
+
+  export type ProductUncheckedCreateWithoutPositionsInput = {
+    id?: string
+    slug: string
+    name: string
+    description: string
+    isActive?: boolean
+    canWithdraw?: boolean
+    unit?: string
+    displayOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    stoppedAt?: Date | string | null
+    termDays?: number | null
+    openAt?: Date | string | null
+    closeAt?: Date | string | null
+    histories?: HistoryUncheckedCreateNestedManyWithoutProductInput
+    OrderItem?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    metrics?: ProductMetricDailyUncheckedCreateNestedManyWithoutProductInput
+    yieldTiers?: ProductYieldTierUncheckedCreateNestedManyWithoutProductInput
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutProductInput
+    public?: ProductPublicUncheckedCreateNestedOneWithoutProductInput
+  }
+
+  export type ProductCreateOrConnectWithoutPositionsInput = {
+    where: ProductWhereUniqueInput
+    create: XOR<ProductCreateWithoutPositionsInput, ProductUncheckedCreateWithoutPositionsInput>
   }
 
   export type UserCreateWithoutPositionsInput = {
@@ -29191,15 +37551,17 @@ export namespace Prisma {
     postcode?: string | null
     referralCode: string
     deletedAt?: Date | string | null
-    referrer?: UserCreateNestedOneWithoutRefereesInput
-    referees?: UserCreateNestedManyWithoutReferrerInput
     bankAccounts?: BankAccountCreateNestedManyWithoutUserInput
     histories?: HistoryCreateNestedManyWithoutUserInput
     inquiries?: InquiryCreateNestedManyWithoutUserInput
-    marketingConsents?: MarketingConsentCreateNestedManyWithoutUserInput
-    SupportInquiry?: SupportInquiryCreateNestedManyWithoutUserInput
     InquiryAttachment?: InquiryAttachmentCreateNestedManyWithoutUploaderInput
+    marketingConsents?: MarketingConsentCreateNestedManyWithoutUserInput
     Order?: OrderCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryCreateNestedManyWithoutUserInput
+    referrer?: UserCreateNestedOneWithoutRefereesInput
+    referees?: UserCreateNestedManyWithoutReferrerInput
+    withdrawDailyStats?: WithdrawDailyStatCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutPositionsInput = {
@@ -29221,14 +37583,16 @@ export namespace Prisma {
     referralCode: string
     referrerId?: string | null
     deletedAt?: Date | string | null
-    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
     bankAccounts?: BankAccountUncheckedCreateNestedManyWithoutUserInput
     histories?: HistoryUncheckedCreateNestedManyWithoutUserInput
     inquiries?: InquiryUncheckedCreateNestedManyWithoutUserInput
-    marketingConsents?: MarketingConsentUncheckedCreateNestedManyWithoutUserInput
-    SupportInquiry?: SupportInquiryUncheckedCreateNestedManyWithoutUserInput
     InquiryAttachment?: InquiryAttachmentUncheckedCreateNestedManyWithoutUploaderInput
+    marketingConsents?: MarketingConsentUncheckedCreateNestedManyWithoutUserInput
     Order?: OrderUncheckedCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryUncheckedCreateNestedManyWithoutUserInput
+    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPositionsInput = {
@@ -29236,37 +37600,163 @@ export namespace Prisma {
     create: XOR<UserCreateWithoutPositionsInput, UserUncheckedCreateWithoutPositionsInput>
   }
 
-  export type ProductCreateWithoutPositionsInput = {
+  export type WithdrawRequestCreateWithoutPositionInput = {
     id?: string
-    slug: string
-    name: string
-    description: string
-    isActive?: boolean
-    displayOrder?: number
+    unit: string
+    amount: number
+    fee: number
+    receive: number
+    bank: string
+    account: string
+    holder: string
+    status?: $Enums.WithdrawStatus
     createdAt?: Date | string
     updatedAt?: Date | string
-    metrics?: ProductMetricDailyCreateNestedManyWithoutProductInput
-    histories?: HistoryCreateNestedManyWithoutProductInput
-    OrderItem?: OrderItemCreateNestedManyWithoutProductInput
+    approvedAt?: Date | string | null
+    rejectedAt?: Date | string | null
+    canceledAt?: Date | string | null
+    completedAt?: Date | string | null
+    beforeAmount?: Decimal | DecimalJsLike | number | string | null
+    afterAmount?: Decimal | DecimalJsLike | number | string | null
+    user: UserCreateNestedOneWithoutWithdrawRequestsInput
+    product: ProductCreateNestedOneWithoutWithdrawRequestsInput
   }
 
-  export type ProductUncheckedCreateWithoutPositionsInput = {
+  export type WithdrawRequestUncheckedCreateWithoutPositionInput = {
     id?: string
-    slug: string
-    name: string
-    description: string
-    isActive?: boolean
-    displayOrder?: number
+    userId: string
+    productId: string
+    unit: string
+    amount: number
+    fee: number
+    receive: number
+    bank: string
+    account: string
+    holder: string
+    status?: $Enums.WithdrawStatus
     createdAt?: Date | string
     updatedAt?: Date | string
-    metrics?: ProductMetricDailyUncheckedCreateNestedManyWithoutProductInput
-    histories?: HistoryUncheckedCreateNestedManyWithoutProductInput
-    OrderItem?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    approvedAt?: Date | string | null
+    rejectedAt?: Date | string | null
+    canceledAt?: Date | string | null
+    completedAt?: Date | string | null
+    beforeAmount?: Decimal | DecimalJsLike | number | string | null
+    afterAmount?: Decimal | DecimalJsLike | number | string | null
   }
 
-  export type ProductCreateOrConnectWithoutPositionsInput = {
-    where: ProductWhereUniqueInput
+  export type WithdrawRequestCreateOrConnectWithoutPositionInput = {
+    where: WithdrawRequestWhereUniqueInput
+    create: XOR<WithdrawRequestCreateWithoutPositionInput, WithdrawRequestUncheckedCreateWithoutPositionInput>
+  }
+
+  export type WithdrawRequestCreateManyPositionInputEnvelope = {
+    data: WithdrawRequestCreateManyPositionInput | WithdrawRequestCreateManyPositionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type HistoryCreateWithoutPositionInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    kind: $Enums.HistoryKind
+    status?: $Enums.HistoryStatus
+    amount: Decimal | DecimalJsLike | number | string
+    quantity?: Decimal | DecimalJsLike | number | string | null
+    currency?: string | null
+    assetSymbol?: string | null
+    externalRef?: string | null
+    memo?: string | null
+    rejectReason?: string | null
+    requestedAt?: Date | string
+    processedAt?: Date | string | null
+    product?: ProductCreateNestedOneWithoutHistoriesInput
+    user: UserCreateNestedOneWithoutHistoriesInput
+  }
+
+  export type HistoryUncheckedCreateWithoutPositionInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    userId: string
+    productId?: string | null
+    kind: $Enums.HistoryKind
+    status?: $Enums.HistoryStatus
+    amount: Decimal | DecimalJsLike | number | string
+    quantity?: Decimal | DecimalJsLike | number | string | null
+    currency?: string | null
+    assetSymbol?: string | null
+    externalRef?: string | null
+    memo?: string | null
+    rejectReason?: string | null
+    requestedAt?: Date | string
+    processedAt?: Date | string | null
+  }
+
+  export type HistoryCreateOrConnectWithoutPositionInput = {
+    where: HistoryWhereUniqueInput
+    create: XOR<HistoryCreateWithoutPositionInput, HistoryUncheckedCreateWithoutPositionInput>
+  }
+
+  export type HistoryCreateManyPositionInputEnvelope = {
+    data: HistoryCreateManyPositionInput | HistoryCreateManyPositionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProductUpsertWithoutPositionsInput = {
+    update: XOR<ProductUpdateWithoutPositionsInput, ProductUncheckedUpdateWithoutPositionsInput>
     create: XOR<ProductCreateWithoutPositionsInput, ProductUncheckedCreateWithoutPositionsInput>
+    where?: ProductWhereInput
+  }
+
+  export type ProductUpdateToOneWithWhereWithoutPositionsInput = {
+    where?: ProductWhereInput
+    data: XOR<ProductUpdateWithoutPositionsInput, ProductUncheckedUpdateWithoutPositionsInput>
+  }
+
+  export type ProductUpdateWithoutPositionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    canWithdraw?: BoolFieldUpdateOperationsInput | boolean
+    unit?: StringFieldUpdateOperationsInput | string
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    stoppedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    termDays?: NullableIntFieldUpdateOperationsInput | number | null
+    openAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closeAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    histories?: HistoryUpdateManyWithoutProductNestedInput
+    OrderItem?: OrderItemUpdateManyWithoutProductNestedInput
+    metrics?: ProductMetricDailyUpdateManyWithoutProductNestedInput
+    yieldTiers?: ProductYieldTierUpdateManyWithoutProductNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutProductNestedInput
+    public?: ProductPublicUpdateOneWithoutProductNestedInput
+  }
+
+  export type ProductUncheckedUpdateWithoutPositionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    canWithdraw?: BoolFieldUpdateOperationsInput | boolean
+    unit?: StringFieldUpdateOperationsInput | string
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    stoppedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    termDays?: NullableIntFieldUpdateOperationsInput | number | null
+    openAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closeAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    histories?: HistoryUncheckedUpdateManyWithoutProductNestedInput
+    OrderItem?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    metrics?: ProductMetricDailyUncheckedUpdateManyWithoutProductNestedInput
+    yieldTiers?: ProductYieldTierUncheckedUpdateManyWithoutProductNestedInput
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutProductNestedInput
+    public?: ProductPublicUncheckedUpdateOneWithoutProductNestedInput
   }
 
   export type UserUpsertWithoutPositionsInput = {
@@ -29298,15 +37788,17 @@ export namespace Prisma {
     postcode?: NullableStringFieldUpdateOperationsInput | string | null
     referralCode?: StringFieldUpdateOperationsInput | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    referrer?: UserUpdateOneWithoutRefereesNestedInput
-    referees?: UserUpdateManyWithoutReferrerNestedInput
     bankAccounts?: BankAccountUpdateManyWithoutUserNestedInput
     histories?: HistoryUpdateManyWithoutUserNestedInput
     inquiries?: InquiryUpdateManyWithoutUserNestedInput
-    marketingConsents?: MarketingConsentUpdateManyWithoutUserNestedInput
-    SupportInquiry?: SupportInquiryUpdateManyWithoutUserNestedInput
     InquiryAttachment?: InquiryAttachmentUpdateManyWithoutUploaderNestedInput
+    marketingConsents?: MarketingConsentUpdateManyWithoutUserNestedInput
     Order?: OrderUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUpdateManyWithoutUserNestedInput
+    referrer?: UserUpdateOneWithoutRefereesNestedInput
+    referees?: UserUpdateManyWithoutReferrerNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPositionsInput = {
@@ -29328,53 +37820,528 @@ export namespace Prisma {
     referralCode?: StringFieldUpdateOperationsInput | string
     referrerId?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
     bankAccounts?: BankAccountUncheckedUpdateManyWithoutUserNestedInput
     histories?: HistoryUncheckedUpdateManyWithoutUserNestedInput
     inquiries?: InquiryUncheckedUpdateManyWithoutUserNestedInput
-    marketingConsents?: MarketingConsentUncheckedUpdateManyWithoutUserNestedInput
-    SupportInquiry?: SupportInquiryUncheckedUpdateManyWithoutUserNestedInput
     InquiryAttachment?: InquiryAttachmentUncheckedUpdateManyWithoutUploaderNestedInput
+    marketingConsents?: MarketingConsentUncheckedUpdateManyWithoutUserNestedInput
     Order?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUncheckedUpdateManyWithoutUserNestedInput
+    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type ProductUpsertWithoutPositionsInput = {
-    update: XOR<ProductUpdateWithoutPositionsInput, ProductUncheckedUpdateWithoutPositionsInput>
-    create: XOR<ProductCreateWithoutPositionsInput, ProductUncheckedCreateWithoutPositionsInput>
+  export type WithdrawRequestUpsertWithWhereUniqueWithoutPositionInput = {
+    where: WithdrawRequestWhereUniqueInput
+    update: XOR<WithdrawRequestUpdateWithoutPositionInput, WithdrawRequestUncheckedUpdateWithoutPositionInput>
+    create: XOR<WithdrawRequestCreateWithoutPositionInput, WithdrawRequestUncheckedCreateWithoutPositionInput>
+  }
+
+  export type WithdrawRequestUpdateWithWhereUniqueWithoutPositionInput = {
+    where: WithdrawRequestWhereUniqueInput
+    data: XOR<WithdrawRequestUpdateWithoutPositionInput, WithdrawRequestUncheckedUpdateWithoutPositionInput>
+  }
+
+  export type WithdrawRequestUpdateManyWithWhereWithoutPositionInput = {
+    where: WithdrawRequestScalarWhereInput
+    data: XOR<WithdrawRequestUpdateManyMutationInput, WithdrawRequestUncheckedUpdateManyWithoutPositionInput>
+  }
+
+  export type HistoryUpsertWithWhereUniqueWithoutPositionInput = {
+    where: HistoryWhereUniqueInput
+    update: XOR<HistoryUpdateWithoutPositionInput, HistoryUncheckedUpdateWithoutPositionInput>
+    create: XOR<HistoryCreateWithoutPositionInput, HistoryUncheckedCreateWithoutPositionInput>
+  }
+
+  export type HistoryUpdateWithWhereUniqueWithoutPositionInput = {
+    where: HistoryWhereUniqueInput
+    data: XOR<HistoryUpdateWithoutPositionInput, HistoryUncheckedUpdateWithoutPositionInput>
+  }
+
+  export type HistoryUpdateManyWithWhereWithoutPositionInput = {
+    where: HistoryScalarWhereInput
+    data: XOR<HistoryUpdateManyMutationInput, HistoryUncheckedUpdateManyWithoutPositionInput>
+  }
+
+  export type UserCreateWithoutWithdrawDailyStatsInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    email: string
+    role?: string
+    passwordHash: string
+    name: string
+    phone: string
+    marketingOptIn?: boolean
+    emailVerifiedAt?: Date | string | null
+    phoneVerifiedAt?: Date | string | null
+    dob?: Date | string | null
+    address?: string | null
+    addressDetail?: string | null
+    postcode?: string | null
+    referralCode: string
+    deletedAt?: Date | string | null
+    bankAccounts?: BankAccountCreateNestedManyWithoutUserInput
+    histories?: HistoryCreateNestedManyWithoutUserInput
+    inquiries?: InquiryCreateNestedManyWithoutUserInput
+    InquiryAttachment?: InquiryAttachmentCreateNestedManyWithoutUploaderInput
+    marketingConsents?: MarketingConsentCreateNestedManyWithoutUserInput
+    Order?: OrderCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryCreateNestedManyWithoutUserInput
+    referrer?: UserCreateNestedOneWithoutRefereesInput
+    referees?: UserCreateNestedManyWithoutReferrerInput
+    positions?: UserPositionCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutWithdrawDailyStatsInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    email: string
+    role?: string
+    passwordHash: string
+    name: string
+    phone: string
+    marketingOptIn?: boolean
+    emailVerifiedAt?: Date | string | null
+    phoneVerifiedAt?: Date | string | null
+    dob?: Date | string | null
+    address?: string | null
+    addressDetail?: string | null
+    postcode?: string | null
+    referralCode: string
+    referrerId?: string | null
+    deletedAt?: Date | string | null
+    bankAccounts?: BankAccountUncheckedCreateNestedManyWithoutUserInput
+    histories?: HistoryUncheckedCreateNestedManyWithoutUserInput
+    inquiries?: InquiryUncheckedCreateNestedManyWithoutUserInput
+    InquiryAttachment?: InquiryAttachmentUncheckedCreateNestedManyWithoutUploaderInput
+    marketingConsents?: MarketingConsentUncheckedCreateNestedManyWithoutUserInput
+    Order?: OrderUncheckedCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryUncheckedCreateNestedManyWithoutUserInput
+    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
+    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
+    withdrawRequests?: WithdrawRequestUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutWithdrawDailyStatsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutWithdrawDailyStatsInput, UserUncheckedCreateWithoutWithdrawDailyStatsInput>
+  }
+
+  export type UserUpsertWithoutWithdrawDailyStatsInput = {
+    update: XOR<UserUpdateWithoutWithdrawDailyStatsInput, UserUncheckedUpdateWithoutWithdrawDailyStatsInput>
+    create: XOR<UserCreateWithoutWithdrawDailyStatsInput, UserUncheckedCreateWithoutWithdrawDailyStatsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutWithdrawDailyStatsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutWithdrawDailyStatsInput, UserUncheckedUpdateWithoutWithdrawDailyStatsInput>
+  }
+
+  export type UserUpdateWithoutWithdrawDailyStatsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
+    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
+    postcode?: NullableStringFieldUpdateOperationsInput | string | null
+    referralCode?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankAccounts?: BankAccountUpdateManyWithoutUserNestedInput
+    histories?: HistoryUpdateManyWithoutUserNestedInput
+    inquiries?: InquiryUpdateManyWithoutUserNestedInput
+    InquiryAttachment?: InquiryAttachmentUpdateManyWithoutUploaderNestedInput
+    marketingConsents?: MarketingConsentUpdateManyWithoutUserNestedInput
+    Order?: OrderUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUpdateManyWithoutUserNestedInput
+    referrer?: UserUpdateOneWithoutRefereesNestedInput
+    referees?: UserUpdateManyWithoutReferrerNestedInput
+    positions?: UserPositionUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutWithdrawDailyStatsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
+    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
+    postcode?: NullableStringFieldUpdateOperationsInput | string | null
+    referralCode?: StringFieldUpdateOperationsInput | string
+    referrerId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankAccounts?: BankAccountUncheckedUpdateManyWithoutUserNestedInput
+    histories?: HistoryUncheckedUpdateManyWithoutUserNestedInput
+    inquiries?: InquiryUncheckedUpdateManyWithoutUserNestedInput
+    InquiryAttachment?: InquiryAttachmentUncheckedUpdateManyWithoutUploaderNestedInput
+    marketingConsents?: MarketingConsentUncheckedUpdateManyWithoutUserNestedInput
+    Order?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUncheckedUpdateManyWithoutUserNestedInput
+    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
+    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutWithdrawRequestsInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    email: string
+    role?: string
+    passwordHash: string
+    name: string
+    phone: string
+    marketingOptIn?: boolean
+    emailVerifiedAt?: Date | string | null
+    phoneVerifiedAt?: Date | string | null
+    dob?: Date | string | null
+    address?: string | null
+    addressDetail?: string | null
+    postcode?: string | null
+    referralCode: string
+    deletedAt?: Date | string | null
+    bankAccounts?: BankAccountCreateNestedManyWithoutUserInput
+    histories?: HistoryCreateNestedManyWithoutUserInput
+    inquiries?: InquiryCreateNestedManyWithoutUserInput
+    InquiryAttachment?: InquiryAttachmentCreateNestedManyWithoutUploaderInput
+    marketingConsents?: MarketingConsentCreateNestedManyWithoutUserInput
+    Order?: OrderCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryCreateNestedManyWithoutUserInput
+    referrer?: UserCreateNestedOneWithoutRefereesInput
+    referees?: UserCreateNestedManyWithoutReferrerInput
+    positions?: UserPositionCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutWithdrawRequestsInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    email: string
+    role?: string
+    passwordHash: string
+    name: string
+    phone: string
+    marketingOptIn?: boolean
+    emailVerifiedAt?: Date | string | null
+    phoneVerifiedAt?: Date | string | null
+    dob?: Date | string | null
+    address?: string | null
+    addressDetail?: string | null
+    postcode?: string | null
+    referralCode: string
+    referrerId?: string | null
+    deletedAt?: Date | string | null
+    bankAccounts?: BankAccountUncheckedCreateNestedManyWithoutUserInput
+    histories?: HistoryUncheckedCreateNestedManyWithoutUserInput
+    inquiries?: InquiryUncheckedCreateNestedManyWithoutUserInput
+    InquiryAttachment?: InquiryAttachmentUncheckedCreateNestedManyWithoutUploaderInput
+    marketingConsents?: MarketingConsentUncheckedCreateNestedManyWithoutUserInput
+    Order?: OrderUncheckedCreateNestedManyWithoutUserInput
+    SupportInquiry?: SupportInquiryUncheckedCreateNestedManyWithoutUserInput
+    referees?: UserUncheckedCreateNestedManyWithoutReferrerInput
+    positions?: UserPositionUncheckedCreateNestedManyWithoutUserInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutWithdrawRequestsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutWithdrawRequestsInput, UserUncheckedCreateWithoutWithdrawRequestsInput>
+  }
+
+  export type ProductCreateWithoutWithdrawRequestsInput = {
+    id?: string
+    slug: string
+    name: string
+    description: string
+    isActive?: boolean
+    canWithdraw?: boolean
+    unit?: string
+    displayOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    stoppedAt?: Date | string | null
+    termDays?: number | null
+    openAt?: Date | string | null
+    closeAt?: Date | string | null
+    histories?: HistoryCreateNestedManyWithoutProductInput
+    OrderItem?: OrderItemCreateNestedManyWithoutProductInput
+    metrics?: ProductMetricDailyCreateNestedManyWithoutProductInput
+    yieldTiers?: ProductYieldTierCreateNestedManyWithoutProductInput
+    positions?: UserPositionCreateNestedManyWithoutProductInput
+    public?: ProductPublicCreateNestedOneWithoutProductInput
+  }
+
+  export type ProductUncheckedCreateWithoutWithdrawRequestsInput = {
+    id?: string
+    slug: string
+    name: string
+    description: string
+    isActive?: boolean
+    canWithdraw?: boolean
+    unit?: string
+    displayOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    stoppedAt?: Date | string | null
+    termDays?: number | null
+    openAt?: Date | string | null
+    closeAt?: Date | string | null
+    histories?: HistoryUncheckedCreateNestedManyWithoutProductInput
+    OrderItem?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    metrics?: ProductMetricDailyUncheckedCreateNestedManyWithoutProductInput
+    yieldTiers?: ProductYieldTierUncheckedCreateNestedManyWithoutProductInput
+    positions?: UserPositionUncheckedCreateNestedManyWithoutProductInput
+    public?: ProductPublicUncheckedCreateNestedOneWithoutProductInput
+  }
+
+  export type ProductCreateOrConnectWithoutWithdrawRequestsInput = {
+    where: ProductWhereUniqueInput
+    create: XOR<ProductCreateWithoutWithdrawRequestsInput, ProductUncheckedCreateWithoutWithdrawRequestsInput>
+  }
+
+  export type UserPositionCreateWithoutWithdrawRequestsInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    quantity: Decimal | DecimalJsLike | number | string
+    amount: Decimal | DecimalJsLike | number | string
+    startDate: Date | string
+    endDate: Date | string
+    status?: $Enums.PositionStatus
+    haltedAt?: Date | string | null
+    closedAt?: Date | string | null
+    accruedKrw?: number
+    availableKrw?: number
+    lastAccruedAt?: Date | string
+    product: ProductCreateNestedOneWithoutPositionsInput
+    user: UserCreateNestedOneWithoutPositionsInput
+    histories?: HistoryCreateNestedManyWithoutPositionInput
+  }
+
+  export type UserPositionUncheckedCreateWithoutWithdrawRequestsInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    userId: string
+    productId: string
+    quantity: Decimal | DecimalJsLike | number | string
+    amount: Decimal | DecimalJsLike | number | string
+    startDate: Date | string
+    endDate: Date | string
+    status?: $Enums.PositionStatus
+    haltedAt?: Date | string | null
+    closedAt?: Date | string | null
+    accruedKrw?: number
+    availableKrw?: number
+    lastAccruedAt?: Date | string
+    histories?: HistoryUncheckedCreateNestedManyWithoutPositionInput
+  }
+
+  export type UserPositionCreateOrConnectWithoutWithdrawRequestsInput = {
+    where: UserPositionWhereUniqueInput
+    create: XOR<UserPositionCreateWithoutWithdrawRequestsInput, UserPositionUncheckedCreateWithoutWithdrawRequestsInput>
+  }
+
+  export type UserUpsertWithoutWithdrawRequestsInput = {
+    update: XOR<UserUpdateWithoutWithdrawRequestsInput, UserUncheckedUpdateWithoutWithdrawRequestsInput>
+    create: XOR<UserCreateWithoutWithdrawRequestsInput, UserUncheckedCreateWithoutWithdrawRequestsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutWithdrawRequestsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutWithdrawRequestsInput, UserUncheckedUpdateWithoutWithdrawRequestsInput>
+  }
+
+  export type UserUpdateWithoutWithdrawRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
+    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
+    postcode?: NullableStringFieldUpdateOperationsInput | string | null
+    referralCode?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankAccounts?: BankAccountUpdateManyWithoutUserNestedInput
+    histories?: HistoryUpdateManyWithoutUserNestedInput
+    inquiries?: InquiryUpdateManyWithoutUserNestedInput
+    InquiryAttachment?: InquiryAttachmentUpdateManyWithoutUploaderNestedInput
+    marketingConsents?: MarketingConsentUpdateManyWithoutUserNestedInput
+    Order?: OrderUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUpdateManyWithoutUserNestedInput
+    referrer?: UserUpdateOneWithoutRefereesNestedInput
+    referees?: UserUpdateManyWithoutReferrerNestedInput
+    positions?: UserPositionUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutWithdrawRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
+    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
+    postcode?: NullableStringFieldUpdateOperationsInput | string | null
+    referralCode?: StringFieldUpdateOperationsInput | string
+    referrerId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankAccounts?: BankAccountUncheckedUpdateManyWithoutUserNestedInput
+    histories?: HistoryUncheckedUpdateManyWithoutUserNestedInput
+    inquiries?: InquiryUncheckedUpdateManyWithoutUserNestedInput
+    InquiryAttachment?: InquiryAttachmentUncheckedUpdateManyWithoutUploaderNestedInput
+    marketingConsents?: MarketingConsentUncheckedUpdateManyWithoutUserNestedInput
+    Order?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUncheckedUpdateManyWithoutUserNestedInput
+    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
+    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type ProductUpsertWithoutWithdrawRequestsInput = {
+    update: XOR<ProductUpdateWithoutWithdrawRequestsInput, ProductUncheckedUpdateWithoutWithdrawRequestsInput>
+    create: XOR<ProductCreateWithoutWithdrawRequestsInput, ProductUncheckedCreateWithoutWithdrawRequestsInput>
     where?: ProductWhereInput
   }
 
-  export type ProductUpdateToOneWithWhereWithoutPositionsInput = {
+  export type ProductUpdateToOneWithWhereWithoutWithdrawRequestsInput = {
     where?: ProductWhereInput
-    data: XOR<ProductUpdateWithoutPositionsInput, ProductUncheckedUpdateWithoutPositionsInput>
+    data: XOR<ProductUpdateWithoutWithdrawRequestsInput, ProductUncheckedUpdateWithoutWithdrawRequestsInput>
   }
 
-  export type ProductUpdateWithoutPositionsInput = {
+  export type ProductUpdateWithoutWithdrawRequestsInput = {
     id?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    canWithdraw?: BoolFieldUpdateOperationsInput | boolean
+    unit?: StringFieldUpdateOperationsInput | string
     displayOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    metrics?: ProductMetricDailyUpdateManyWithoutProductNestedInput
+    stoppedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    termDays?: NullableIntFieldUpdateOperationsInput | number | null
+    openAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closeAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     histories?: HistoryUpdateManyWithoutProductNestedInput
     OrderItem?: OrderItemUpdateManyWithoutProductNestedInput
+    metrics?: ProductMetricDailyUpdateManyWithoutProductNestedInput
+    yieldTiers?: ProductYieldTierUpdateManyWithoutProductNestedInput
+    positions?: UserPositionUpdateManyWithoutProductNestedInput
+    public?: ProductPublicUpdateOneWithoutProductNestedInput
   }
 
-  export type ProductUncheckedUpdateWithoutPositionsInput = {
+  export type ProductUncheckedUpdateWithoutWithdrawRequestsInput = {
     id?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    canWithdraw?: BoolFieldUpdateOperationsInput | boolean
+    unit?: StringFieldUpdateOperationsInput | string
     displayOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    metrics?: ProductMetricDailyUncheckedUpdateManyWithoutProductNestedInput
+    stoppedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    termDays?: NullableIntFieldUpdateOperationsInput | number | null
+    openAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closeAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     histories?: HistoryUncheckedUpdateManyWithoutProductNestedInput
     OrderItem?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    metrics?: ProductMetricDailyUncheckedUpdateManyWithoutProductNestedInput
+    yieldTiers?: ProductYieldTierUncheckedUpdateManyWithoutProductNestedInput
+    positions?: UserPositionUncheckedUpdateManyWithoutProductNestedInput
+    public?: ProductPublicUncheckedUpdateOneWithoutProductNestedInput
+  }
+
+  export type UserPositionUpsertWithoutWithdrawRequestsInput = {
+    update: XOR<UserPositionUpdateWithoutWithdrawRequestsInput, UserPositionUncheckedUpdateWithoutWithdrawRequestsInput>
+    create: XOR<UserPositionCreateWithoutWithdrawRequestsInput, UserPositionUncheckedCreateWithoutWithdrawRequestsInput>
+    where?: UserPositionWhereInput
+  }
+
+  export type UserPositionUpdateToOneWithWhereWithoutWithdrawRequestsInput = {
+    where?: UserPositionWhereInput
+    data: XOR<UserPositionUpdateWithoutWithdrawRequestsInput, UserPositionUncheckedUpdateWithoutWithdrawRequestsInput>
+  }
+
+  export type UserPositionUpdateWithoutWithdrawRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPositionStatusFieldUpdateOperationsInput | $Enums.PositionStatus
+    haltedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accruedKrw?: IntFieldUpdateOperationsInput | number
+    availableKrw?: IntFieldUpdateOperationsInput | number
+    lastAccruedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    product?: ProductUpdateOneRequiredWithoutPositionsNestedInput
+    user?: UserUpdateOneRequiredWithoutPositionsNestedInput
+    histories?: HistoryUpdateManyWithoutPositionNestedInput
+  }
+
+  export type UserPositionUncheckedUpdateWithoutWithdrawRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPositionStatusFieldUpdateOperationsInput | $Enums.PositionStatus
+    haltedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accruedKrw?: IntFieldUpdateOperationsInput | number
+    availableKrw?: IntFieldUpdateOperationsInput | number
+    lastAccruedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    histories?: HistoryUncheckedUpdateManyWithoutPositionNestedInput
   }
 
   export type InquiryAttachmentCreateManyInquiryInput = {
@@ -29441,15 +38408,6 @@ export namespace Prisma {
     uploaderUserId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
-  export type OrderItemCreateManyOrderInput = {
-    id?: string
-    createdAt?: Date | string
-    productId: string
-    productNameSnapshot: string
-    quantity: number
-    unitPriceCents: number
-  }
-
   export type OrderDocumentCreateManyOrderInput = {
     id?: string
     createdAt?: Date | string
@@ -29462,31 +38420,13 @@ export namespace Prisma {
     signedAt?: Date | string | null
   }
 
-  export type OrderItemUpdateWithoutOrderInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    productNameSnapshot?: StringFieldUpdateOperationsInput | string
-    quantity?: IntFieldUpdateOperationsInput | number
-    unitPriceCents?: IntFieldUpdateOperationsInput | number
-    product?: ProductUpdateOneRequiredWithoutOrderItemNestedInput
-  }
-
-  export type OrderItemUncheckedUpdateWithoutOrderInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    productId?: StringFieldUpdateOperationsInput | string
-    productNameSnapshot?: StringFieldUpdateOperationsInput | string
-    quantity?: IntFieldUpdateOperationsInput | number
-    unitPriceCents?: IntFieldUpdateOperationsInput | number
-  }
-
-  export type OrderItemUncheckedUpdateManyWithoutOrderInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    productId?: StringFieldUpdateOperationsInput | string
-    productNameSnapshot?: StringFieldUpdateOperationsInput | string
-    quantity?: IntFieldUpdateOperationsInput | number
-    unitPriceCents?: IntFieldUpdateOperationsInput | number
+  export type OrderItemCreateManyOrderInput = {
+    id?: string
+    createdAt?: Date | string
+    productId: string
+    productNameSnapshot: string
+    quantity: number
+    unitPriceCents: number
   }
 
   export type OrderDocumentUpdateWithoutOrderInput = {
@@ -29525,22 +38465,31 @@ export namespace Prisma {
     signedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type ProductMetricDailyCreateManyProductInput = {
-    id?: string
-    date: Date | string
-    totalBalance: Decimal | DecimalJsLike | number | string
-    roi: Decimal | DecimalJsLike | number | string
-    createdAt?: Date | string
-    updatedAt?: Date | string
+  export type OrderItemUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    productNameSnapshot?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPriceCents?: IntFieldUpdateOperationsInput | number
+    product?: ProductUpdateOneRequiredWithoutOrderItemNestedInput
   }
 
-  export type UserPositionCreateManyProductInput = {
-    id?: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    userId: string
-    quantity: Decimal | DecimalJsLike | number | string
-    amount: Decimal | DecimalJsLike | number | string
+  export type OrderItemUncheckedUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    productId?: StringFieldUpdateOperationsInput | string
+    productNameSnapshot?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPriceCents?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type OrderItemUncheckedUpdateManyWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    productId?: StringFieldUpdateOperationsInput | string
+    productNameSnapshot?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPriceCents?: IntFieldUpdateOperationsInput | number
   }
 
   export type HistoryCreateManyProductInput = {
@@ -29548,6 +38497,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     userId: string
+    positionId?: string | null
     kind: $Enums.HistoryKind
     status?: $Enums.HistoryStatus
     amount: Decimal | DecimalJsLike | number | string
@@ -29570,58 +38520,59 @@ export namespace Prisma {
     unitPriceCents: number
   }
 
-  export type ProductMetricDailyUpdateWithoutProductInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    date?: DateTimeFieldUpdateOperationsInput | Date | string
-    totalBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    roi?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  export type ProductMetricDailyCreateManyProductInput = {
+    id?: string
+    date: Date | string
+    totalBalance: Decimal | DecimalJsLike | number | string
+    roi: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
-  export type ProductMetricDailyUncheckedUpdateWithoutProductInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    date?: DateTimeFieldUpdateOperationsInput | Date | string
-    totalBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    roi?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  export type ProductYieldTierCreateManyProductInput = {
+    id?: string
+    minDays: number
+    aprBps: number
+    priority?: number
   }
 
-  export type ProductMetricDailyUncheckedUpdateManyWithoutProductInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    date?: DateTimeFieldUpdateOperationsInput | Date | string
-    totalBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    roi?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  export type UserPositionCreateManyProductInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    userId: string
+    quantity: Decimal | DecimalJsLike | number | string
+    amount: Decimal | DecimalJsLike | number | string
+    startDate: Date | string
+    endDate: Date | string
+    status?: $Enums.PositionStatus
+    haltedAt?: Date | string | null
+    closedAt?: Date | string | null
+    accruedKrw?: number
+    availableKrw?: number
+    lastAccruedAt?: Date | string
   }
 
-  export type UserPositionUpdateWithoutProductInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    user?: UserUpdateOneRequiredWithoutPositionsNestedInput
-  }
-
-  export type UserPositionUncheckedUpdateWithoutProductInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    userId?: StringFieldUpdateOperationsInput | string
-    quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-  }
-
-  export type UserPositionUncheckedUpdateManyWithoutProductInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    userId?: StringFieldUpdateOperationsInput | string
-    quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  export type WithdrawRequestCreateManyProductInput = {
+    id?: string
+    userId: string
+    positionId: string
+    unit: string
+    amount: number
+    fee: number
+    receive: number
+    bank: string
+    account: string
+    holder: string
+    status?: $Enums.WithdrawStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    approvedAt?: Date | string | null
+    rejectedAt?: Date | string | null
+    canceledAt?: Date | string | null
+    completedAt?: Date | string | null
+    beforeAmount?: Decimal | DecimalJsLike | number | string | null
+    afterAmount?: Decimal | DecimalJsLike | number | string | null
   }
 
   export type HistoryUpdateWithoutProductInput = {
@@ -29640,6 +38591,7 @@ export namespace Prisma {
     requestedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user?: UserUpdateOneRequiredWithoutHistoriesNestedInput
+    position?: UserPositionUpdateOneWithoutHistoriesNestedInput
   }
 
   export type HistoryUncheckedUpdateWithoutProductInput = {
@@ -29647,6 +38599,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userId?: StringFieldUpdateOperationsInput | string
+    positionId?: NullableStringFieldUpdateOperationsInput | string | null
     kind?: EnumHistoryKindFieldUpdateOperationsInput | $Enums.HistoryKind
     status?: EnumHistoryStatusFieldUpdateOperationsInput | $Enums.HistoryStatus
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -29665,6 +38618,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userId?: StringFieldUpdateOperationsInput | string
+    positionId?: NullableStringFieldUpdateOperationsInput | string | null
     kind?: EnumHistoryKindFieldUpdateOperationsInput | $Enums.HistoryKind
     status?: EnumHistoryStatusFieldUpdateOperationsInput | $Enums.HistoryStatus
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -29703,6 +38657,175 @@ export namespace Prisma {
     productNameSnapshot?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
     unitPriceCents?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ProductMetricDailyUpdateWithoutProductInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    totalBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    roi?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductMetricDailyUncheckedUpdateWithoutProductInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    totalBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    roi?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductMetricDailyUncheckedUpdateManyWithoutProductInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    totalBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    roi?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductYieldTierUpdateWithoutProductInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    minDays?: IntFieldUpdateOperationsInput | number
+    aprBps?: IntFieldUpdateOperationsInput | number
+    priority?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ProductYieldTierUncheckedUpdateWithoutProductInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    minDays?: IntFieldUpdateOperationsInput | number
+    aprBps?: IntFieldUpdateOperationsInput | number
+    priority?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ProductYieldTierUncheckedUpdateManyWithoutProductInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    minDays?: IntFieldUpdateOperationsInput | number
+    aprBps?: IntFieldUpdateOperationsInput | number
+    priority?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type UserPositionUpdateWithoutProductInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPositionStatusFieldUpdateOperationsInput | $Enums.PositionStatus
+    haltedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accruedKrw?: IntFieldUpdateOperationsInput | number
+    availableKrw?: IntFieldUpdateOperationsInput | number
+    lastAccruedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutPositionsNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutPositionNestedInput
+    histories?: HistoryUpdateManyWithoutPositionNestedInput
+  }
+
+  export type UserPositionUncheckedUpdateWithoutProductInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: StringFieldUpdateOperationsInput | string
+    quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPositionStatusFieldUpdateOperationsInput | $Enums.PositionStatus
+    haltedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accruedKrw?: IntFieldUpdateOperationsInput | number
+    availableKrw?: IntFieldUpdateOperationsInput | number
+    lastAccruedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutPositionNestedInput
+    histories?: HistoryUncheckedUpdateManyWithoutPositionNestedInput
+  }
+
+  export type UserPositionUncheckedUpdateManyWithoutProductInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: StringFieldUpdateOperationsInput | string
+    quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPositionStatusFieldUpdateOperationsInput | $Enums.PositionStatus
+    haltedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accruedKrw?: IntFieldUpdateOperationsInput | number
+    availableKrw?: IntFieldUpdateOperationsInput | number
+    lastAccruedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WithdrawRequestUpdateWithoutProductInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    unit?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    fee?: IntFieldUpdateOperationsInput | number
+    receive?: IntFieldUpdateOperationsInput | number
+    bank?: StringFieldUpdateOperationsInput | string
+    account?: StringFieldUpdateOperationsInput | string
+    holder?: StringFieldUpdateOperationsInput | string
+    status?: EnumWithdrawStatusFieldUpdateOperationsInput | $Enums.WithdrawStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canceledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    beforeAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    afterAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    user?: UserUpdateOneRequiredWithoutWithdrawRequestsNestedInput
+    position?: UserPositionUpdateOneRequiredWithoutWithdrawRequestsNestedInput
+  }
+
+  export type WithdrawRequestUncheckedUpdateWithoutProductInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    positionId?: StringFieldUpdateOperationsInput | string
+    unit?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    fee?: IntFieldUpdateOperationsInput | number
+    receive?: IntFieldUpdateOperationsInput | number
+    bank?: StringFieldUpdateOperationsInput | string
+    account?: StringFieldUpdateOperationsInput | string
+    holder?: StringFieldUpdateOperationsInput | string
+    status?: EnumWithdrawStatusFieldUpdateOperationsInput | $Enums.WithdrawStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canceledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    beforeAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    afterAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type WithdrawRequestUncheckedUpdateManyWithoutProductInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    positionId?: StringFieldUpdateOperationsInput | string
+    unit?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    fee?: IntFieldUpdateOperationsInput | number
+    receive?: IntFieldUpdateOperationsInput | number
+    bank?: StringFieldUpdateOperationsInput | string
+    account?: StringFieldUpdateOperationsInput | string
+    holder?: StringFieldUpdateOperationsInput | string
+    status?: EnumWithdrawStatusFieldUpdateOperationsInput | $Enums.WithdrawStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canceledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    beforeAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    afterAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
   }
 
   export type SupportFileCreateManyInquiryInput = {
@@ -29757,26 +38880,6 @@ export namespace Prisma {
     checksumSHA256?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
-  export type UserCreateManyReferrerInput = {
-    id?: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    email: string
-    role?: string
-    passwordHash: string
-    name: string
-    phone: string
-    marketingOptIn?: boolean
-    emailVerifiedAt?: Date | string | null
-    phoneVerifiedAt?: Date | string | null
-    dob?: Date | string | null
-    address?: string | null
-    addressDetail?: string | null
-    postcode?: string | null
-    referralCode: string
-    deletedAt?: Date | string | null
-  }
-
   export type BankAccountCreateManyUserInput = {
     id?: string
     createdAt?: Date | string
@@ -29801,20 +38904,12 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
   }
 
-  export type UserPositionCreateManyUserInput = {
-    id?: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    productId: string
-    quantity: Decimal | DecimalJsLike | number | string
-    amount: Decimal | DecimalJsLike | number | string
-  }
-
   export type HistoryCreateManyUserInput = {
     id?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     productId?: string | null
+    positionId?: string | null
     kind: $Enums.HistoryKind
     status?: $Enums.HistoryStatus
     amount: Decimal | DecimalJsLike | number | string
@@ -29841,6 +38936,22 @@ export namespace Prisma {
     assigneeId?: string | null
   }
 
+  export type InquiryAttachmentCreateManyUploaderInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    inquiryId: string
+    fileName: string
+    fileUrl: string
+    fileSize?: number | null
+    mimeType?: string | null
+    checksumSHA256?: string | null
+    status?: $Enums.AttachmentStatus
+    isInline?: boolean
+    scanStatus?: $Enums.ScanStatus
+    scannedAt?: Date | string | null
+  }
+
   export type MarketingConsentCreateManyUserInput = {
     id?: string
     createdAt?: Date | string
@@ -29852,6 +38963,34 @@ export namespace Prisma {
     ipAddress?: string | null
     userAgent?: string | null
     locale?: string | null
+  }
+
+  export type OrderCreateManyUserInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    status?: $Enums.OrderStatus
+    totalCents: number
+    paidAt?: Date | string | null
+    paymentDueAt?: Date | string
+    idempotencyKey?: string | null
+    contractNo: string
+    contractDate: Date | string
+    completedAt?: Date | string | null
+    nameSnapshot: string
+    birthSnapshot: Date | string
+    emailSnapshot: string
+    phoneSnapshot: string
+    addressSnapshot: string
+    signatureSvg?: string | null
+    signatureHash?: string | null
+    approvedAt?: Date | string | null
+    approvedBy?: string | null
+    paidBy?: string | null
+    rejectReason?: string | null
+    cancelAt?: Date | string | null
+    cancelBy?: string | null
+    cancelYn?: boolean
   }
 
   export type SupportInquiryCreateManyUserInput = {
@@ -29869,126 +39008,70 @@ export namespace Prisma {
     userAgent?: string | null
   }
 
-  export type InquiryAttachmentCreateManyUploaderInput = {
+  export type UserCreateManyReferrerInput = {
     id?: string
     createdAt?: Date | string
     updatedAt?: Date | string
-    inquiryId: string
-    fileName: string
-    fileUrl: string
-    fileSize?: number | null
-    mimeType?: string | null
-    checksumSHA256?: string | null
-    status?: $Enums.AttachmentStatus
-    isInline?: boolean
-    scanStatus?: $Enums.ScanStatus
-    scannedAt?: Date | string | null
+    email: string
+    role?: string
+    passwordHash: string
+    name: string
+    phone: string
+    marketingOptIn?: boolean
+    emailVerifiedAt?: Date | string | null
+    phoneVerifiedAt?: Date | string | null
+    dob?: Date | string | null
+    address?: string | null
+    addressDetail?: string | null
+    postcode?: string | null
+    referralCode: string
+    deletedAt?: Date | string | null
   }
 
-  export type OrderCreateManyUserInput = {
+  export type UserPositionCreateManyUserInput = {
     id?: string
     createdAt?: Date | string
     updatedAt?: Date | string
-    status?: $Enums.OrderStatus
-    totalCents: number
-    paidAt?: Date | string | null
-    paidBy?: string | null
-    paymentDueAt?: Date | string
+    productId: string
+    quantity: Decimal | DecimalJsLike | number | string
+    amount: Decimal | DecimalJsLike | number | string
+    startDate: Date | string
+    endDate: Date | string
+    status?: $Enums.PositionStatus
+    haltedAt?: Date | string | null
+    closedAt?: Date | string | null
+    accruedKrw?: number
+    availableKrw?: number
+    lastAccruedAt?: Date | string
+  }
+
+  export type WithdrawDailyStatCreateManyUserInput = {
+    id: string
+    yyyymmdd: string
+    count?: number
+    updatedAt?: Date | string
+  }
+
+  export type WithdrawRequestCreateManyUserInput = {
+    id?: string
+    productId: string
+    positionId: string
+    unit: string
+    amount: number
+    fee: number
+    receive: number
+    bank: string
+    account: string
+    holder: string
+    status?: $Enums.WithdrawStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
     approvedAt?: Date | string | null
-    approvedBy?: string | null
-    rejectReason?: string | null
-    cancelYn?: boolean
-    cancelAt?: Date | string | null
-    cancelBy?: string | null
-    contractNo: string
-    contractDate: Date | string
+    rejectedAt?: Date | string | null
+    canceledAt?: Date | string | null
     completedAt?: Date | string | null
-    nameSnapshot: string
-    birthSnapshot: Date | string
-    emailSnapshot: string
-    phoneSnapshot: string
-    addressSnapshot: string
-    signatureSvg?: string | null
-    signatureHash?: string | null
-    idempotencyKey?: string | null
-  }
-
-  export type UserUpdateWithoutReferrerInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    email?: StringFieldUpdateOperationsInput | string
-    role?: StringFieldUpdateOperationsInput | string
-    passwordHash?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
-    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    address?: NullableStringFieldUpdateOperationsInput | string | null
-    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
-    postcode?: NullableStringFieldUpdateOperationsInput | string | null
-    referralCode?: StringFieldUpdateOperationsInput | string
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    referees?: UserUpdateManyWithoutReferrerNestedInput
-    bankAccounts?: BankAccountUpdateManyWithoutUserNestedInput
-    positions?: UserPositionUpdateManyWithoutUserNestedInput
-    histories?: HistoryUpdateManyWithoutUserNestedInput
-    inquiries?: InquiryUpdateManyWithoutUserNestedInput
-    marketingConsents?: MarketingConsentUpdateManyWithoutUserNestedInput
-    SupportInquiry?: SupportInquiryUpdateManyWithoutUserNestedInput
-    InquiryAttachment?: InquiryAttachmentUpdateManyWithoutUploaderNestedInput
-    Order?: OrderUpdateManyWithoutUserNestedInput
-  }
-
-  export type UserUncheckedUpdateWithoutReferrerInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    email?: StringFieldUpdateOperationsInput | string
-    role?: StringFieldUpdateOperationsInput | string
-    passwordHash?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
-    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    address?: NullableStringFieldUpdateOperationsInput | string | null
-    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
-    postcode?: NullableStringFieldUpdateOperationsInput | string | null
-    referralCode?: StringFieldUpdateOperationsInput | string
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
-    bankAccounts?: BankAccountUncheckedUpdateManyWithoutUserNestedInput
-    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
-    histories?: HistoryUncheckedUpdateManyWithoutUserNestedInput
-    inquiries?: InquiryUncheckedUpdateManyWithoutUserNestedInput
-    marketingConsents?: MarketingConsentUncheckedUpdateManyWithoutUserNestedInput
-    SupportInquiry?: SupportInquiryUncheckedUpdateManyWithoutUserNestedInput
-    InquiryAttachment?: InquiryAttachmentUncheckedUpdateManyWithoutUploaderNestedInput
-    Order?: OrderUncheckedUpdateManyWithoutUserNestedInput
-  }
-
-  export type UserUncheckedUpdateManyWithoutReferrerInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    email?: StringFieldUpdateOperationsInput | string
-    role?: StringFieldUpdateOperationsInput | string
-    passwordHash?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
-    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    address?: NullableStringFieldUpdateOperationsInput | string | null
-    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
-    postcode?: NullableStringFieldUpdateOperationsInput | string | null
-    referralCode?: StringFieldUpdateOperationsInput | string
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    beforeAmount?: Decimal | DecimalJsLike | number | string | null
+    afterAmount?: Decimal | DecimalJsLike | number | string | null
   }
 
   export type BankAccountUpdateWithoutUserInput = {
@@ -30063,33 +39146,6 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
   }
 
-  export type UserPositionUpdateWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    product?: ProductUpdateOneRequiredWithoutPositionsNestedInput
-  }
-
-  export type UserPositionUncheckedUpdateWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    productId?: StringFieldUpdateOperationsInput | string
-    quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-  }
-
-  export type UserPositionUncheckedUpdateManyWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    productId?: StringFieldUpdateOperationsInput | string
-    quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-  }
-
   export type HistoryUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -30106,6 +39162,7 @@ export namespace Prisma {
     requestedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     product?: ProductUpdateOneWithoutHistoriesNestedInput
+    position?: UserPositionUpdateOneWithoutHistoriesNestedInput
   }
 
   export type HistoryUncheckedUpdateWithoutUserInput = {
@@ -30113,6 +39170,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     productId?: NullableStringFieldUpdateOperationsInput | string | null
+    positionId?: NullableStringFieldUpdateOperationsInput | string | null
     kind?: EnumHistoryKindFieldUpdateOperationsInput | $Enums.HistoryKind
     status?: EnumHistoryStatusFieldUpdateOperationsInput | $Enums.HistoryStatus
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -30131,6 +39189,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     productId?: NullableStringFieldUpdateOperationsInput | string | null
+    positionId?: NullableStringFieldUpdateOperationsInput | string | null
     kind?: EnumHistoryKindFieldUpdateOperationsInput | $Enums.HistoryKind
     status?: EnumHistoryStatusFieldUpdateOperationsInput | $Enums.HistoryStatus
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -30185,6 +39244,54 @@ export namespace Prisma {
     assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
+  export type InquiryAttachmentUpdateWithoutUploaderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    checksumSHA256?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumAttachmentStatusFieldUpdateOperationsInput | $Enums.AttachmentStatus
+    isInline?: BoolFieldUpdateOperationsInput | boolean
+    scanStatus?: EnumScanStatusFieldUpdateOperationsInput | $Enums.ScanStatus
+    scannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    inquiry?: InquiryUpdateOneRequiredWithoutAttachmentsNestedInput
+  }
+
+  export type InquiryAttachmentUncheckedUpdateWithoutUploaderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    inquiryId?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    checksumSHA256?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumAttachmentStatusFieldUpdateOperationsInput | $Enums.AttachmentStatus
+    isInline?: BoolFieldUpdateOperationsInput | boolean
+    scanStatus?: EnumScanStatusFieldUpdateOperationsInput | $Enums.ScanStatus
+    scannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type InquiryAttachmentUncheckedUpdateManyWithoutUploaderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    inquiryId?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    checksumSHA256?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumAttachmentStatusFieldUpdateOperationsInput | $Enums.AttachmentStatus
+    isInline?: BoolFieldUpdateOperationsInput | boolean
+    scanStatus?: EnumScanStatusFieldUpdateOperationsInput | $Enums.ScanStatus
+    scannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
   export type MarketingConsentUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -30222,6 +39329,94 @@ export namespace Prisma {
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type OrderUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    totalCents?: IntFieldUpdateOperationsInput | number
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentDueAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    contractNo?: StringFieldUpdateOperationsInput | string
+    contractDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nameSnapshot?: StringFieldUpdateOperationsInput | string
+    birthSnapshot?: DateTimeFieldUpdateOperationsInput | Date | string
+    emailSnapshot?: StringFieldUpdateOperationsInput | string
+    phoneSnapshot?: StringFieldUpdateOperationsInput | string
+    addressSnapshot?: StringFieldUpdateOperationsInput | string
+    signatureSvg?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureHash?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelYn?: BoolFieldUpdateOperationsInput | boolean
+    documents?: OrderDocumentUpdateManyWithoutOrderNestedInput
+    items?: OrderItemUpdateManyWithoutOrderNestedInput
+  }
+
+  export type OrderUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    totalCents?: IntFieldUpdateOperationsInput | number
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentDueAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    contractNo?: StringFieldUpdateOperationsInput | string
+    contractDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nameSnapshot?: StringFieldUpdateOperationsInput | string
+    birthSnapshot?: DateTimeFieldUpdateOperationsInput | Date | string
+    emailSnapshot?: StringFieldUpdateOperationsInput | string
+    phoneSnapshot?: StringFieldUpdateOperationsInput | string
+    addressSnapshot?: StringFieldUpdateOperationsInput | string
+    signatureSvg?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureHash?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelYn?: BoolFieldUpdateOperationsInput | boolean
+    documents?: OrderDocumentUncheckedUpdateManyWithoutOrderNestedInput
+    items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
+  export type OrderUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    totalCents?: IntFieldUpdateOperationsInput | number
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentDueAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    contractNo?: StringFieldUpdateOperationsInput | string
+    contractDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nameSnapshot?: StringFieldUpdateOperationsInput | string
+    birthSnapshot?: DateTimeFieldUpdateOperationsInput | Date | string
+    emailSnapshot?: StringFieldUpdateOperationsInput | string
+    phoneSnapshot?: StringFieldUpdateOperationsInput | string
+    addressSnapshot?: StringFieldUpdateOperationsInput | string
+    signatureSvg?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureHash?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelYn?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type SupportInquiryUpdateWithoutUserInput = {
@@ -30271,140 +39466,392 @@ export namespace Prisma {
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
-  export type InquiryAttachmentUpdateWithoutUploaderInput = {
+  export type UserUpdateWithoutReferrerInput = {
     id?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    fileName?: StringFieldUpdateOperationsInput | string
-    fileUrl?: StringFieldUpdateOperationsInput | string
-    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
-    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
-    checksumSHA256?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumAttachmentStatusFieldUpdateOperationsInput | $Enums.AttachmentStatus
-    isInline?: BoolFieldUpdateOperationsInput | boolean
-    scanStatus?: EnumScanStatusFieldUpdateOperationsInput | $Enums.ScanStatus
-    scannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    inquiry?: InquiryUpdateOneRequiredWithoutAttachmentsNestedInput
+    email?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
+    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
+    postcode?: NullableStringFieldUpdateOperationsInput | string | null
+    referralCode?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankAccounts?: BankAccountUpdateManyWithoutUserNestedInput
+    histories?: HistoryUpdateManyWithoutUserNestedInput
+    inquiries?: InquiryUpdateManyWithoutUserNestedInput
+    InquiryAttachment?: InquiryAttachmentUpdateManyWithoutUploaderNestedInput
+    marketingConsents?: MarketingConsentUpdateManyWithoutUserNestedInput
+    Order?: OrderUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUpdateManyWithoutUserNestedInput
+    referees?: UserUpdateManyWithoutReferrerNestedInput
+    positions?: UserPositionUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutUserNestedInput
   }
 
-  export type InquiryAttachmentUncheckedUpdateWithoutUploaderInput = {
+  export type UserUncheckedUpdateWithoutReferrerInput = {
     id?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    inquiryId?: StringFieldUpdateOperationsInput | string
-    fileName?: StringFieldUpdateOperationsInput | string
-    fileUrl?: StringFieldUpdateOperationsInput | string
-    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
-    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
-    checksumSHA256?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumAttachmentStatusFieldUpdateOperationsInput | $Enums.AttachmentStatus
-    isInline?: BoolFieldUpdateOperationsInput | boolean
-    scanStatus?: EnumScanStatusFieldUpdateOperationsInput | $Enums.ScanStatus
-    scannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
+    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
+    postcode?: NullableStringFieldUpdateOperationsInput | string | null
+    referralCode?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bankAccounts?: BankAccountUncheckedUpdateManyWithoutUserNestedInput
+    histories?: HistoryUncheckedUpdateManyWithoutUserNestedInput
+    inquiries?: InquiryUncheckedUpdateManyWithoutUserNestedInput
+    InquiryAttachment?: InquiryAttachmentUncheckedUpdateManyWithoutUploaderNestedInput
+    marketingConsents?: MarketingConsentUncheckedUpdateManyWithoutUserNestedInput
+    Order?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    SupportInquiry?: SupportInquiryUncheckedUpdateManyWithoutUserNestedInput
+    referees?: UserUncheckedUpdateManyWithoutReferrerNestedInput
+    positions?: UserPositionUncheckedUpdateManyWithoutUserNestedInput
+    withdrawDailyStats?: WithdrawDailyStatUncheckedUpdateManyWithoutUserNestedInput
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type InquiryAttachmentUncheckedUpdateManyWithoutUploaderInput = {
+  export type UserUncheckedUpdateManyWithoutReferrerInput = {
     id?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    inquiryId?: StringFieldUpdateOperationsInput | string
-    fileName?: StringFieldUpdateOperationsInput | string
-    fileUrl?: StringFieldUpdateOperationsInput | string
-    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
-    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
-    checksumSHA256?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumAttachmentStatusFieldUpdateOperationsInput | $Enums.AttachmentStatus
-    isInline?: BoolFieldUpdateOperationsInput | boolean
-    scanStatus?: EnumScanStatusFieldUpdateOperationsInput | $Enums.ScanStatus
-    scannedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    marketingOptIn?: BoolFieldUpdateOperationsInput | boolean
+    emailVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    phoneVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    addressDetail?: NullableStringFieldUpdateOperationsInput | string | null
+    postcode?: NullableStringFieldUpdateOperationsInput | string | null
+    referralCode?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type OrderUpdateWithoutUserInput = {
+  export type UserPositionUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
-    totalCents?: IntFieldUpdateOperationsInput | number
-    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
-    paymentDueAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPositionStatusFieldUpdateOperationsInput | $Enums.PositionStatus
+    haltedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accruedKrw?: IntFieldUpdateOperationsInput | number
+    availableKrw?: IntFieldUpdateOperationsInput | number
+    lastAccruedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    product?: ProductUpdateOneRequiredWithoutPositionsNestedInput
+    withdrawRequests?: WithdrawRequestUpdateManyWithoutPositionNestedInput
+    histories?: HistoryUpdateManyWithoutPositionNestedInput
+  }
+
+  export type UserPositionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    productId?: StringFieldUpdateOperationsInput | string
+    quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPositionStatusFieldUpdateOperationsInput | $Enums.PositionStatus
+    haltedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accruedKrw?: IntFieldUpdateOperationsInput | number
+    availableKrw?: IntFieldUpdateOperationsInput | number
+    lastAccruedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    withdrawRequests?: WithdrawRequestUncheckedUpdateManyWithoutPositionNestedInput
+    histories?: HistoryUncheckedUpdateManyWithoutPositionNestedInput
+  }
+
+  export type UserPositionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    productId?: StringFieldUpdateOperationsInput | string
+    quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPositionStatusFieldUpdateOperationsInput | $Enums.PositionStatus
+    haltedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accruedKrw?: IntFieldUpdateOperationsInput | number
+    availableKrw?: IntFieldUpdateOperationsInput | number
+    lastAccruedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WithdrawDailyStatUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    yyyymmdd?: StringFieldUpdateOperationsInput | string
+    count?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WithdrawDailyStatUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    yyyymmdd?: StringFieldUpdateOperationsInput | string
+    count?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WithdrawDailyStatUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    yyyymmdd?: StringFieldUpdateOperationsInput | string
+    count?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WithdrawRequestUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    unit?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    fee?: IntFieldUpdateOperationsInput | number
+    receive?: IntFieldUpdateOperationsInput | number
+    bank?: StringFieldUpdateOperationsInput | string
+    account?: StringFieldUpdateOperationsInput | string
+    holder?: StringFieldUpdateOperationsInput | string
+    status?: EnumWithdrawStatusFieldUpdateOperationsInput | $Enums.WithdrawStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
-    cancelYn?: BoolFieldUpdateOperationsInput | boolean
-    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
-    contractNo?: StringFieldUpdateOperationsInput | string
-    contractDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    rejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canceledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    nameSnapshot?: StringFieldUpdateOperationsInput | string
-    birthSnapshot?: DateTimeFieldUpdateOperationsInput | Date | string
-    emailSnapshot?: StringFieldUpdateOperationsInput | string
-    phoneSnapshot?: StringFieldUpdateOperationsInput | string
-    addressSnapshot?: StringFieldUpdateOperationsInput | string
-    signatureSvg?: NullableStringFieldUpdateOperationsInput | string | null
-    signatureHash?: NullableStringFieldUpdateOperationsInput | string | null
-    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
-    items?: OrderItemUpdateManyWithoutOrderNestedInput
-    documents?: OrderDocumentUpdateManyWithoutOrderNestedInput
+    beforeAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    afterAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    product?: ProductUpdateOneRequiredWithoutWithdrawRequestsNestedInput
+    position?: UserPositionUpdateOneRequiredWithoutWithdrawRequestsNestedInput
   }
 
-  export type OrderUncheckedUpdateWithoutUserInput = {
+  export type WithdrawRequestUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    positionId?: StringFieldUpdateOperationsInput | string
+    unit?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    fee?: IntFieldUpdateOperationsInput | number
+    receive?: IntFieldUpdateOperationsInput | number
+    bank?: StringFieldUpdateOperationsInput | string
+    account?: StringFieldUpdateOperationsInput | string
+    holder?: StringFieldUpdateOperationsInput | string
+    status?: EnumWithdrawStatusFieldUpdateOperationsInput | $Enums.WithdrawStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canceledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    beforeAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    afterAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type WithdrawRequestUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    positionId?: StringFieldUpdateOperationsInput | string
+    unit?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    fee?: IntFieldUpdateOperationsInput | number
+    receive?: IntFieldUpdateOperationsInput | number
+    bank?: StringFieldUpdateOperationsInput | string
+    account?: StringFieldUpdateOperationsInput | string
+    holder?: StringFieldUpdateOperationsInput | string
+    status?: EnumWithdrawStatusFieldUpdateOperationsInput | $Enums.WithdrawStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canceledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    beforeAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    afterAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type WithdrawRequestCreateManyPositionInput = {
+    id?: string
+    userId: string
+    productId: string
+    unit: string
+    amount: number
+    fee: number
+    receive: number
+    bank: string
+    account: string
+    holder: string
+    status?: $Enums.WithdrawStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    approvedAt?: Date | string | null
+    rejectedAt?: Date | string | null
+    canceledAt?: Date | string | null
+    completedAt?: Date | string | null
+    beforeAmount?: Decimal | DecimalJsLike | number | string | null
+    afterAmount?: Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type HistoryCreateManyPositionInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    userId: string
+    productId?: string | null
+    kind: $Enums.HistoryKind
+    status?: $Enums.HistoryStatus
+    amount: Decimal | DecimalJsLike | number | string
+    quantity?: Decimal | DecimalJsLike | number | string | null
+    currency?: string | null
+    assetSymbol?: string | null
+    externalRef?: string | null
+    memo?: string | null
+    rejectReason?: string | null
+    requestedAt?: Date | string
+    processedAt?: Date | string | null
+  }
+
+  export type WithdrawRequestUpdateWithoutPositionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    unit?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    fee?: IntFieldUpdateOperationsInput | number
+    receive?: IntFieldUpdateOperationsInput | number
+    bank?: StringFieldUpdateOperationsInput | string
+    account?: StringFieldUpdateOperationsInput | string
+    holder?: StringFieldUpdateOperationsInput | string
+    status?: EnumWithdrawStatusFieldUpdateOperationsInput | $Enums.WithdrawStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canceledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    beforeAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    afterAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    user?: UserUpdateOneRequiredWithoutWithdrawRequestsNestedInput
+    product?: ProductUpdateOneRequiredWithoutWithdrawRequestsNestedInput
+  }
+
+  export type WithdrawRequestUncheckedUpdateWithoutPositionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    unit?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    fee?: IntFieldUpdateOperationsInput | number
+    receive?: IntFieldUpdateOperationsInput | number
+    bank?: StringFieldUpdateOperationsInput | string
+    account?: StringFieldUpdateOperationsInput | string
+    holder?: StringFieldUpdateOperationsInput | string
+    status?: EnumWithdrawStatusFieldUpdateOperationsInput | $Enums.WithdrawStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canceledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    beforeAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    afterAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type WithdrawRequestUncheckedUpdateManyWithoutPositionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    unit?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    fee?: IntFieldUpdateOperationsInput | number
+    receive?: IntFieldUpdateOperationsInput | number
+    bank?: StringFieldUpdateOperationsInput | string
+    account?: StringFieldUpdateOperationsInput | string
+    holder?: StringFieldUpdateOperationsInput | string
+    status?: EnumWithdrawStatusFieldUpdateOperationsInput | $Enums.WithdrawStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    canceledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    beforeAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    afterAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type HistoryUpdateWithoutPositionInput = {
     id?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
-    totalCents?: IntFieldUpdateOperationsInput | number
-    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
-    paymentDueAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumHistoryKindFieldUpdateOperationsInput | $Enums.HistoryKind
+    status?: EnumHistoryStatusFieldUpdateOperationsInput | $Enums.HistoryStatus
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    quantity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    currency?: NullableStringFieldUpdateOperationsInput | string | null
+    assetSymbol?: NullableStringFieldUpdateOperationsInput | string | null
+    externalRef?: NullableStringFieldUpdateOperationsInput | string | null
+    memo?: NullableStringFieldUpdateOperationsInput | string | null
     rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
-    cancelYn?: BoolFieldUpdateOperationsInput | boolean
-    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
-    contractNo?: StringFieldUpdateOperationsInput | string
-    contractDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    nameSnapshot?: StringFieldUpdateOperationsInput | string
-    birthSnapshot?: DateTimeFieldUpdateOperationsInput | Date | string
-    emailSnapshot?: StringFieldUpdateOperationsInput | string
-    phoneSnapshot?: StringFieldUpdateOperationsInput | string
-    addressSnapshot?: StringFieldUpdateOperationsInput | string
-    signatureSvg?: NullableStringFieldUpdateOperationsInput | string | null
-    signatureHash?: NullableStringFieldUpdateOperationsInput | string | null
-    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
-    items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
-    documents?: OrderDocumentUncheckedUpdateManyWithoutOrderNestedInput
+    requestedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    product?: ProductUpdateOneWithoutHistoriesNestedInput
+    user?: UserUpdateOneRequiredWithoutHistoriesNestedInput
   }
 
-  export type OrderUncheckedUpdateManyWithoutUserInput = {
+  export type HistoryUncheckedUpdateWithoutPositionInput = {
     id?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
-    totalCents?: IntFieldUpdateOperationsInput | number
-    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    paidBy?: NullableStringFieldUpdateOperationsInput | string | null
-    paymentDueAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: StringFieldUpdateOperationsInput | string
+    productId?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumHistoryKindFieldUpdateOperationsInput | $Enums.HistoryKind
+    status?: EnumHistoryStatusFieldUpdateOperationsInput | $Enums.HistoryStatus
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    quantity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    currency?: NullableStringFieldUpdateOperationsInput | string | null
+    assetSymbol?: NullableStringFieldUpdateOperationsInput | string | null
+    externalRef?: NullableStringFieldUpdateOperationsInput | string | null
+    memo?: NullableStringFieldUpdateOperationsInput | string | null
     rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
-    cancelYn?: BoolFieldUpdateOperationsInput | boolean
-    cancelAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    cancelBy?: NullableStringFieldUpdateOperationsInput | string | null
-    contractNo?: StringFieldUpdateOperationsInput | string
-    contractDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    nameSnapshot?: StringFieldUpdateOperationsInput | string
-    birthSnapshot?: DateTimeFieldUpdateOperationsInput | Date | string
-    emailSnapshot?: StringFieldUpdateOperationsInput | string
-    phoneSnapshot?: StringFieldUpdateOperationsInput | string
-    addressSnapshot?: StringFieldUpdateOperationsInput | string
-    signatureSvg?: NullableStringFieldUpdateOperationsInput | string | null
-    signatureHash?: NullableStringFieldUpdateOperationsInput | string | null
-    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type HistoryUncheckedUpdateManyWithoutPositionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: StringFieldUpdateOperationsInput | string
+    productId?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumHistoryKindFieldUpdateOperationsInput | $Enums.HistoryKind
+    status?: EnumHistoryStatusFieldUpdateOperationsInput | $Enums.HistoryStatus
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    quantity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    currency?: NullableStringFieldUpdateOperationsInput | string | null
+    assetSymbol?: NullableStringFieldUpdateOperationsInput | string | null
+    externalRef?: NullableStringFieldUpdateOperationsInput | string | null
+    memo?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectReason?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
 

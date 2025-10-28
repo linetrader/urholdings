@@ -1,4 +1,4 @@
-import React from "react";
+"use client";
 import type { DealStatus, DealType } from "./types";
 
 export function Th({
@@ -26,6 +26,7 @@ export function StatusBadge({ status }: { status: DealStatus }) {
     완료: "bg-green-50 text-green-700 border-green-200",
     진행중: "bg-blue-50 text-blue-700 border-blue-200",
     취소: "bg-gray-50 text-gray-600 border-gray-200",
+    반려: "bg-red-50 text-red-700 border-red-200",
   };
   return (
     <span
@@ -38,7 +39,6 @@ export function StatusBadge({ status }: { status: DealStatus }) {
 
 export function TypeBadge({ type }: { type: DealType }) {
   const map: Record<DealType, string> = {
-    입금: "bg-emerald-50 text-emerald-700 border-emerald-200",
     출금: "bg-indigo-50 text-indigo-700 border-indigo-200",
   };
   return (

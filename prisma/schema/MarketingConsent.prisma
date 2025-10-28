@@ -1,25 +1,17 @@
-//prisma/schema/MarketingConsent.prisma
-
-// 마케팅 � �보 수�  동의 이� �(버� �별 보관)
 model MarketingConsent {
-  id        String   @id @default(uuid()) @db.Uuid
-  createdAt DateTime @default(now()) // � �코드 생성 시각
-  updatedAt DateTime @updatedAt // 마지막 수� � 시각
+  id            String            @id @default(uuid()) @db.Uuid
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  userId        String            @db.Uuid
+  policyVersion String
+  channel       MarketingChannel?
+  consented     Boolean
+  consentedAt   DateTime          @default(now())
+  ipAddress     String?
+  userAgent     String?
+  locale        String?
+  user          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  userId String @db.Uuid // 동의 주체
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  policyVersion String // 약관/� 지 버� � 식별자(예: "v2025-09-01")
-  channel       MarketingChannel? // 채널별 동의 관리 필요 시 사용(옵션)
-
-  consented   Boolean // 동의 여부(� 회 포함 이� �화)
-  consentedAt DateTime @default(now()) // 동의/� 회가 기록된 시각
-
-  ipAddress String? // 동의 시 � �속 IP
-  userAgent String? // 동의 시 UA(감사 추� �)
-  locale    String? // 동의 화면 언어(예: "ko-KR")
-
-  // 동일 사용자·동의버� �·채널 조합의 중복 방지(채널을 쓰지 않으면 userId+policyVersion만으로 Unique 권장)
   @@unique([userId, policyVersion, channel])
   @@index([userId, policyVersion])
   @@index([createdAt])
